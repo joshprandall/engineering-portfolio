@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head>
+<script src="site-theme.js?v=20260929-ambience-phone-v2"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><title>Robotics &amp; AI workshop | Joshua Randall</title><link rel="stylesheet" href="knowledge.css?v=20260924-readable-v9"><link rel="stylesheet" href="site-scenes.css?v=20260929-ambience-phone-v2"/>
+
+
+<script defer src="site-navigation.js"></script><script defer src="site-search.js"></script><link rel="stylesheet" href="site-responsive.css?v=20260929-glass-controls"><script defer src="site-scenes.js?v=20260929-ambience-phone-v2"></script><script defer src="site-audio.js?v=20260929-ambience-phone-v2"></script><script defer src="site-sound-control.js?v=20260929-ambience-phone-v2"></script><link rel="stylesheet" href="learning-workshop.css"></head><body><a class="skip" href="#main">Skip to workshop</a><header class="site-global-header"><a class="brand" href="index.html" aria-label="Joshua Randall home"><strong>JR</strong><span>Joshua Randall<small>Systems. Software. Possibility.</small></span></a><nav id="primary-nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About Me</a><a href="expertise-experience.html">Expertise &amp; Experience</a><a href="resume.html">Résumé</a><a href="direction.html">Direction</a><a href="projects.html">Projects</a><a href="learn.html">Learn</a><a href="game-development.html">Game Development</a><a href="ai-development.html">AI Development</a></nav><div class="global-controls tools"><button id="search-open" aria-label="Search portfolio">⌕ <span>Search</span><kbd>/</kbd></button><button id="theme" data-theme-toggle aria-label="Switch color theme">◐</button><button id="menu" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation">☰</button></div></header>
+<main id="main" class="workshop" tabindex="-1">
+  <div class="ws-top">
+    <div>
+      <a href="learn.html" class="ws-back">← Knowledge Library</a>
+      <h1>Robotics &amp; AI workshop</h1>
+    </div>
+    <nav aria-label="Interactive experiments" class="ws-links">
+      <a href="?case=robotics-controls-01-forward-kinematics-2r" data-case>Robot arm</a>
+      <a href="?case=ai-ml-evidence-confusion-matrix" data-case>Classifier</a>
+    </nav>
+  </div>
+  <div class="ws-panel">
+    <div class="ws-bar">
+      <label for="ws-select">Choose a case</label>
+      <select id="ws-select" disabled><option>Loading cases…</option></select>
+      <span id="ws-progress" role="status"></span>
+    </div>
+    <p id="ws-note" role="status" hidden></p>
+    <noscript>Enable JavaScript to explore the cases and adjust the experiments.</noscript>
+    <article id="ws-case" hidden>
+      <header>
+        <p id="ws-group" class="ws-tag"></p>
+        <h2 id="ws-question" tabindex="-1"></h2>
+      </header>
+
+      <section id="ws-arm" class="ws-experiment" hidden aria-labelledby="arm-title">
+        <figure class="ws-plot">
+          <svg viewBox="-83 -83 166 166" role="img" aria-labelledby="arm-chart-title arm-desc">
+            <title id="arm-chart-title">Two-link robot arm in the x–y plane</title>
+            <desc id="arm-desc"></desc>
+            <defs><pattern id="arm-grid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M10 0H0V10" fill="none" stroke="currentColor" stroke-width=".45" opacity=".3"/>
+            </pattern></defs>
+            <rect x="-80" y="-80" width="160" height="160" fill="url(#arm-grid)"/>
+            <g fill="none" stroke="currentColor" stroke-width=".45">
+              <path d="M-80 0H80 M0 -80V80" opacity=".6"/>
+              <circle r="70" stroke-dasharray="2 2" opacity=".55"/>
+              <circle r="10" stroke-dasharray="2 2" opacity=".55"/>
+            </g>
+            <g fill="currentColor" font-size="6" font-weight="700">
+              <text x="72" y="-3">+x</text><text x="3" y="-74">+y</text>
+            </g>
+            <g transform="scale(1 -1)">
+              <line id="arm-first" x1="0" y1="0" stroke="var(--ws-teal)" stroke-width="5"/>
+              <line id="arm-last" stroke="var(--ws-gold)" stroke-width="4"/>
+              <g fill="var(--ws-deep)" stroke="currentColor" stroke-width="1.2">
+                <circle r="4.3"/><circle id="arm-joint" r="3.3"/>
+              </g>
+              <circle id="arm-tip" r="2.4" fill="currentColor"/>
+              <g stroke="var(--ws-gold)" fill="none" stroke-width=".9" transform="translate(40 30)">
+                <circle r="5"/><path d="M-8 0H-4 M4 0H8 M0 -8V-4 M0 4V8"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption>One square is 0.1 m. Dashed circles mark the limits of reach.</figcaption>
+        </figure>
+        <div class="ws-controls">
+          <h3 id="arm-title">Reach the crosshair</h3>
+          <p>A 0.40 m link carries a 0.30 m link. Move the tip to (0.40, 0.30) m. Positive angles turn counterclockwise.</p>
+          <label for="shoulder">Shoulder <span id="shoulder-value"></span></label>
+          <input id="shoulder" type="range" min="-180" max="180" value="30" aria-describedby="arm-feedback">
+          <label for="elbow">Elbow, relative to the first link <span id="elbow-value"></span></label>
+          <input id="elbow" type="range" min="-180" max="180" value="30" aria-describedby="arm-feedback">
+          <p class="ws-readout" id="arm-feedback" role="status"></p>
+          <div class="ws-links"><button type="button" id="arm-reset">Reset</button><button type="button" id="arm-solve">Show one solution</button></div>
+          <details><summary>Hint</summary><p>Point the first link straight along +x. The entire height must then come from the second link. Can you reach the crosshair again with a negative elbow angle?</p></details>
+        </div>
+      </section>
+
+      <section id="ws-classifier" class="ws-experiment" hidden aria-labelledby="matrix-title">
+        <div class="ws-matrix">
+          <table>
+            <caption>Predictions against known labels</caption>
+            <thead><tr><td></td><th scope="col">Predicted +</th><th scope="col">Predicted −</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Actual +</th><td><strong id="tp"></strong>True positives</td><td><strong id="fn"></strong>Missed positives</td></tr>
+              <tr><th scope="row">Actual −</th><td><strong id="fp"></strong>False alarms</td><td><strong id="tn"></strong>True negatives</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ws-controls">
+          <h3 id="matrix-title">Choose a threshold</h3>
+          <p id="matrix-task"></p>
+          <label for="threshold">Score cutoff <span id="threshold-value"></span></label>
+          <input type="range" min="0" max="100" value="50" id="threshold" aria-describedby="matrix-feedback">
+          <p class="ws-readout" id="matrix-feedback" role="status"></p>
+          <button type="button" id="matrix-reset">Reset to 0.50</button>
+          <details><summary>Inspect the scored rows</summary><table>
+            <thead><tr><th scope="col">Index</th><th scope="col">Label</th><th scope="col">Score</th><th scope="col">Call</th></tr></thead>
+            <tbody id="matrix-rows"></tbody>
+          </table></details>
+        </div>
+      </section>
+
+      <div id="ws-study"></div>
+      <footer class="ws-footer">
+        <label><input id="ws-done" type="checkbox"> Mark as practiced</label>
+        <nav class="ws-links" aria-label="Move between cases">
+          <a data-case id="ws-prev">← Previous</a>
+          <a data-case id="ws-next">Next →</a>
+        </nav>
+      </footer>
+    </article>
+  </div>
+  <p class="ws-notice">These exercises use synthetic data. Real hardware requires separate validation. Practice marks stay in this browser.</p>
+</main>
+<script defer src="learning-workshop.js"></script>
+<dialog aria-labelledby="search-title" id="search-dialog"><div class="dialog-head"><h2 id="search-title">Explore the portfolio</h2><button aria-label="Close search" data-close>✕</button></div><label for="search-input">Search sections, projects and lessons</label><input autocomplete="off" id="search-input" placeholder="Try Azure, leadership, or fusion…" type="search"><div id="search-results"></div><p class="muted">Escape to close · Tab to navigate results</p></dialog></body></html>

@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="site-scenes.css?v=20260929-ambience-phone-v2"/>
 
 
-<script defer src="site-navigation.js"></script><link rel="stylesheet" href="site-responsive.css?v=20260929-glass-controls"><link rel="stylesheet" href="learning-visuals.css?v=20260928-refinement"><script defer src="site-scenes.js?v=20260929-ambience-phone-v2"></script><script defer src="site-audio.js?v=20260929-ambience-phone-v2"></script><script defer src="site-sound-control.js?v=20260929-ambience-phone-v2"></script></head>
+<script defer src="site-navigation.js"></script><link rel="stylesheet" href="site-responsive.css?v=20260929-glass-controls"><link rel="stylesheet" href="learning-visuals.css?v=20260928-refinement"><script defer src="site-scenes.js?v=20260929-ambience-phone-v2"></script><script defer src="site-audio.js?v=20260929-ambience-phone-v2"></script><script defer src="site-sound-control.js?v=20260929-ambience-phone-v2"></script><link rel="stylesheet" href="learning-practice.css?v=20261228">
+</head>
 <body data-library-page="browse">
 <a class="skip" href="#main">Skip to content</a>
 <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -67,6 +68,9 @@
       <p class="eyebrow" id="learn-page-kicker">KNOWLEDGE LIBRARY</p>
       <h1 id="learn-page-title">Browse</h1>
       <p id="learn-page-copy"></p>
+      <div class="lp-shortcuts"><a class="button primary" href="#discover">Jump to search ↓</a>
+      <a class="button" href="learn-browse.html?show=guided#discover">Worked lessons</a>
+      <a class="button" href="learn-browse.html?show=labs#discover">Guided labs</a><a class="button" href="learn-workshop.html">Robotics &amp; AI workshop</a></div>
     </section>
 
     <section class="verification-strip" id="verification-standard" aria-labelledby="verification-title">
@@ -104,7 +108,7 @@
       <div class="shell">
         <div class="section-heading">
           <div><p class="eyebrow">02 / TABLE OF CONTENTS</p><h2>See the curriculum before you dive in.</h2></div>
-          <p>Browse by domain and category. Published counts update from the knowledge database, so lesson 5,001 works exactly like lesson 101.</p>
+          <p>Pick a subject to see its topics, or go straight to search.</p>
         </div>
         <div class="curriculum-layout">
           <div class="curriculum-tabs" id="curriculum-tabs" role="tablist" aria-label="Knowledge domains"></div>
@@ -116,7 +120,7 @@
     <section class="discover section" id="discover">
       <div class="shell">
         <div class="section-heading discover-heading">
-          <div><p class="eyebrow">03 / SMART SEARCH</p><h2>Find what you need—or what you didn't know you needed.</h2></div>
+          <div><p class="eyebrow">03 / SMART SEARCH</p><h2>Find a lesson or lab.</h2></div>
           <button class="text-button" id="clear-filters">Reset filters</button>
         </div>
         <div class="search-stage">
@@ -127,6 +131,7 @@
           </label>
           <p id="search-help" class="sr-only">Search titles, summaries, tags, categories, and lesson text. Press slash to focus search.</p>
           <div class="filters" aria-label="Filter lessons">
+            <label>Collection<select id="record-filter"><option value="all">All materials</option><option value="guided">Worked lessons</option><option value="labs">Guided labs</option><option value="source">Source concepts</option><option value="activity">Practice activities</option><option value="video">Topic videos</option></select></label>
             <label>Domain<select id="domain-filter"><option value="all">All domains</option></select></label>
             <label>Level<select id="level-filter"><option value="all">All levels</option><option>Foundation</option><option>Intermediate</option><option>Advanced</option></select></label>
             <label>Type<select id="type-filter"><option value="all">All types</option><option>Lesson</option><option>Quick Concept</option><option>Lab</option></select></label>
@@ -294,6 +299,9 @@
 <script defer src="knowledge-data.js"></script>
 <script defer src="knowledge-upgrades.js?v=20261002-content"></script>
 <script defer src="learning-progress.js?v=20260928-refinement"></script>
-<script src="knowledge.js?v=20260928-refinement" defer></script>
+<script defer src="learning-cases.js?v=20261228"></script>
+<script defer src="learning-lab-index.js?v=20261228"></script>
+<script defer src="learning-practice.js?v=20261228"></script>
+<script src="knowledge.js?v=20261228" defer></script>
 <script defer src="learning-depth.js?v=20260924-release"></script></body>
 </html>

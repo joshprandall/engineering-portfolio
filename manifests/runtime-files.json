@@ -3713,6 +3713,126 @@
       },
       "owningComponent": "portfolio",
       "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "deep-learning/ai/model-evaluation.json",
+      "size": 62618,
+      "sha256": "daeeabf0ffdb1b774a0b8fc002c172e17a1b49de010fcddb508d23b95296af20",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "deep-learning/robotics/advanced-controls.json",
+      "size": 46187,
+      "sha256": "78a2327ee3ccae496f34038e74c68b9978362adbe3cb5ab666594c9c1003bf36",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "deep-learning/robotics/controls.json",
+      "size": 44637,
+      "sha256": "6437354bc5f8c06fcf54422d47156e8995fdbc0f55843069e96bd76780b57804",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "deep-learning/robotics/field-estimation.json",
+      "size": 38847,
+      "sha256": "618c0e070b859a0dbe9387175bb387ad528fd1b7f0190ed84520c8d1710ac2d3",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learn-workshop.html",
+      "size": 8412,
+      "sha256": "e69e65b518065a62ca5eee4c3616589b6744eb4a59ba967f7e4dddb0bea6f408",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-cases.js",
+      "size": 256339,
+      "sha256": "eb4bf006089847ba02451c09f16c9eceed9ee68e001af2ec62133101cd1c125d",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-guides.js",
+      "size": 25278,
+      "sha256": "455caea75eb07de1a3348b86a4f5708853f87e994abd45d730bef7c97d5695dc",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-lab-index.js",
+      "size": 76769,
+      "sha256": "21ae77bc53ced186c3e1c96a099e5a3ea64d11ce130ee60abcc18a756df3779d",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-practice.css",
+      "size": 3301,
+      "sha256": "b25b91050e7a480e03d196206437a21ab16814fc36326d81f19ba8c8205d1dd0",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-practice.js",
+      "size": 4364,
+      "sha256": "7c0c8dbe11f85d9925dd5e7a4d0bb061f844f401bee8eb59c87ac8e264989b54",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-workshop.css",
+      "size": 7340,
+      "sha256": "4400ad796c3d1ae956512faeec29ea5e9db1e7e60ea89f02e27930945439a96b",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-workshop.js",
+      "size": 14581,
+      "sha256": "885d11075a193a8b2d9f54a14980ed0b4ea0e13a00ac8f06ec0b50e196d4e1c6",
+      "source": {
+        "kind": "candidate-worktree"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
     }
   ],
   "fileCount": 334,

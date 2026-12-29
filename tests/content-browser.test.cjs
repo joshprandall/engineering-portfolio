@@ -30,7 +30,11 @@ const server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+new URL(r
    if(lesson.flagship.experiment==='prefix'){await page.setViewportSize({width:390,height:844});await host.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'prefix-phone.png')});await page.setViewportSize({width:1440,height:900});await page.screenshot({path:path.join(output,'prefix-desktop.png')});}
    await page.locator('[data-lesson-view=practice]').click();
    const questions=[lesson.quiz,...lesson.assessment];
-   for(let i=0;i<questions.length;i++){await page.locator(`.quiz-options [data-option="${questions[i].answer}"]`).click();assert.match(await page.locator('#quiz-feedback').innerText(),/^Correct\./);assert.equal(await page.locator('[data-option-explanations] li').count(),questions[i].options.length);await page.locator('[data-quiz-retry]').click();assert.equal(await page.locator('.quiz-options button:disabled').count(),0);if(i<questions.length-1)await page.locator('[data-quiz-go]').last().click();}
+   for(let i=0;i<questions.length;i++){const buttons=page.locator('.quiz-options button');
+    const choices=(await buttons.allTextContents()).map(t=>t.slice(3));
+    assert.deepEqual([...choices].sort(),[...questions[i].options].sort());
+    const position=choices.indexOf(questions[i].options[questions[i].answer]);
+    assert.notEqual(position,-1);await buttons.nth(position).click();assert.match(await page.locator('#quiz-feedback').innerText(),/^Correct\./);assert.equal(await page.locator('[data-option-explanations] li').count(),questions[i].options.length);await page.locator('[data-quiz-retry]').click();assert.equal(await page.locator('.quiz-options button:disabled').count(),0);if(i<questions.length-1)await page.locator('[data-quiz-go]').last().click();}
    await page.locator('[data-lesson-view=video]').click();assert.equal(await page.locator('.video-companion iframe').count(),0);
    report.lessons.push(lesson.id);
   }

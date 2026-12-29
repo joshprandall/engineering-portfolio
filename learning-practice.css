@@ -1,0 +1,67 @@
+/* Compact reader controls. Keep the portfolio's shared palette and scene. */
+.lp-facts, .lp-shortcuts {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.5rem 1.1rem;
+  margin:1rem 0;
+}
+.lp-facts { font-size:.9rem; color:var(--muted) }
+.lp-facts a, .lp-key summary { color:var(--accent2); font-weight:650; text-decoration:underline; text-underline-offset:.24em }
+.lp-facts :is(a,button), .lp-key summary { padding-block:.55rem; min-height:44px }
+#study-plan, #discover { scroll-margin-top:6.5rem }
+#study-plan { margin-top:3rem; border-top:1px solid var(--line2); padding-top:1rem }
+#lesson-article .lesson-actions {gap:.55rem; margin-bottom:.7rem}
+#lesson-article .lesson-title { font-size:clamp(2rem,4.1vw,3.9rem); line-height:1.07; text-wrap:balance }
+#lesson-article .lesson-summary {margin-block:.85rem; font-size:clamp(1rem,1.35vw,1.2rem); max-width:75ch}
+#lesson-article .lesson-page-tabs { margin-bottom:1rem; flex-wrap:wrap }
+#lesson-article .lesson-page-tabs button { min-height:44px }
+#lesson-page-content { min-width:0; overflow-wrap:anywhere }
+#lesson-page-content :is(#concept,#example,#prior-skills,#objectives,#why,#misconception) { max-width:76ch }
+#lesson-page-content #concept p { line-height:1.8; margin-bottom:1.15em }
+#lesson-page-content :is(.quiz-options,.video-pin-row) > * {white-space:normal;min-width:0;overflow-wrap:anywhere}
+#lesson-page-content .quiz-option-explanations li { padding:.5rem;line-height:1.55 }
+.lp-key { padding:.5rem 1rem; border:1px solid var(--line); border-radius:var(--radius); margin-block:1rem }
+.lp-key summary { cursor:pointer }
+[data-companion-source] {display:grid;grid-template-columns:minmax(0,1fr); gap:.85rem; justify-items:start; max-width:100%}
+[data-companion-source] .video-meta h3 {font-size:clamp(1.2rem,2.5vw,1.8rem);text-wrap:balance}
+.lp-screen {width:100%;min-height:12rem;display:grid;place-items:center;align-content:center;gap:1rem;padding:1rem;text-align:center;
+  border-radius:var(--radius);border:1px solid var(--line2);background:var(--panel);color:var(--text)}
+.lp-screen small { max-width:40ch }
+#record-filter {max-width:100%;min-width:0}
+#lesson-page-content .video-curator summary { cursor:pointer; padding:.75rem 0 }
+:is(.lp-facts,.lp-shortcuts,#lesson-page-content,.lesson-page-tabs,.filters) :focus-visible {outline:3px solid var(--accent2); outline-offset:3px}
+@media(max-width:720px) {
+  #lesson-article .lesson-actions {display:flex; flex-wrap:wrap}
+  #lesson-article .lesson-actions > * {min-width:0;max-width:100%;width:auto}
+  #lesson-article .lesson-actions .voice-control {width:100%}
+  #lesson-article .voice-control select {min-width:0;max-width:78%}
+  #lesson-article .lesson-page-tabs {position:static;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #lesson-article .lesson-page-tabs button {padding-inline:1px;font-size:clamp(.7rem,3.1vw,.88rem)}
+  #lesson-page-content .video-pin-row {display:flex;flex-direction:column}
+  .lp-shortcuts .button {width:100%;text-align:center}
+}
+.lp-related { display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem 1.2rem; padding:1rem 0; border-block:1px solid var(--line2) }
+.lp-related span { font-size:.85rem; color:var(--muted) }
+.lp-related a { color:var(--accent2); text-decoration:underline; text-underline-offset:.2em; font-weight:600 }
+/* A single reading surface keeps long explanations legible over the changing scene. */
+#lesson-article {
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  color:var(--text);
+  padding:clamp(1rem,3.2vw,2.75rem);
+  border:1px solid var(--line2);
+  border-radius:1.35rem;
+  width:100%;
+  max-width:70rem;
+  margin-inline:auto;
+}
+#lesson-article .lesson-page-tabs {margin-top:.6rem; padding:.75rem 0}
+#lesson-article .lesson-page-tabs button[aria-current="page"] {font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+#lesson-article .lesson-summary {color:var(--text)}
+#lesson-article .lesson-title {max-width:27ch}
+#lesson-article #lesson-page-content h2 {font-size:clamp(1.5rem,2.45vw,2.1rem);line-height:1.25}
+@media(max-width:440px){
+  #lesson-article {padding-inline:.8rem}
+  #lesson-article .lesson-page-tabs {gap:.25rem}
+  #lesson-article .lesson-page-tabs button {padding-inline:0; font-size:clamp(.68rem,3.1vw,.86rem)}
+}

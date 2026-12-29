@@ -621,6 +621,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -1054,6 +1058,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://csrc.nist.gov/glossary/term/least_privilege",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://csrc.nist.gov/glossary/term/recovery_point_objective",
       "consumers": [
         {
@@ -1096,6 +1114,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://csrc.nist.gov/pubs/fips/199/final",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
       "consumers": [
         {
@@ -1108,6 +1140,10 @@
         },
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -1126,6 +1162,10 @@
       "consumers": [
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -1826,6 +1866,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://docs.nersc.gov/tools/performance/roofline/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://docs.nersc.gov/tools/performance/roofline/;",
       "consumers": [
         {
@@ -2450,6 +2504,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://docs.python.org/3/library/queue.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://docs.python.org/3/library/sqlite3.html",
       "consumers": [
         {
@@ -2486,6 +2554,10 @@
         },
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -2679,6 +2751,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -2740,6 +2816,20 @@
         },
         {
           "source": "verification-manifest.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
           "evidence": "current-runtime"
         }
       ],
@@ -2916,6 +3006,176 @@
       "consumers": [
         {
           "source": "ai-embodied.html",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/hardware/sensors/gyros-hardware.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/software/advanced-controls/controllers/pidcontroller.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/robotics/field-estimation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/software/advanced-controls/controllers/trapezoidal-profiles.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/software/advanced-controls/filters/linear-filter.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/software/advanced-controls/filters/slew-rate-limiter.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/software/advanced-controls/state-space/state-space-observers.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/software/kinematics-and-odometry/differential-drive-odometry.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/field-estimation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/trapezoidal-profiles.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/field-estimation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/differential-drive-kinematics.html",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/robotics/field-estimation.json",
           "evidence": "current-runtime"
         }
       ],
@@ -3520,6 +3780,20 @@
       "consumers": [
         {
           "source": "deep-learning/leadership/finance.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -4470,6 +4744,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Time-Travel-With-Tf2-Cpp.rst",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/field-estimation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://godotengine.org",
       "consumers": [
         {
@@ -4674,6 +4962,38 @@
       "license": "Not independently verified; retain source credits and verify terms before mirroring.",
       "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
       "fallbackContract": "Video error retains poster; if remote poster also fails, site content and local CSS background must remain usable. Do not gate navigation on media."
+    },
+    {
+      "url": "https://index.ros.org/p/tf2/",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://itl.nist.gov/div898/handbook/mpc/section3/mpc3.htm",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/robotics/field-estimation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
       "url": "https://jepsen.io/consistency/models/linearizable",
@@ -5194,6 +5514,10 @@
         },
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -5996,6 +6320,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://man7.org/linux/man-pages/man2/fork.2.html;",
       "consumers": [
         {
@@ -6052,6 +6390,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://man7.org/linux/man-pages/man2/wait.2.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html;",
       "consumers": [
         {
@@ -6080,10 +6432,38 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://man7.org/linux/man-pages/man7/signal.7.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
       "consumers": [
         {
           "source": "deep-learning/software/testing.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/12%3A_Vectors_in_Space/12.03%3A_The_Dot_Product",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -6150,10 +6530,102 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-c-space-obstacles/",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/advanced-controls.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/robotics/field-estimation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/.",
       "consumers": [
         {
           "source": "deep-learning/math/linear-algebra.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/forward-kinematics-example/",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/",
+      "consumers": [
+        {
+          "source": "deep-learning/robotics/controls.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://newport.eecs.uci.edu/~doemer/eee_uci_edu/11w/18310/Lecture10_ch09.pdf#page=14",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -6293,6 +6765,10 @@
         {
           "source": "deep-learning/cyber/governance.json",
           "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
         }
       ],
       "provider": "other",
@@ -6398,6 +6874,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/",
       "consumers": [
         {
@@ -6428,6 +6918,20 @@
       "consumers": [
         {
           "source": "knowledge-upgrades.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -6484,6 +6988,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s2/",
       "consumers": [
         {
@@ -6502,6 +7020,10 @@
       "consumers": [
         {
           "source": "deep-learning/advanced/architecture.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -6806,6 +7328,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://openlearninglibrary.mit.edu/courses/course-v1%3AMITx%2B6.036%2B1T2019/about",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://openreview.net/forum?id=WE_vluYUL-X",
       "consumers": [
         {
@@ -6919,6 +7455,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -6986,6 +7526,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives",
       "consumers": [
         {
@@ -7008,6 +7562,10 @@
       "consumers": [
         {
           "source": "deep-learning/math/calculus.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -7436,6 +7994,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://openstax.org/books/precalculus-2e/pages/4-1-exponential-functions",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://openstax.org/books/precalculus-2e/pages/4-5-logarithmic-properties",
       "consumers": [
         {
@@ -7454,6 +8026,10 @@
       "consumers": [
         {
           "source": "deep-learning/math/trigonometry.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -7482,6 +8058,34 @@
       "consumers": [
         {
           "source": "deep-learning/math/trigonometry.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://openstax.org/books/precalculus/pages/5-2-unit-circle-sine-and-cosine-functions",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -10220,10 +10824,38 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://opentelemetry.io/docs/concepts/signals/.",
       "consumers": [
         {
           "source": "deep-learning/cloud/observability.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -10311,6 +10943,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -10326,6 +10962,146 @@
       "consumers": [
         {
           "source": "ai-multi-agent.html",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/10-6-torque/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/11-2-conservation-of-angular-momentum/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/13-1-newtons-law-of-universal-gravitation/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/16-5-interference-of-waves/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/2-3-algebra-of-vectors/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/3-4-motion-with-constant-acceleration/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/5-3-newtons-second-law/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/5-5-newtons-third-law/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/power/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/kirchhoffs-rules/",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -10794,10 +11570,136 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
       "consumers": [
         {
           "source": "ai-machine-learning.html",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_curve.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+      "consumers": [
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
           "evidence": "current-runtime"
         }
       ],
@@ -10826,6 +11728,10 @@
       "consumers": [
         {
           "source": "ai-build-your-own.html",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "deep-learning/ai/model-evaluation.json",
           "evidence": "current-runtime"
         }
       ],
@@ -10925,6 +11831,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -10972,6 +11882,10 @@
         },
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -11077,6 +11991,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -11153,6 +12071,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -11193,6 +12115,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -11226,6 +12152,10 @@
         },
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -11307,6 +12237,10 @@
         {
           "source": "knowledge-upgrades.js",
           "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
         }
       ],
       "provider": "other",
@@ -11352,6 +12286,10 @@
         },
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -11540,6 +12478,34 @@
       "consumers": [
         {
           "source": "deep-learning/math/linear-algebra.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://theartofhpc.com/istc/parallel.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://theartofhpc.com/istc/sequential.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -11826,6 +12792,20 @@
         },
         {
           "source": "verification-manifest.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -12431,6 +13411,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -12490,6 +13474,10 @@
       "consumers": [
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -12829,6 +13817,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -12880,6 +13872,10 @@
       "consumers": [
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -12955,6 +13951,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -12970,6 +13970,10 @@
       "consumers": [
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -13074,6 +14078,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://www.rfc-editor.org/rfc/rfc1034.html,",
       "consumers": [
         {
@@ -13096,6 +14114,20 @@
         },
         {
           "source": "verification-manifest.json",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc1122",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -13160,6 +14192,10 @@
       "consumers": [
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -13266,6 +14302,10 @@
       "consumers": [
         {
           "source": "knowledge-data.js",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         },
         {
@@ -13735,6 +14775,10 @@
           "evidence": "current-runtime"
         },
         {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        },
+        {
           "source": "verification-manifest.json",
           "evidence": "current-runtime"
         }
@@ -14010,6 +15054,10 @@
       "consumers": [
         {
           "source": "deep-learning/software/apis.json",
+          "evidence": "current-runtime"
+        },
+        {
+          "source": "learning-cases.js",
           "evidence": "current-runtime"
         }
       ],
@@ -14418,7 +15466,7 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
-      "url": "https://www.youtube.com/watch?v=…",
+      "url": "https://www.youtube-nocookie.com/embed/",
       "consumers": [
         {
           "source": "knowledge.js",
