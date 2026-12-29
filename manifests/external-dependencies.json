@@ -13212,6 +13212,20 @@
       "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
     },
     {
+      "url": "https://www.juniper.net/documentation/us/en/software/mist/mist-wired/topics/topic-map/switch-config-options.html",
+      "consumers": [
+        {
+          "source": "learning-cases.js",
+          "evidence": "current-runtime"
+        }
+      ],
+      "provider": "other",
+      "sha256": null,
+      "license": "Not independently verified; retain source credits and verify terms before mirroring.",
+      "preservation": "Remote reference only unless a local counterpart is explicitly recorded.",
+      "fallbackContract": "External links are not bundled. Embedded media must remain supplementary; each provider-specific outage contract needs acceptance before release."
+    },
+    {
       "url": "https://www.linkedin.com/in/joshua-randall-9ba04338",
       "consumers": [
         {

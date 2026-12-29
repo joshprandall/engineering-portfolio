@@ -49,6 +49,19 @@ async function checkViewport(browser,base,mobile) {
     assert.ok(gap<=1,name+' '+step+' overflow by '+gap+'px');
   };
   try {
+    await go('learn.html');
+    await el('a[href="learn-workshop.html"]').first().waitFor();
+    if (process.env.PORTFOLIO_OSU_PREVIEW==='1') {
+      await page.waitForFunction(()=>window.SolarNavigation?.revision===7);
+      await page.evaluate(()=>window.SolarNavigationLoader.ready.then(()=>true));
+      assert.equal(await el('.solar-shell .fallback-links a').count(),7);
+      assert.equal(await page.evaluate(()=>typeof window.SiteAudio?.suppressed),'boolean');
+    }
+    await fit('learn home');
+    await el('a[href="learn-workshop.html"]').first().click();
+    await el('#ws-question').waitFor();
+    assert.equal(await el('#ws-select option').count(),48);
+    await fit('workshop entry');
     await go('learn-browse.html?show=guided#discover');
     await el('#record-filter').waitFor();
     const count=async()=>parseInt(await el('#result-count').textContent(),10);
@@ -57,7 +70,11 @@ async function checkViewport(browser,base,mobile) {
     await el('#record-filter').selectOption('source');assert.equal(await count(),1400);
     await el('#record-filter').selectOption('activity');assert.equal(await count(),6600);
     await el('#record-filter').selectOption('labs');assert.equal(await count(),await page.evaluate(()=>LearnLabIds.length));
+    assert.equal(await el('.lesson-card').first().getAttribute('data-entry'),'lab');
+    await el('#record-filter').selectOption('video');
+    assert.equal(await el('.lesson-card').first().getAttribute('data-entry'),'video');
     await el('#record-filter').selectOption('guided');
+    assert.equal(await el('[data-popout="1"]').count(),0);
     await el('#knowledge-search').fill('processes signals');
     await el('[data-lesson="cloud-linux-processes"]').waitFor();
     await fit('filter');await shot('filter');
@@ -114,6 +131,20 @@ async function checkViewport(browser,base,mobile) {
     await el('[data-flagship-experiment]').waitFor();
     assert.match(page.url(),/lesson\.html\?lesson=cloud-subnetting&view=lab&standalone=1/);
     await fit('legacy lab');
+    await go('lesson.html?lesson=math-derivatives&view=lab');
+    await el('.lp-prior summary').click();
+    assert.match(await el('.lp-prior h3').innerText(),/./);
+    assert.ok(await el('.lp-prior li').count()>=4);
+    await fit('prior lab');
+    await go('lesson.html?lesson=cloud-v09-failure-analysis-lab-why-terraform-keeps-state&view=practice');
+    const activity=el('[data-source-case="cloud-terraform-state"]');
+    await activity.locator('summary').click();
+    assert.match(await activity.innerText(),/metadata needed/);
+    assert.match(await activity.locator('a').getAttribute('href'),/cloud-terraform-state&view=explain/);
+    await fit('derived case');
+    await activity.locator('a').click();
+    await el('#concept').waitFor();
+    await fit('source after activity');
     assert.deepEqual(errors,[]);
     console.log('PASS',engine,name,'filters, checks, video choice, lab notes, legacy routes');
   } catch(e) {

@@ -1001,6 +1001,11 @@ window.LearnCases = {
         "Bash manual · Exit status",
         "https://man7.org/linux/man-pages/man1/bash.1.html"
       ]
+    ],
+    "reasoningSteps": [
+      "Give two child processes identical export files but different ways of ending.",
+      "Which details disappear when the parent’s report becomes a single shell number?",
+      "If one file ends halfway through a row, how would you test whether the last complete row was the expected final one?"
     ]
   },
   "cloud-dns-resolution": {
@@ -1765,6 +1770,11 @@ window.LearnCases = {
         "FIPS 199 · Security objectives, section 2",
         "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf"
       ]
+    ],
+    "reasoningSteps": [
+      "Compare the exposed roster with an approved copy, row by row.",
+      "If all 60 entries match, which question about the audience remains open?",
+      "What separate evidence would tell you whether enrolled students could still read it during those ten minutes?"
     ]
   },
   "cyber-authn-authz": {
@@ -2021,6 +2031,11 @@ window.LearnCases = {
         "Victor Eijkhout, Introduction to High Performance Scientific Computing · Sequential computing",
         "https://theartofhpc.com/istc/sequential.html"
       ]
+    ],
+    "reasoningSteps": [
+      "If the first reading begins eight bytes into a line, which of the first eight readings spills into the next line?",
+      "With that same offset, does any pair of readings eight indices apart now share a line?",
+      "Compare the two loops again after a second pass with all fetched lines still resident."
     ]
   },
   "advanced-v05-cache-misses": {
@@ -2083,6 +2098,11 @@ window.LearnCases = {
         "MIT OpenCourseWare, Computation Structures · Caches and the memory hierarchy",
         "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/"
       ]
+    ],
+    "reasoningSteps": [
+      "How many of the four slots remain untouched throughout the alternating trace?",
+      "Which reads can finish without a replacement if you regroup the trace as 0, 0, 4, 4?",
+      "Why can reordering these four reads change the miss count while leaving the set of requested blocks unchanged?"
     ]
   },
   "advanced-write-back": {
@@ -2145,6 +2165,11 @@ window.LearnCases = {
         "MIT OpenCourseWare, Computation Structures · Caches and the memory hierarchy",
         "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/"
       ]
+    ],
+    "reasoningSteps": [
+      "Suppose the ten stores target ten different counters within that same resident line.",
+      "Which transfer counts depend on the number of modified addresses, and which depend on the number of dirty lines?",
+      "Which payload total changes if you split the counters across two resident lines and evict both?"
     ]
   },
   "advanced-memory-bandwidth": {
@@ -2207,6 +2232,11 @@ window.LearnCases = {
         "Victor Eijkhout, Introduction to High Performance Scientific Computing · Sequential computing",
         "https://theartofhpc.com/istc/sequential.html"
       ]
+    ],
+    "reasoningSteps": [
+      "What delay would remain for the 64-byte request at an arbitrarily large transfer rate?",
+      "Which feature of the time-versus-size lines for 16 and 32 bytes/ns represents the startup cost?",
+      "If the 16,000 bytes arrive as two separate serial requests, how much extra startup time appears?"
     ]
   },
   "advanced-v07-working-set": {
@@ -2273,6 +2303,11 @@ window.LearnCases = {
         "MIT OpenCourseWare, Computation Structures · Caches and the memory hierarchy",
         "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/"
       ]
+    ],
+    "reasoningSteps": [
+      "At the first appearance of D, which four references are still visible in the window?",
+      "Which page disappears from the window when the second D arrives?",
+      "Which additional pages reappear if you widen the final window to six references?"
     ]
   },
   "advanced-simd": {
@@ -2339,6 +2374,11 @@ window.LearnCases = {
         "Victor Eijkhout, Introduction to High Performance Scientific Computing · Sequential computing",
         "https://theartofhpc.com/istc/sequential.html"
       ]
+    ],
+    "reasoningSteps": [
+      "For the 19 readings, sketch the last vector and mark the lanes that have no corresponding input.",
+      "How many more readings could you add before needing a fourth vector group?",
+      "If each reading widens from 32 to 64 bits in the same 256-bit register, how many groups would now carry those 19 readings?"
     ]
   },
   "math-v06-vector-addition": {
@@ -2401,6 +2441,11 @@ window.LearnCases = {
         "OpenStax, University Physics I · 2.3 Algebra of Vectors",
         "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/2-3-algebra-of-vectors/"
       ]
+    ],
+    "reasoningSteps": [
+      "Draw both possible second legs from the same corner at (6,0).",
+      "Which axis of symmetry exchanges the endpoints without moving the corner?",
+      "Why does the common first leg drop out when you subtract one endpoint from the other?"
     ]
   },
   "math-v06-implicit-differentiation": {
@@ -2463,6 +2508,11 @@ window.LearnCases = {
         "OpenStax, Calculus I · 3.8 Implicit Differentiation",
         "https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation"
       ]
+    ],
+    "reasoningSteps": [
+      "What tangent slope would be perpendicular to the radius of slope 4/3 at (3,4)?",
+      "From the shape of the circle, should the tangent predict a height above or below the arc at x = 3.1?",
+      "Does substituting the tangent prediction into x² + y² put that point inside or outside the circle?"
     ]
   },
   "math-v06-radians": {
@@ -2525,6 +2575,11 @@ window.LearnCases = {
         "OpenStax, Precalculus 2e · 5.1 Angles",
         "https://openstax.org/books/precalculus-2e/pages/5-1-angles"
       ]
+    ],
+    "reasoningSteps": [
+      "Mark a second point halfway from the axle to the rim before the 120° turn.",
+      "Which point traces the longer arc, and what fraction of a turn does each complete?",
+      "Why should the two arc-to-radius ratios agree even though the points moved different distances?"
     ]
   },
   "math-v06-unit-circle-coordinates": {
@@ -2587,6 +2642,11 @@ window.LearnCases = {
         "OpenStax, Precalculus · 5.2 Unit Circle, Sine and Cosine Functions",
         "https://openstax.org/books/precalculus/pages/5-2-unit-circle-sine-and-cosine-functions"
       ]
+    ],
+    "reasoningSteps": [
+      "Reflect the arm at 150° across the vertical line through its pivot at (1,3).",
+      "Which endpoint coordinate stays fixed, and what angle describes the reflected arm?",
+      "Why must the midpoint of the two endpoints lie directly above the pivot?"
     ]
   },
   "math-v06-exponential-functions": {
@@ -2649,6 +2709,11 @@ window.LearnCases = {
         "OpenStax, Precalculus 2e · 4.1 Exponential Functions",
         "https://openstax.org/books/precalculus-2e/pages/4-1-exponential-functions"
       ]
+    ],
+    "reasoningSteps": [
+      "What ratio connects the units lost at stages one and two?",
+      "Does the same ratio hold between the losses at stages four and five?",
+      "What starting amount should you recover by adding all five losses to the surviving 32.768 units?"
     ]
   },
   "math-complex": {
@@ -2711,6 +2776,11 @@ window.LearnCases = {
         "OpenStax, Precalculus 2e · 8.5 Polar Form of Complex Numbers",
         "https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers"
       ]
+    ],
+    "reasoningSteps": [
+      "Plot (3,−4) and its image (4,3) with their tails at the origin.",
+      "What does the dot product of these arrows tell you about the angle between them?",
+      "Which quadrant would the tip occupy if the quarter turn had gone clockwise instead?"
     ]
   },
   "physics-v06-lab-explore-wave-interference": {
@@ -2773,6 +2843,11 @@ window.LearnCases = {
         "OpenStax, University Physics I · 16.5 Interference of Waves",
         "https://pressbooks.online.ucf.edu/osuniversityphysics/chapter/16-5-interference-of-waves/"
       ]
+    ],
+    "reasoningSteps": [
+      "At which of the four sampling times could you mistake both active waves for a silent detector?",
+      "Which features of the combined trace would you miss by sampling only at the start and halfway through each period?",
+      "How would your observations change if the first sample came a quarter period later with the same sampling interval?"
     ]
   },
   "physics-gravity": {
@@ -2959,6 +3034,11 @@ window.LearnCases = {
         "RFC 3022 · Traditional NAT and NAPT",
         "https://www.rfc-editor.org/rfc/rfc3022"
       ]
+    ],
+    "reasoningSteps": [
+      "Cover the private addresses in the two connection records.",
+      "Which fields can the server still see when both laptops send to the same destination?",
+      "If port 40002 is reassigned tomorrow, would today’s table explain tomorrow’s reply?"
     ]
   },
   "cloud-dhcp-dora": {
@@ -3021,6 +3101,11 @@ window.LearnCases = {
         "RFC 2131 · DHCPv4 allocation and renewal",
         "https://www.rfc-editor.org/rfc/rfc2131"
       ]
+    ],
+    "reasoningSteps": [
+      "Put the offers from A and B on separate lines with their server identifiers.",
+      "Which part of the client’s selection can A recognize even though the client chose B?",
+      "If A hears the request but B misses it, which participants now have different pictures of the transaction?"
     ]
   },
   "cloud-vlan": {
@@ -3082,7 +3167,16 @@ window.LearnCases = {
       [
         "Cisco · VLANs, trunks and inter-VLAN routing",
         "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html"
+      ],
+      [
+        "Juniper · Access ports, trunk ports and VLAN membership",
+        "https://www.juniper.net/documentation/us/en/software/mist/mist-wired/topics/topic-map/switch-config-options.html"
       ]
+    ],
+    "reasoningSteps": [
+      "Sketch the switch twice, once for each VLAN.",
+      "Where does port 4 appear in the two drawings?",
+      "If the far switch has no VLAN 10 endpoints, how many extra listeners does that trunk actually add?"
     ]
   },
   "cloud-default-gateway": {
@@ -3149,6 +3243,11 @@ window.LearnCases = {
         "RFC 826 · Ethernet address resolution",
         "https://www.rfc-editor.org/rfc/rfc826"
       ]
+    ],
+    "reasoningSteps": [
+      "Write the three candidate routes under each destination and cross out prefixes that do not match.",
+      "Which destinations use a router even though that router itself sits on the local Ethernet segment?",
+      "If the gateway at .2 stops responding, what evidence would distinguish a correct route choice from successful delivery?"
     ]
   },
   "software-v08-deep-dive-python-dictionaries": {
@@ -3211,6 +3310,11 @@ window.LearnCases = {
         "Python · Mapping types and dictionary methods",
         "https://docs.python.org/3/library/stdtypes.html"
       ]
+    ],
+    "reasoningSteps": [
+      "Put one tally beside a label every time it arrives.",
+      "After each prefix of the input, compare the tally total with the number of labels processed so far.",
+      "If you move all three A labels to the end, which properties of the dictionary might change even if the counts agree?"
     ]
   },
   "software-v08-deep-dive-python-sets": {
@@ -3273,6 +3377,11 @@ window.LearnCases = {
         "Python · Set types and operations",
         "https://docs.python.org/3/library/stdtypes.html"
       ]
+    ],
+    "reasoningSteps": [
+      "Pair each registration with at most one matching scanner identifier.",
+      "Which member of the scan history is left over solely because a visitor scanned twice?",
+      "Separate that case from an unregistered arrival, then check whether removing the duplicate changes either group’s membership."
     ]
   },
   "software-v08-deep-dive-python-finally-clause": {
@@ -3335,6 +3444,11 @@ window.LearnCases = {
         "Python · Errors, exceptions and cleanup actions",
         "https://docs.python.org/3/tutorial/errors.html"
       ]
+    ],
+    "reasoningSteps": [
+      "Draw a timeline for each input and mark the instant conversion finishes or fails.",
+      "Could two runs end with the same log entry but leave the caller in different states?",
+      "Which observation just outside the function would tell those runs apart?"
     ]
   },
   "software-v08-deep-dive-git-branch": {
@@ -3397,6 +3511,11 @@ window.LearnCases = {
         "Pro Git · Branches in a nutshell",
         "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
       ]
+    ],
+    "reasoningSteps": [
+      "Draw the two new commits on separate cards, leaving the branch labels loose.",
+      "Can you reconstruct each parent using only the branch that was selected immediately before the commit?",
+      "If you swap the branch labels on your drawing, which facts about the history stay true?"
     ]
   },
   "leadership-v08-deep-dive-toil": {
@@ -3459,6 +3578,11 @@ window.LearnCases = {
         "Google SRE · Eliminating toil",
         "https://sre.google/sre-book/eliminating-toil/"
       ]
+    ],
+    "reasoningSteps": [
+      "Compare two calendars, one tracking the manual checks and one tracking time spent maintaining automation.",
+      "Which weekly costs might grow if check volume doubles and the exception rate stays constant?",
+      "Recalculate the break-even week once with fixed maintenance and once with maintenance proportional to volume."
     ]
   },
   "leadership-v08-deep-dive-load-shedding": {
@@ -3525,6 +3649,11 @@ window.LearnCases = {
         "Google SRE · Addressing cascading failures",
         "https://sre.google/sre-book/addressing-cascading-failures/"
       ]
+    ],
+    "reasoningSteps": [
+      "Draw one row for available work slots and another for incoming requests.",
+      "Which slots must remain empty to preserve the stated reserve?",
+      "If optional requests cost twice as much as essential ones, what unit would preserve the intended reserve?"
     ]
   },
   "leadership-v08-deep-dive-business-impact-analysis": {
@@ -3587,6 +3716,11 @@ window.LearnCases = {
         "NIST SP 800-34 Rev. 1 · Contingency planning and business impact analysis",
         "https://csrc.nist.gov/pubs/sp/800/34/r1/final"
       ]
+    ],
+    "reasoningSteps": [
+      "Put the dispatch deadline at the right edge of a timeline.",
+      "Which task has to finish before application recovery can start, and which must wait for the application?",
+      "If identity recovery slips five minutes, where could the team absorb the delay with every later task still taking its full duration?"
     ]
   },
   "leadership-v08-deep-dive-monitoring-symptoms": {
@@ -3649,6 +3783,11 @@ window.LearnCases = {
         "Google SRE · Monitoring distributed systems",
         "https://sre.google/sre-book/monitoring-distributed-systems/"
       ]
+    ],
+    "reasoningSteps": [
+      "Write the two regional rates with their original numerators and denominators.",
+      "What traffic distribution would an unweighted average of those percentages assume?",
+      "If the healthy region’s traffic doubles with failures fixed, which apparent improvement would affected users never experience?"
     ]
   },
   "cyber-v08-deep-dive-authentication-factor": {
@@ -3711,6 +3850,11 @@ window.LearnCases = {
         "NIST SP 800-63B-4 · Authentication and authenticator management",
         "https://pages.nist.gov/800-63-4/sp800-63b.html"
       ]
+    ],
+    "reasoningSteps": [
+      "Label each prompt with the evidence the service actually checks.",
+      "Would the same digits mean the same thing if one code were memorized and another came from a registered device?",
+      "What would you need to know about the device before classifying that second workflow?"
     ]
   },
   "cyber-v08-deep-dive-csf-govern-function": {
@@ -3777,6 +3921,11 @@ window.LearnCases = {
         "NIST · Framework functions and changes in version 2.0",
         "https://www.nist.gov/cyberframework/faqs"
       ]
+    ],
+    "reasoningSteps": [
+      "Underline the approved data fields and circle the date limit in the supplier agreement.",
+      "Which of those boundaries changes on day nine?",
+      "If the director approves the extra fields, what must the record say to prevent an accidental extension of the original end date?"
     ]
   },
   "cyber-v08-deep-dive-csf-identify-function": {
@@ -3843,6 +3992,11 @@ window.LearnCases = {
         "NIST · Framework functions and changes in version 2.0",
         "https://www.nist.gov/cyberframework/faqs"
       ]
+    ],
+    "reasoningSteps": [
+      "Trace a new dispatcher and an already signed-in dispatcher through the same service diagram.",
+      "Where is dependence on the sign-in provider confirmed for each path?",
+      "What might happen when a session needs renewal halfway through the outage?"
     ]
   },
   "cyber-v08-deep-dive-csf-protect-function": {
@@ -3913,6 +4067,11 @@ window.LearnCases = {
         "OWASP · Authorization testing and enforcement",
         "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
       ]
+    ],
+    "reasoningSteps": [
+      "Write Dana’s edit decisions as a pair ordered by course A then course B.",
+      "Would counting only the number of allowed edits detect a missed transfer?",
+      "Which checks would distinguish a stale assignment from a new grant added without removing the old one?"
     ]
   }
 };

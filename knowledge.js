@@ -228,8 +228,10 @@
   }
   function isInteractiveExperience(l){return Boolean(l.interactive)||l.kind==='Lab';}
   function lessonCard(l){
-    const d=domainMap.get(l.domain), isSaved=saved.has(l.id), isDone=completed.has(l.id), pop=isInteractiveExperience(l);
-    return `<article class="lesson-card${isDone?' completed':''}${pop?' standalone-tile':''}" tabindex="0" role="link" data-lesson="${esc(l.id)}" data-popout="${pop?'1':'0'}" aria-label="${pop?'Open interactive experience in a new tab: ':'Open '}${esc(l.title)}">
+    const d=domainMap.get(l.domain), isSaved=saved.has(l.id), isDone=completed.has(l.id), lens=$('#record-filter')?.value;
+    const pop=isInteractiveExperience(l) && !['guided','source','video','labs'].includes(lens);
+    const entry=lens==='video'?'video':lens==='labs'?'lab':'overview';
+    return `<article class="lesson-card${isDone?' completed':''}${pop?' standalone-tile':''}" tabindex="0" role="link" data-lesson="${esc(l.id)}" data-entry="${entry}" data-popout="${pop?'1':'0'}" aria-label="${pop?'Open interactive experience in a new tab: ':'Open '}${esc(l.title)}">
       <div class="topline"><span class="kind">${esc(l.kind)}</span><span>·</span><span>${esc(d.name)}</span><span class="verified-mini" title="Evidence links are available inside this lesson">${l.editorialReview?.status==='reviewed'?'Reviewed lesson':window.LearnPractice?.study(l)?'Worked lesson':l.verification?.parentLessonId?'Derived practice':'Sources listed'}</span></div>
       <h3>${esc(l.title)}</h3><p>${esc(l.summary)}</p>
       <div class="bottomline"><span>${esc(l.difficulty)} · ${l.minutes} min${pop?' · opens full screen':''}</span><button class="save-mini${isSaved?' saved':''}" type="button" data-save="${esc(l.id)}" aria-label="${isSaved?'Remove from saved':'Save lesson'}">${isSaved?'♥':'♡'}</button></div>
@@ -266,7 +268,7 @@
         const l=lessonMap.get(card.dataset.lesson);if(!l)return;
         if(card.dataset.popout==='1'){
           window.open(standaloneExperienceURL(l,'lab'),'_blank','noopener,noreferrer');
-        }else openLesson(l.id);
+        }else openLesson(l.id,true,card.dataset.entry);
       };
       card.addEventListener('click',e=>{if(!e.target.closest('[data-save]'))go()});
       card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('[data-save]')){e.preventDefault();go()}});
@@ -413,7 +415,9 @@
       }
       // Do not replace a visitor's in-progress video URL or another edited field.
       if(host.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+      const expanded = host.querySelector('[data-source-case] details[open]');
       host.innerHTML=lessonPageHTML(l,view);bindLessonPage(l);
+      if (expanded) host.querySelector('[data-source-case] details')?.setAttribute('open','');
     });
   }
   function bindPackRetry(l){const retry=$('[data-retry-pack]');if(retry)retry.onclick=()=>{retry.disabled=true;retry.textContent='Loading…';hydrateTeachingPack(l,lessonViewName)};}
@@ -509,7 +513,28 @@
       $('[data-video-load]')?.focus();
     };
   }
-  function practicalLabHTML(l,g){return `<div class="lab-blueprint"><div><p class="eyebrow">PRACTICAL LAB BLUEPRINT</p><h3>Predict → test → compare → verify → explain.</h3><p>The lab is designed to make you use the idea instead of merely rereading it.</p></div><ol>${(g.labPlan||[]).map((x,i)=>`<li><span>${i+1}</span><p>${esc(x)}</p></li>`).join('')}</ol></div>`}
+  function practicalLabHTML(l,g){
+    const sequence = steps => `<ol>${(steps||[]).map((step,i)=>`<li><span>${i+1}</span><p>${esc(step)}</p></li>`).join('')}</ol>`;
+    const prior = g.priorLab ? `<details class="lp-key lp-prior"><summary>Try a second investigation</summary>
+      <div class="lab-blueprint"><h3>${esc(g.priorLab.question)}</h3>${sequence(g.priorLab.steps)}</div></details>` : '';
+    return `<div class="lab-blueprint"><div><p class="eyebrow">PRACTICAL LAB</p>
+      <h3>${esc(g.essentialQuestion)}</h3></div>${sequence(g.labPlan)}</div>${prior}`;
+  }
+  function activityHTML(l){
+    const activity=window.LearnPractice?.activity(l);
+    if(!activity)return '';
+    const {concept,format,prompt}=activity;
+    const href='lesson.html?lesson='+encodeURIComponent(concept.id)+'&amp;view=explain';
+    return `<section class="lp-case" data-source-case="${esc(concept.id)}">
+      <p class="eyebrow">${esc(format)}</p>
+      <h2>${esc(concept.title)}</h2>
+      <div class="lp-example">${paras(concept.example)}</div>
+      <p class="lp-task">${esc(prompt || l.example)}</p>
+      <details class="lp-key"><summary>Check your reasoning</summary>
+        ${paras(concept.explanation)}
+        <a href="${href}">Read the source lesson →</a>
+      </details></section>`;
+  }
   function handsOnFallback(l){return `<div class="hands-on-card evidence-lab"><p class="eyebrow">GUIDED EVIDENCE ACTIVITY</p><h3>Predict → test → verify → explain.</h3><div class="lab-checks"><label><input type="checkbox"> 1. State the rule from memory before looking.</label><label><input type="checkbox"> 2. Work through the scenario or calculation.</label><label><input type="checkbox"> 3. Open the authoritative source and find the supporting statement.</label><label><input type="checkbox"> 4. Explain any difference between your prediction and the evidence.</label></div><label class="lab-notes">Your prediction / working notes<p>Use the working notes below to save your prediction and observations.</p></label><div class="callout"><strong>Scenario</strong><p>${esc(l.example)}</p></div><details class="evidence-reveal"><summary>Reveal the verified claim</summary><p>${esc((l.verifiedClaims&&l.verifiedClaims[0])||l.takeaway)}</p><p class="muted">Compare this with your prediction, then use the Evidence view to inspect the source itself.</p></details></div>`}
   function memoryLadderHTML(l,g){return `<div class="memory-ladder">${(g.memoryLadder||[]).map((x,i)=>`<article><span>${i+1}</span><div><strong>${i<2?'Recall':i<4?'Apply':'Teach / verify'}</strong><p>${esc(x)}</p></div></article>`).join('')}</div>`}
   function teachBackHTML(l,g){const savedText=teachbackState[l.id]||'';return `<div class="teachback-studio"><div><p class="eyebrow">TEACH-BACK STUDIO</p><h3>If you can explain the boundary, you are less likely to memorize the wrong thing.</h3><p>Write a short explanation for a beginner. Then check it against the rubric. This tool does not automatically grade free-form writing.</p></div><label>Your explanation<textarea rows="6" data-teachback-text placeholder="Explain ${esc(l.title)} in your own words…">${esc(savedText)}</textarea></label><div class="teachback-actions"><button class="button" type="button" data-save-teachback>Save locally</button><button class="button primary" type="button" data-show-rubric>Show self-check rubric</button></div><div class="teachback-rubric" data-teachback-rubric hidden><label><input type="checkbox"> I stated the central idea without contradicting the verified claim.</label><label><input type="checkbox"> I kept analogies clearly separate from literal facts.</label><label><input type="checkbox"> I included an example or application.</label><label><input type="checkbox"> I named at least one limit, misconception, or evidence boundary.</label><label><input type="checkbox"> I can identify where the claim is verified.</label><div class="claim-focus"><span>✓</span><p>${esc(g.verifiedBoundary)}</p></div></div></div>`}
@@ -522,12 +547,12 @@
   }
   function lessonPageHTML(l,view){
     const study=window.LearnPractice?.study(l), g=deepGuide(l), status=packStatus(l), obj=l.objectives?.length?section('objectives','What you’ll learn',`<ul>${l.objectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'';
-    if(view==='overview')return `${status}${section('essential-question','Essential question',`<div class="essential-question"><span>?</span><p>${esc(g.essentialQuestion)}</p></div>`)}${study?section('prior-skills','Before you start',`<p>${esc(study.prerequisite)}</p>`):''}${obj}${siblingLab(l)}${section('takeaway','Big idea',`<div class="callout"><strong>Remember this</strong><p>${esc(l.takeaway)}</p></div>`)}${modeSwitcherHTML()}<div class="overview-next"><button class="button primary" type="button" data-jump-view="explain">Start the explanation →</button></div>`;
-    if(view==='explain')return `${status}${modeSwitcherHTML()}${explainHTML(l,g)}${flagshipCompanion(l)}`;
+    if(view==='overview')return `${status}${activityHTML(l)}${section('essential-question','Essential question',`<div class="essential-question"><span>?</span><p>${esc(g.essentialQuestion)}</p></div>`)}${study?section('prior-skills','Before you start',`<p>${esc(study.prerequisite)}</p>`):''}${obj}${siblingLab(l)}${section('takeaway','Big idea',`<div class="callout"><strong>Remember this</strong><p>${esc(l.takeaway)}</p></div>`)}${modeSwitcherHTML()}<div class="overview-next"><button class="button primary" type="button" data-jump-view="explain">Start the explanation →</button></div>`;
+    if(view==='explain')return `${status}${modeSwitcherHTML()}${activityHTML(l)}${explainHTML(l,g)}${flagshipCompanion(l)}`;
     if(view==='visual')return `${status}${section('visual-map','Concept visual',flagshipModel(l)+(window.LearningVisuals?.render(l)||conceptVisualHTML(l,g)))}${l.interactive?section('visual-model','Change a parameter. Inspect the result.',interactiveShell(l.interactive,l)):section('visual-reasoning','Follow the reasoning path',reasoningHTML(g))}<div class="overview-next"><button class="button primary" type="button" data-jump-view="lab">Work the Lab →</button></div>`;
     if(view==='video')return `${status}${section('video-companion','Watch in this lesson',videoCompanionHTML(l,g))}${section('video-prompts','Watch actively',`<div class="watch-prompts"><article><strong>Before</strong><p>${esc(window.LearnPractice?.study(l)?.question || l.title + ' • What do you expect to see?')}</p></article><article><strong>During</strong><p>Pause when a new term appears. Compare it with the site glossary and lesson claim.</p></article><article><strong>After</strong><p>${esc(window.LearnPractice?.study(l)?.memoryLadder[2] || 'Identify one claim to check against the sources in Evidence.')}</p></article></div>`)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="lab">Go to the Lab →</button></div>`;
-    if(view==='lab')return `${status}${window.LearnPractice?.hasLab(l)?'':siblingLab(l)}${flagshipModel(l)+(window.LearningVisuals?.render(l)||'')}${l.flagship?section('authored-experiment','Run the authored experiment',window.LearningExperiments?.shell(l.flagship.experiment)||'<p>The experiment module could not load. Use the downloadable notebook below.</p>'):''}${section('lab-plan','Lab method',practicalLabHTML(l,g))}${section('example','Scenario / worked example',`<p>${esc(l.example)}</p>`)}${l.interactive?section('interactive','Interactive model',interactiveShell(l.interactive,l)):section('apply','Guided evidence activity',handsOnFallback(l))}${labWorkspace(l)}${flagshipCompanion(l)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="practice">Practice from Memory →</button></div>`;
-    if(view==='practice')return `${status}${l.quiz ? section('check',l.quiz.kind==='source-match'?'Match the concept':'Check your understanding',renderQuiz(l)) : ''}${section('memory-preview','Try without notes',memoryLadderHTML(l,{memoryLadder:(g.memoryLadder||[]).slice(0,4)}))}<details class="lp-key"><summary>Compare with the worked example</summary>${paras(l.example)}</details><div class="practice-complete"><button class="button primary" type="button" data-jump-view="review">Review & Teach Back →</button><button class="button" type="button" data-jump-view="evidence">Inspect evidence →</button></div>`;
+    if(view==='lab')return `${status}${activityHTML(l)}${window.LearnPractice?.hasLab(l)?'':siblingLab(l)}${flagshipModel(l)+(window.LearningVisuals?.render(l)||'')}${l.flagship?section('authored-experiment','Run the authored experiment',window.LearningExperiments?.shell(l.flagship.experiment)||'<p>The experiment module could not load. Use the downloadable notebook below.</p>'):''}${section('lab-plan','Lab method',practicalLabHTML(l,g))}${section('example','Scenario / worked example',`<p>${esc(l.example)}</p>`)}${l.interactive?section('interactive','Interactive model',interactiveShell(l.interactive,l)):section('apply','Guided evidence activity',handsOnFallback(l))}${labWorkspace(l)}${flagshipCompanion(l)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="practice">Practice from Memory →</button></div>`;
+    if(view==='practice')return `${status}${activityHTML(l)}${l.quiz ? section('check',l.quiz.kind==='source-match'?'Match the concept':'Check your understanding',renderQuiz(l)) : ''}${section('memory-preview','Try without notes',memoryLadderHTML(l,{memoryLadder:(g.memoryLadder||[]).slice(0,4)}))}<details class="lp-key"><summary>Compare with the worked example</summary>${paras(l.example)}</details><div class="practice-complete"><button class="button primary" type="button" data-jump-view="review">Review & Teach Back →</button><button class="button" type="button" data-jump-view="evidence">Inspect evidence →</button></div>`;
     if(view==='review')return status+reviewHTML(l,g);
     return status+evidenceSection(l);
   }
@@ -546,14 +571,14 @@
   function setAmbientSuppressed(active){
     document.dispatchEvent(new CustomEvent('portfolio:ambient-suppression',{detail:{active:Boolean(active||labAudioActive),reason:'lesson'}}));
   }
-  function openLesson(id,push=true){
+  function openLesson(id,push=true,entry='overview'){
     const l=lessonMap.get(id); if(!l)return;
     const dedicatedLessonPage=/(?:^|\/)lesson\.html$/i.test(location.pathname);
     if(!dedicatedLessonPage){
       const u=new URL('lesson.html',location.href);
       u.searchParams.set('lesson',id);
       const from = new URL(location.href);
-      u.searchParams.set('view',push?'overview':lessonViewFromURL());
+      u.searchParams.set('view',push?entry:lessonViewFromURL());
       if (!push && from.searchParams.get('standalone')==='1') u.searchParams.set('standalone','1');
       if(push) location.assign(u); else location.replace(u);
       return;

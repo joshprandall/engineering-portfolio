@@ -65,3 +65,9 @@
   #lesson-article .lesson-page-tabs {gap:.25rem}
   #lesson-article .lesson-page-tabs button {padding-inline:0; font-size:clamp(.68rem,3.1vw,.86rem)}
 }
+.lp-case {max-width:75ch; margin-block:1.1rem 2rem}
+.lp-case .lp-example {line-height:1.72; padding-inline-start:1rem; border-inline-start:3px solid var(--accent)}
+.lp-case .lp-task {font-weight:600; line-height:1.55}
+.lp-case a {color:var(--accent2); text-decoration:underline; text-underline-offset:.2em}
+.lp-key summary {padding-block:.45rem}
+.lp-case details p {line-height:1.7}
