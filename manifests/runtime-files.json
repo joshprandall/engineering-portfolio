@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "3043780bc0e662d3dee9246ffc5e7921f73a20ba",
+  "sourceCommit": "06192b5677329e9b4ae8debf1b46d23e52c059e7",
   "bytePolicy": "Exact Git blobs; artifacts verified against committed SHA-256 and size.",
   "files": [
     {
@@ -2451,11 +2451,11 @@
     },
     {
       "path": "geometric-lab/index.html",
-      "size": 5109,
-      "sha256": "6a6eb8acca2aa338ff64549089e098f5d5208a96d6feb90aef48804bf3773081",
+      "size": 5172,
+      "sha256": "e9229b17d389a41524d326ea1a8f36e7381e4a33b86b35f1dcba85136a6b8c0d",
       "source": {
         "kind": "git-blob",
-        "blob": "d7225b692ea7f61be79bfda198765735052b5112"
+        "blob": "47f37a6c3e09c96f1391ef1730d4d8f9e9b07045"
       },
       "owningComponent": "geometric-lab",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2550,11 +2550,11 @@
     },
     {
       "path": "knowledge.css",
-      "size": 90857,
-      "sha256": "7d24afa48a6f00f8694faca631eb76fb35d0ce3266ed538d9901482df45dc70c",
+      "size": 90899,
+      "sha256": "aa7875ebdb39548084f4bf7d0115467f881d866fb27b0fc908f9473d609dd2cf",
       "source": {
         "kind": "git-blob",
-        "blob": "49f55c53f18904ce5b70e87d73d4940ef0984445"
+        "blob": "7e180c09334f3a0e4ddccc3d1cc2885183e99aa2"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3540,11 +3540,11 @@
     },
     {
       "path": "qubit-preview-20260921/index.html",
-      "size": 9164,
-      "sha256": "dd90c16aa565bb3ce7b4bf57c13acdb288144737e329ec5d8cf54ab3284197b2",
+      "size": 9227,
+      "sha256": "e8a33bca251773820f14bd5b79986e673eff5ab506b622b67d96fa3d74514e80",
       "source": {
         "kind": "git-blob",
-        "blob": "6bfed39f36a5e44eec6158fbe7f6a6616c290934"
+        "blob": "1dfb426005e7df83ebcde267b34d42cf22f32ac7"
       },
       "owningComponent": "qubit-preview-20260921",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3600,6 +3600,17 @@
       "source": {
         "kind": "git-blob",
         "blob": "03a38ce6e3ce703ef8cae50f96a78e5c0ee7d961"
+      },
+      "owningComponent": "portfolio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "science-control-surfaces.css",
+      "size": 1717,
+      "sha256": "387d1149556916a3d191c027dc84afaa69a081779631daba54ac2688f00ca438",
+      "source": {
+        "kind": "git-blob",
+        "blob": "54b1aeee6bf53eea46853be619fa2d79bb0d1fde"
       },
       "owningComponent": "portfolio",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3690,6 +3701,17 @@
         "blob": "103185dd418a0dc0fa619a46d66669b154e38f0d"
       },
       "owningComponent": "site-audio",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "site-control-surfaces.css",
+      "size": 1969,
+      "sha256": "10bb752651be90c5501c63e7eeb608d49c374b1f9f898598316f73474c6bf58a",
+      "source": {
+        "kind": "git-blob",
+        "blob": "14cae78a9b0e94bc0d4549b8e3c6a1e26cc971d1"
+      },
+      "owningComponent": "site-control-surfaces",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
@@ -3848,36 +3870,16 @@
     },
     {
       "path": "styles.css",
-      "size": 19530,
-      "sha256": "1302db176b50a2a48a0136a79fca499bfa6612c534d1eddeb84221cdc0f76100",
+      "size": 19572,
+      "sha256": "3943a958414dfd726577a66d1e1832f56899014580ee368be1eaee8d87fac84d",
       "source": {
         "kind": "git-blob",
-        "blob": "9ae861adae46c22260d30ecb0991af59605d6c2e"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "science-control-surfaces.css",
-      "size": 1717,
-      "sha256": "387d1149556916a3d191c027dc84afaa69a081779631daba54ac2688f00ca438",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "site-control-surfaces.css",
-      "size": 1969,
-      "sha256": "10bb752651be90c5501c63e7eeb608d49c374b1f9f898598316f73474c6bf58a",
-      "source": {
-        "kind": "candidate-worktree"
+        "blob": "728e330548f869062d27513f8ff2ee458e27e862"
       },
       "owningComponent": "portfolio",
       "deploymentClassification": "KEEP_PRODUCTION"
     }
   ],
-  "fileCount": 347,
-  "byteSize": 448614267
+  "fileCount": 349,
+  "byteSize": 448618163
 }
