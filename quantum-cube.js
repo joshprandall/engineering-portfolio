@@ -60,7 +60,18 @@
     ctx.fillStyle=light?'#f5fdff':'#aec9d4';ctx.textAlign='center';ctx.font=light?'800 11px system-ui,sans-serif':'700 10px system-ui,sans-serif';ctx.fillText('QUBIT A',ax,cy+s*2.1);ctx.fillText('QUBIT B',bx,cy+s*2.1);
     ctx.fillStyle=light?'#9cebf4':'#79b2c1';ctx.font=light?'800 10px system-ui,sans-serif':'700 9px system-ui,sans-serif';ctx.fillText('ONE JOINT QUANTUM STATE',cx,h*.9);
   }
-  function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);width=r.width;height=r.height;canvas.width=Math.max(2,Math.round(width*d));canvas.height=Math.max(2,Math.round(height*d));ctx.setTransform(d,0,0,d,0,0);draw();}
+  function resize(){
+    // The stylesheet gives the canvas a block layout and a fixed CSS height.
+    // Before that, resizing its bitmap would also multiply its intrinsic size.
+    if(getComputedStyle(canvas).display==='inline')return;
+    const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+    if(!r.width||!r.height)return;
+    width=r.width;height=r.height;
+    const w=Math.max(2,Math.round(width*d)),h=Math.max(2,Math.round(height*d));
+    if(canvas.width!==w)canvas.width=w;
+    if(canvas.height!==h)canvas.height=h;
+    ctx.setTransform(d,0,0,d,0,0);draw();
+  }
   function tick(now){raf=0;const dt=Math.min((now-last)/1000||.016,.04);last=now;if(!paused&&!reduced.matches&&document.body.dataset.motion!=='paused')time+=dt;draw();schedule();}
   function schedule(){if(!raf&&visible&&!document.hidden&&!paused&&!reduced.matches&&document.body.dataset.motion!=='paused'){last=performance.now();raf=requestAnimationFrame(tick);}}
   function pauseLabel(){pause.textContent=paused?'Resume cubes':'Pause cubes';pause.setAttribute('aria-pressed',String(paused));}
@@ -70,6 +81,7 @@
   new MutationObserver((changes)=>{if(changes.some(change=>change.attributeName==='data-theme'))draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   document.addEventListener('visibilitychange',schedule);
   new ResizeObserver(resize).observe(canvas);
+  if(document.readyState!=='complete')window.addEventListener('load',resize,{once:true});
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();},{rootMargin:'120px'}).observe(canvas);
 
   const ideal=()=>basis.value==='YY'?[0,.5,.5,0]:basis.value==='ZX'?[.25,.25,.25,.25]:[.5,0,0,.5];

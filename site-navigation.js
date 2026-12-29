@@ -11,7 +11,20 @@
     header?.classList.add('site-global-header');
     const tools=menu.closest('.global-controls,.header-tools,.tools');
     tools?.classList.remove('header-tools');
-    tools?.classList.add('global-controls','tools');new ResizeObserver(()=>document.documentElement.style.setProperty('--header-height',header.getBoundingClientRect().height+'px')).observe(header);
+    tools?.classList.add('global-controls','tools');
+    // Publishing layout variables inside a resize delivery can trigger a second
+    // delivery before WebKit has finished restoring a page from history.
+    let pendingHeader = 0;
+    new ResizeObserver(()=>{
+      if(pendingHeader) return;
+      pendingHeader=requestAnimationFrame(()=>{
+        pendingHeader=0;
+        const height=header.getBoundingClientRect().height;
+        const style=document.documentElement.style;
+        if(height>0 && style.getPropertyValue('--header-height')!==height+'px')
+          style.setProperty('--header-height',height+'px');
+      });
+    }).observe(header);
     document.querySelector('[data-learning-search]')?.addEventListener('click',()=>{
       const input=[...document.querySelectorAll('#knowledge-search,#glossary-search,#vnext-path-search')].find(node=>node.getClientRects().length&&!node.disabled);
       if(input){input.scrollIntoView({block:'center'});input.focus();return;}

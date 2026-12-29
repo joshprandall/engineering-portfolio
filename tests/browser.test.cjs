@@ -58,6 +58,15 @@ async function run(){
    await page.locator('#bell-basis').selectOption('ZX');await page.locator('#bell-measure').click();assert.match(await page.locator('#bell-result').innerText(),/1,000 simulated pairs/);
    await page.locator('#bell-basis').selectOption('ZZ');
    await page.locator('#quantum-cube').scrollIntoViewIfNeeded();
+   await page.waitForFunction(()=>{
+    const canvas=document.getElementById('quantum-cube'),size=canvas.getBoundingClientRect();
+    const scale=Math.min(devicePixelRatio||1,2);
+    const header=document.querySelector('header.site-global-header');
+    const measured=parseFloat(document.documentElement.style.getPropertyValue('--header-height'));
+    return size.width>0 && size.height>0 && canvas.width===Math.round(size.width*scale)
+      && canvas.height===Math.round(size.height*scale) && measured>0
+      && Math.abs(header.getBoundingClientRect().height-measured)<1;
+   },null,{timeout:5000});
    const capture=()=>page.locator('#quantum-cube').evaluate(c=>c.toDataURL());
    let frame=await capture(),animated=false;for(let attempt=0;attempt<6&&!animated;attempt++){await page.waitForTimeout(120);animated=(await capture())!==frame;}assert(animated,'Cubes animate');
    await page.locator('#cube-pause').click();await page.waitForTimeout(80);frame=await capture();await page.waitForTimeout(140);assert.equal(await capture(),frame,'Cube pause stops rendering motion');await page.locator('#cube-pause').click();
