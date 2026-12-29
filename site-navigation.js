@@ -46,14 +46,20 @@
       if(!current || sections.scrollWidth<=sections.clientWidth)return;
       const rail=sections.getBoundingClientRect(), tab=current.getBoundingClientRect();
       if(tab.left<rail.left || tab.right>rail.right)sections.scrollTo({
-        left:sections.scrollLeft+tab.left-rail.left-(rail.width-tab.width)/2,
+        left:current===sections.lastElementChild ? sections.scrollWidth :
+          sections.scrollLeft+tab.left-rail.left-(rail.width-tab.width)/2,
         behavior:'instant'
       });
     };
     if(sections){
       // The deferred reader marks its link after this shared script runs.
-      if(document.readyState==='complete')requestAnimationFrame(revealSection);
-      else document.addEventListener('DOMContentLoaded',revealSection,{once:true});
+      const align=()=>{
+        // Wait for final link widths, especially on the last section.
+        if(document.fonts)document.fonts.ready.then(revealSection);
+        else requestAnimationFrame(revealSection);
+      };
+      if(sections.querySelector('[aria-current="page"]'))align();
+      else document.addEventListener('DOMContentLoaded',align,{once:true});
     }
     nav.id=nav.id||'primary-nav';
     const canonicalItems=[{"path":"index.html","label":"Home"},{"path":"about.html","label":"About Me"},{"path":"projects.html","label":"Projects"},{"path":"security-research.html","label":"Security Research"},{"path":"learn.html","label":"Learn"},{"path":"game-development.html","label":"Game Development"},{"path":"ai-development.html","label":"AI Development"}];

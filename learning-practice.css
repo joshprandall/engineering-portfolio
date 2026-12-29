@@ -1,6 +1,7 @@
 /* Compact reader controls. Keep the portfolio's shared palette and scene. */
 .skip:focus {transition:none!important}
 .learn-page-nav {scroll-padding-inline:.5rem}
+.learn-page-nav::after {content:"";flex:0 0 .5rem}
 .learn-page-nav a {display:inline-flex;align-items:center;min-height:44px}
 .learn-page-nav a[aria-current="page"] {font-weight:700;text-decoration:underline;text-underline-offset:.25em}
 body[data-library-page] :is(.learn-page-nav a, .lp-key summary, .vnext-syllabus summary,
