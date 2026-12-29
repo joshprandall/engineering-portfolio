@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "e491d1b8720f559e5bfb2c05baa069ce00454121",
+  "sourceCommit": "c85e9b8bb54ab2aaf64b9d8f3b5952fd2f9264c0",
   "bytePolicy": "Exact Git blobs; artifacts verified against committed SHA-256 and size.",
   "files": [
     {
@@ -3683,11 +3683,11 @@
     },
     {
       "path": "site-navigation.js",
-      "size": 6831,
-      "sha256": "b78ddf082e909204cd11428440841bf1c6c0a164aa59f01d33aee36f6ee2ea7a",
+      "size": 7158,
+      "sha256": "3c859b44bd91cb25ccfad4471b8a63ec12c123e5e91ea371b212f11b21bc0d0a",
       "source": {
         "kind": "git-blob",
-        "blob": "c750b5de95d0d962d6554dc42841cad69ffbc156"
+        "blob": "1d51a658474c92f7302ee5a86d8efde68c92de12"
       },
       "owningComponent": "site-navigation",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3848,5 +3848,5 @@
     }
   ],
   "fileCount": 346,
-  "byteSize": 446948923
+  "byteSize": 446949250
 }
