@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "689fc30fdedc98ed1cade636404f595c8866da86",
+  "sourceCommit": "d9125f3c579486cc9037221beda1429611366c34",
   "bytePolicy": "Exact Git blobs; artifacts verified against committed SHA-256 and size.",
   "files": [
     {
@@ -3705,11 +3705,11 @@
     },
     {
       "path": "site-control-surfaces.css",
-      "size": 1969,
-      "sha256": "10bb752651be90c5501c63e7eeb608d49c374b1f9f898598316f73474c6bf58a",
+      "size": 2253,
+      "sha256": "ae950dc8741442f22a65f26e356f241143358c7103c7fc0dd3a5525b45ed59ec",
       "source": {
         "kind": "git-blob",
-        "blob": "14cae78a9b0e94bc0d4549b8e3c6a1e26cc971d1"
+        "blob": "cc2197839e49cbd6c965d8387221e82b503e0fc1"
       },
       "owningComponent": "site-control-surfaces",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3881,5 +3881,5 @@
     }
   ],
   "fileCount": 349,
-  "byteSize": 448618163
+  "byteSize": 448618447
 }
