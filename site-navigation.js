@@ -5,6 +5,10 @@
     const nav=document.querySelector('header #primary-nav, header.site-header nav'),menu=document.querySelector('header #menu, header #mobile-menu');
     if(!nav||!menu||menu.dataset.navOwner)return;
     const header=menu.closest('header');
+    // A fragment on its own scrolls to a main landmark but can leave the
+    // keyboard cursor in the header. Keep the landmark out of the Tab order.
+    const main=document.querySelector('main');
+    if(main && !main.hasAttribute('tabindex'))main.tabIndex=-1;
     // The Learn library historically carried its own header classes. Normalize
     // every global header to the portfolio shell so appearance and controls are identical.
     header?.classList.remove('site-header');
@@ -34,22 +38,86 @@
       const focusLearning=()=>document.querySelector('#knowledge-search')?.focus();
       requestAnimationFrame(focusLearning);addEventListener('load',()=>setTimeout(focusLearning,150),{once:true});
     }
+    // Keep the active Learn section visible on narrow screens without moving
+    // the page away from a deep link or taking focus from the search field.
+    const sections=document.querySelector('.learn-page-nav');
+    const revealSection=()=>{
+      const current=sections.querySelector('[aria-current="page"]');
+      if(!current || sections.scrollWidth<=sections.clientWidth)return;
+      const rail=sections.getBoundingClientRect(), tab=current.getBoundingClientRect();
+      if(tab.left<rail.left || tab.right>rail.right)sections.scrollTo({
+        left:sections.scrollLeft+tab.left-rail.left-(rail.width-tab.width)/2,
+        behavior:'instant'
+      });
+    };
+    if(sections){
+      // The deferred reader marks its link after this shared script runs.
+      if(document.readyState==='complete')requestAnimationFrame(revealSection);
+      else document.addEventListener('DOMContentLoaded',revealSection,{once:true});
+    }
     nav.id=nav.id||'primary-nav';
     const canonicalItems=[{"path":"index.html","label":"Home"},{"path":"about.html","label":"About Me"},{"path":"projects.html","label":"Projects"},{"path":"security-research.html","label":"Security Research"},{"path":"learn.html","label":"Learn"},{"path":"game-development.html","label":"Game Development"},{"path":"ai-development.html","label":"AI Development"}];
     const currentPath=location.pathname.split('/').pop()||'index.html';
-    const canonicalCurrent=['expertise-experience.html','resume.html','direction.html'].includes(currentPath)?'about.html':currentPath;
-    const buildLinks=items=>items.map(item=>{const a=document.createElement('a');a.href=item.path;a.textContent=item.label;if(item.path===canonicalCurrent)a.setAttribute('aria-current','page');return a;});
-    nav.replaceChildren(...buildLinks(canonicalItems));
+    function sectionFor(page){
+      if(['expertise-experience.html','resume.html','direction.html'].includes(page))return 'about.html';
+      if(['play-evil-wizard.html','game-tools.html','engine-development.html','project-battle-chess.html'].includes(page))return 'game-development.html';
+      if(page.startsWith('project-')||page==='agent-workbench.html')return 'projects.html';
+      if(page.startsWith('learn-')||page==='lesson.html')return 'learn.html';
+      if(page.startsWith('ai-'))return 'ai-development.html';
+      return page;
+    }
+    const currentSection=sectionFor(currentPath);
+    function setLinks(items,section){
+      // Keep existing anchors (especially the focused one) when metadata
+      // arrives after the learner has opened the menu.
+      const existing=new Map([...nav.querySelectorAll('a')].map(a=>[a.getAttribute('href'),a]));
+      const links=items.map(item=>{
+        const a=existing.get(item.path)||document.createElement('a');
+        if(a.getAttribute('href')!==item.path)a.href=item.path;
+        if(a.textContent!==item.label)a.textContent=item.label;
+        if(item.path===section)a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+        return a;
+      });
+      if(links.length===nav.children.length && links.every((a,i)=>a===nav.children[i]))return;
+      const focused=nav.contains(document.activeElement) && document.activeElement;
+      nav.replaceChildren(...links);
+      if(focused)(links.includes(focused)?focused:menu).focus();
+    }
+    setLinks(canonicalItems,currentSection);
     menu.dataset.navOwner='site-navigation';document.body.classList.add('header-menu');
     const close=(restore=false)=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');if(restore)menu.focus();};
     menu.setAttribute('aria-controls',nav.id);close();
-    menu.addEventListener('click',()=>{const open=!nav.classList.contains('open');nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+    // The navigation precedes the trigger in the DOM. Enter, Space and
+    // assistive-technology activation should lead directly to the links.
+    const open=()=>{
+      nav.classList.add('open');
+      menu.setAttribute('aria-expanded','true');
+      menu.setAttribute('aria-label','Close navigation');
+    };
+    menu.addEventListener('click',event=>{
+      if(nav.classList.contains('open'))return close();
+      open();
+      if(event.detail===0)nav.querySelector('a')?.focus();
+    });
+    menu.addEventListener('keydown',event=>{
+      if(event.key!=='ArrowDown' && event.key!=='ArrowUp')return;
+      event.preventDefault();
+      open();
+      nav.querySelector(event.key==='ArrowUp'?'a:last-child':'a')?.focus();
+    });
+    nav.addEventListener('keydown',event=>{
+      if(event.key==='Tab' && event.shiftKey && event.target===nav.querySelector('a')){
+        event.preventDefault();
+        close(true);
+      }
+    });
     nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});
     document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))close();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){e.preventDefault();close(true);}});
     nav.addEventListener('focusout',()=>setTimeout(()=>{if(!nav.contains(document.activeElement)&&document.activeElement!==menu)close();},0));
     fetch(new URL('assets/site-navigation.json',base)).then(r=>{if(!r.ok)throw Error('Navigation metadata unavailable');return r.json();}).then(data=>{
-      const page=location.pathname.split('/').pop()||'index.html';const current=data.parents[page]||page;nav.replaceChildren(...data.items.map(item=>{const a=document.createElement('a');a.href=item.path;a.textContent=item.label;if(item.path===current)a.setAttribute('aria-current','page');return a;}));
+      setLinks(data.items,data.parents[currentPath]||currentSection);
     }).catch(()=>{/* Server-rendered valid links remain available when metadata cannot load. */});
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();

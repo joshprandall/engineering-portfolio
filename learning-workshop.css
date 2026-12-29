@@ -1,4 +1,5 @@
 /* Only workshop content. The shared shell owns the backdrop and display preferences. */
+.skip:focus {transition:none!important}
 .workshop {
   --ws-deep:#10272f;
   --ws-teal:#7ee1d4;
@@ -38,7 +39,10 @@
 .workshop :is(input,select,button) {font:inherit;accent-color:var(--ws-teal)}
 .workshop :is(a,button,input,select,summary):focus-visible {outline:3px solid var(--ws-gold);outline-offset:3px}
 .workshop :is(a,button,input,select,summary,#ws-case,#ws-question) {scroll-margin-block-start:calc(var(--header-height,80px) + 1rem)}
-.workshop #ws-question:focus {outline:none}
+.workshop #ws-question:focus-visible {
+  outline:3px solid var(--ws-gold);
+  outline-offset:4px;
+}
 .ws-top,.ws-bar,.ws-footer,.ws-links,.ws-footer label {
   display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;
 }

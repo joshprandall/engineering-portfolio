@@ -118,6 +118,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -215,6 +216,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -942,7 +944,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -1028,6 +1032,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -1125,6 +1130,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -1852,7 +1858,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -1938,6 +1946,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -2035,6 +2044,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -2762,7 +2772,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -2848,6 +2860,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -2945,6 +2958,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -3672,7 +3686,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -3758,6 +3774,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -3855,6 +3872,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -4582,7 +4600,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -4668,6 +4688,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -4765,6 +4786,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -5492,7 +5514,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -5578,6 +5602,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -5675,6 +5700,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -6402,7 +6428,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -6488,6 +6516,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -6585,6 +6614,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -7312,7 +7342,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -7398,6 +7430,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -7495,6 +7528,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -8222,7 +8256,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -8308,6 +8344,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -8405,6 +8442,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -9132,7 +9170,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -9218,6 +9258,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -9315,6 +9356,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -10042,7 +10084,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -10128,6 +10172,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -10225,6 +10270,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -10952,7 +10998,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -11038,6 +11086,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -11135,6 +11184,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -11862,7 +11912,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -11948,6 +12000,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -12045,6 +12098,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -12772,7 +12826,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -12858,6 +12914,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -12955,6 +13012,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -13682,7 +13740,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -13768,6 +13828,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -13865,6 +13926,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -14592,7 +14654,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -14678,6 +14742,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -14775,6 +14840,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -15502,7 +15568,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -15588,6 +15656,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -15685,6 +15754,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -16412,7 +16482,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -16498,6 +16570,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -16595,6 +16668,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -17322,7 +17396,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -17408,6 +17484,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -17505,6 +17582,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -18232,7 +18310,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -18318,6 +18398,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -18415,6 +18496,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -19142,7 +19224,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -19228,6 +19312,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -19325,6 +19410,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -20052,7 +20138,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -20138,6 +20226,7 @@
         "deep-learning/robotics/advanced-controls.json",
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -20235,6 +20324,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -20962,7 +21052,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -21146,6 +21238,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -21873,7 +21966,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -21960,6 +22055,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "game-development.html",
         "game-tools.css",
         "game-tools.html",
@@ -22056,6 +22152,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -22783,7 +22880,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -22870,6 +22969,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-tools.css",
         "game-tools.html",
@@ -22966,6 +23066,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -23693,7 +23794,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -23780,6 +23883,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -23876,6 +23980,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -24603,7 +24708,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -24826,6 +24933,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -24922,6 +25030,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -25649,7 +25758,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -25736,6 +25847,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -25832,6 +25944,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -26559,7 +26672,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -26724,6 +26839,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -26820,6 +26936,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -28029,7 +28146,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -28194,6 +28313,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -28290,6 +28410,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -29499,7 +29620,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -29664,6 +29787,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -29760,6 +29884,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -30969,7 +31094,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -31134,6 +31261,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -31230,6 +31358,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -32439,7 +32568,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -32604,6 +32735,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -32700,6 +32832,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -33909,7 +34042,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -34074,6 +34209,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -34170,6 +34306,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -35379,7 +35516,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -35544,6 +35683,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -35640,6 +35780,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -36849,7 +36990,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -37014,6 +37157,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -37110,6 +37254,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -38319,7 +38464,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -38484,6 +38631,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -38580,6 +38728,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -39789,7 +39938,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -39954,6 +40105,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -40050,6 +40202,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -41259,7 +41412,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -41424,6 +41579,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -41520,6 +41676,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -42729,7 +42886,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -42894,6 +43053,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -42990,6 +43150,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -44199,7 +44360,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -44364,6 +44527,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -44460,6 +44624,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -45669,7 +45834,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -45834,6 +46001,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -45930,6 +46098,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -47139,7 +47308,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -47304,6 +47475,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -47400,6 +47572,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -48609,7 +48782,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -48774,6 +48949,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -48870,6 +49046,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -50079,7 +50256,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -50244,6 +50423,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -50340,6 +50520,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -51549,7 +51730,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -51714,6 +51897,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -51810,6 +51994,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -53019,7 +53204,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -53184,6 +53371,7 @@
         "deep-learning/software/testing.json",
         "deep-learning/video-profiles.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -53281,6 +53469,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -54489,7 +54678,9 @@
         "https://www.sqlite.org/queryplanner.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro,",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -54576,6 +54767,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -54673,6 +54865,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -55399,7 +55592,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -55486,6 +55681,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -55583,6 +55779,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -56309,7 +56506,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -56396,6 +56595,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -56493,6 +56693,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -57219,7 +57420,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -57306,6 +57509,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -57403,6 +57607,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -58129,7 +58334,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -58216,6 +58423,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -58313,6 +58521,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -59039,7 +59248,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -59126,6 +59337,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -59223,6 +59435,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -59949,7 +60162,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -60036,6 +60251,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -60133,6 +60349,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -60859,7 +61076,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -60946,6 +61165,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -61043,6 +61263,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -61769,7 +61990,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -61856,6 +62079,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -61953,6 +62177,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -62679,7 +62904,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -62766,6 +62993,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -62863,6 +63091,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -63589,7 +63818,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -63676,6 +63907,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -63773,6 +64005,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -64499,7 +64732,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -64586,6 +64821,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -64683,6 +64919,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -65409,7 +65646,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -65496,6 +65735,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -65593,6 +65833,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -66319,7 +66560,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -66406,6 +66649,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -66503,6 +66747,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -67229,7 +67474,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -67316,6 +67563,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -67413,6 +67661,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -68139,7 +68388,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -68226,6 +68477,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -68323,6 +68575,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -69049,7 +69302,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -69136,6 +69391,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -69233,6 +69489,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -69959,7 +70216,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -70046,6 +70305,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -70143,6 +70403,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -70869,7 +71130,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -70956,6 +71219,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -71053,6 +71317,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -71779,7 +72044,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -71866,6 +72133,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -71963,6 +72231,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -72689,7 +72958,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -72776,6 +73047,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -72873,6 +73145,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -73599,7 +73872,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -73686,6 +73961,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -73783,6 +74059,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -74509,7 +74786,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -74596,6 +74875,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -74693,6 +74973,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -75419,7 +75700,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -75506,6 +75789,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -75603,6 +75887,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -76329,7 +76614,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -76416,6 +76703,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -76513,6 +76801,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -77239,7 +77528,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -77326,6 +77617,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -77423,6 +77715,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -78149,7 +78442,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -78236,6 +78531,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -78333,6 +78629,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -79059,7 +79356,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -79146,6 +79445,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -79243,6 +79543,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -79969,7 +80270,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -80056,6 +80359,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -80153,6 +80457,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -80879,7 +81184,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -80966,6 +81273,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -81063,6 +81371,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -81789,7 +82098,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -81876,6 +82187,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -81973,6 +82285,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -82699,7 +83012,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -82786,6 +83101,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -82883,6 +83199,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -83609,7 +83926,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -83696,6 +84015,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -83793,6 +84113,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -84519,7 +84840,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -84606,6 +84929,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -84703,6 +85027,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -85429,7 +85754,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -85516,6 +85843,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -85613,6 +85941,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -86339,7 +86668,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -86426,6 +86757,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -86523,6 +86855,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -87249,7 +87582,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -87336,6 +87671,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -87433,6 +87769,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -88159,7 +88496,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     },
@@ -88246,6 +88585,7 @@
         "deep-learning/robotics/controls.json",
         "deep-learning/robotics/field-estimation.json",
         "direction.html",
+        "engine-development.html",
         "expertise-experience.html",
         "game-development.html",
         "game-tools.css",
@@ -88343,6 +88683,7 @@
         "learning-lab-index.js",
         "learning-next.css",
         "learning-next.js",
+        "learning-playback.js",
         "learning-practice.css",
         "learning-practice.js",
         "learning-progress.js",
@@ -89069,7 +89410,9 @@
         "https://www.sqlite.org/atomiccommit.html",
         "https://www.sqlite.org/lang_transaction.html",
         "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
-        "https://www.youtube-nocookie.com/embed/"
+        "https://www.youtube-nocookie.com/embed/",
+        "https://www.youtube.com/iframe_api",
+        "https://www.youtube.com/watch?v="
       ],
       "deploymentPolicy": "Ship with dependency closure and all linked routes in one verified runtime package."
     }

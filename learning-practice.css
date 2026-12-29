@@ -1,4 +1,44 @@
 /* Compact reader controls. Keep the portfolio's shared palette and scene. */
+.skip:focus {transition:none!important}
+.learn-page-nav {scroll-padding-inline:.5rem}
+.learn-page-nav a {display:inline-flex;align-items:center;min-height:44px}
+.learn-page-nav a[aria-current="page"] {font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+body[data-library-page] :is(.learn-page-nav a, .lp-key summary, .vnext-syllabus summary,
+  .vnext-syllabus-list a,.vnext-path-intro :is(button,input,select),.vnext-path-check input):focus-visible {
+  outline:3px solid var(--accent2);
+  outline-offset:3px;
+}
+body[data-library-page] :is(.learn-page-nav a, .vnext-path-intro :is(button,input,select),
+  .vnext-syllabus summary, .vnext-syllabus-list a,.lp-key summary, .lp-model input,.lp-solve textarea) {
+  scroll-margin-block-start:calc(var(--header-height,7rem) + 1rem);
+}
+.lp-case > .lp-task {
+  padding:.85rem 1rem;
+  border-inline-start:3px solid var(--accent2);
+  border-radius:0 .65rem .65rem 0;
+  background:color-mix(in srgb,var(--accent2) 9%,transparent);
+  color:var(--text);
+  max-width:70ch;
+}
+.lp-key > summary {display:list-item;min-block-size:44px}
+.lp-key[open] > summary {border-block-end:1px solid var(--line2)}
+body[data-library-page="paths"] .vnext-path-intro h1 {
+  font-size:clamp(1.5rem,3vw,2.2rem);
+  line-height:1.16;
+  letter-spacing:-.025em;
+  margin:.4rem 0;
+}
+.vnext-path-intro #vnext-show-all {
+  min-height:44px;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  color:inherit;
+}
+.vnext-path-intro #vnext-path-results {margin:0;font-variant-numeric:tabular-nums}
+.vnext-syllabus-list li {overflow-wrap:anywhere}
+.vnext-syllabus-list a {padding-block:.45rem}
+:root[data-theme=light] .vnext-syllabus :is(summary, .vnext-syllabus-list a) {color:var(--accent2)}
+:root[data-theme=light] .vnext-syllabus-list small {color:var(--muted)}
 .lp-facts, .lp-shortcuts {
   display:flex;
   flex-wrap:wrap;
@@ -180,3 +220,39 @@
 #lesson-page-content .video-prompts article {min-width:0;height:auto}
 #video-prompts .lp-key ul {padding-inline-start:1.2rem}
 #video-prompts .lp-key a {display:inline-block;padding-block:.5rem;color:var(--accent2);text-underline-offset:.25em}
+
+/* Student-controlled video recovery and step-by-step teaching. */
+.lp-path-meter {width:100%;height:.8rem;accent-color:var(--accent);margin:.6rem 0}
+[data-companion-source] :is(button,a)[hidden], [data-player-notice]:empty {display:none!important}
+[data-player-notice]:not(:empty) {border-inline-start:.25rem solid currentColor;padding:.6rem 1rem;margin:.25rem 0}
+.lp-media-buttons,.lp-story-head,.lp-story-actions,.lp-story-time,.lp-story-diagram ol {
+  display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;max-width:100%
+}
+.lp-media-buttons small {color:var(--text)}
+.lp-story {width:100%;min-width:0;border:1px solid var(--line2);border-radius:var(--radius);background:var(--panel);color:var(--text);
+  padding:clamp(.9rem,3vw,1.8rem);overflow-wrap:anywhere;scroll-margin-block-start:7rem}
+.lp-story-head {justify-content:space-between;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line2);padding-bottom:.8rem}
+.lp-story-step {padding-block:1.2rem; min-height:13rem}
+.lp-story-step>strong {letter-spacing:.035em}
+#lesson-page-content .lp-story-step>p {font-size:clamp(1.05rem,1rem + .55vw,1.5rem);line-height:1.48;margin:.7rem 0;color:inherit;max-width:58ch;white-space:pre-line}
+.lp-story-time {padding-bottom:1rem;gap:.5rem}
+.lp-story-time input[type=range] {flex:1 1 9rem;max-width:100%;min-width:4rem;min-height:2rem;accent-color:var(--accent);padding:0;cursor:pointer}
+.lp-story-time output {font-size:.95rem;font-variant-numeric:tabular-nums}
+.lp-story-actions button,.lp-media-buttons button {min-height:44px;white-space:normal}
+.lp-story-diagram ol {list-style:none;margin:.45rem 0;padding:0;gap:.5rem}
+.lp-story-diagram li {padding:.5rem .7rem;border:1px solid var(--line2);border-radius:.65rem;font-variant-numeric:tabular-nums}
+.lp-story-diagram li:last-child {border:2px solid currentColor;font-weight:700}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.motion-paused) .lp-story-diagram li {animation:lp-trace .38s calc(.25s * var(--order)) backwards ease-out}
+}
+@keyframes lp-trace {from{opacity:.5;transform:translateY(.28rem)}to{opacity:1;transform:none}}
+.lp-media-buttons [data-local-play][hidden] + small {display:none}
+.lp-story-diagram .lp-measure {margin:.7rem 0}
+.lp-story-actions button:disabled {opacity:.63;cursor:default;border-style:dashed}
+#more-terms[hidden] {display:none}
+#more-terms {margin-block-start:1rem}
+#glossary-grid .glossary-card:focus {outline:3px solid currentColor;outline-offset:3px}
+:root[data-theme=light] #lesson-page-content .button.primary,
+:root[data-theme=light] #lesson-page-content .button.primary:hover {background:#843710!important;color:#fff!important}
+:root[data-theme=dark] #lesson-page-content .button.primary,
+:root[data-theme=dark] #lesson-page-content .button.primary:hover {background:#ffcd8c!important;color:#241407!important}

@@ -279,6 +279,54 @@ test('worked lesson videos have distinct IDs and each check explains every optio
 
 test('interactive examples reproduce the lesson and handle their input boundaries',()=>{
   const expected={
+    'physics-kinematics':[4,4,8],
+    'physics-newton':[2,1],
+    'physics-torque':[14,16,12],
+    'physics-kirchhoff':[1,2,3],
+    'physics-v06-lab-explore-wave-interference':[3,2,1],
+    'physics-gravity':[40,10],
+    'physics-angular-momentum':[18,36],
+    'physics-v08-deep-dive-gravitational-potential-energy-near-earth':[39.2,58.8,98],
+    'physics-v08-evidence-lab-gravitational-potential-energy-near-earth':[200,150,50],
+    'physics-v08-deep-dive-doppler-effect':[440,482.17252396166134,404.6112600536193],
+    'physics-v08-evidence-lab-wave-speed-frequency-wavelength':[340,340],
+    'math-derivatives':[15,13],
+    'math-integral':[4,1,5,13],
+    'math-v06-radians':[0.9424777960769379,0.3141592653589793],
+    'math-v06-unit-circle-coordinates':[1.7320508075688772,1,4],
+    'math-v06-exponential-functions':[100,40.96,32.768],
+    'math-v06-lab-explore-dot-product-geometry':[25,25,2],
+    'math-v08-deep-dive-random-variable':[72,2,26],
+    'math-v08-deep-dive-exponential-function':[10,56.568542494923804,66.5685424949238],
+    'math-v06-determinants':[1,0],
+    'math-v08-deep-dive-quadratic-function':[13.25,12,1.25],
+    'math-v08-deep-dive-system-of-linear-equations':[42,28],
+    'math-v08-deep-dive-definite-integral':[5,9,14,9],
+    'advanced-pipeline':[10,24,28],
+    'advanced-simd':[24,19,5],
+    'advanced-v06-cuda-grids-and-blocks':[1024,1003,21],
+    'advanced-v06-cuda-managed-memory-migration':[512,1024,2048],
+    'advanced-v06-cuda-warp-execution':[8,16],
+    'advanced-v07-context-switch':[60,6,66],
+    'lab-parallel-thinking':[18,11,11],
+    'advanced-v05-checkpoint-restart':[13,8,122],
+    'software-sql-joins':[3,3,4],
+    'software-queue':[8,2,3],
+    'software-v06-lab-read-a-postgresql-query-plan':[200,600],
+    'software-observability-code':[12,10000],
+    'software-message-queues':[2,1,1],
+    'software-arrays-linked':[2,3],
+    'software-tree':[7,3],
+    'cloud-dns-resolution':[300,180,120],
+    'cloud-observability-signals':[300,80,240,60],
+    'cloud-backup-321':[12,72],
+    'cloud-v05-opentelemetry-signals':[0,4],
+    'cloud-v07-lab-calculate-hpa-replica-targets':[4,6,5],
+    'leadership-error-budget':[200,150,50],
+    'leadership-v08-deep-dive-toil':[180,45,135],
+    'leadership-v08-deep-dive-business-impact-analysis':[20,45,60],
+    'leadership-v08-deep-dive-contingency-plan-testing':[30,34,4],
+    'cyber-v08-evidence-lab-csf-protect-function':[20,17,3],
     'leadership-v06-queue-growth-under-overload':[140,100,80],
     'leadership-v08-deep-dive-load-shedding':[100,70,30],
     'cyber-v06-cybersecurity-asset-inventory':[100,102,106],
@@ -330,6 +378,69 @@ test('interactive examples reproduce the lesson and handle their input boundarie
   assert.match(cache.calculate(2,5,0).text,/below lookup/);
 });
 
+test('interactive examples retain physical meaning at reversals, cancellation and limits',()=>{
+  const calc=(id,...values)=>P.model(lessons.find(l=>l.id===id)).calculate(...values);
+  const numbers=r=>Array.from(r.bars,([,v])=>v);
+  const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,x+' should equal '+y);
+  assert.deepEqual(numbers(calc('physics-kinematics',6,2,2)),[8,0,8]);
+  assert.deepEqual(numbers(calc('physics-kinematics',6,2,6)),[9,9,18]);
+  assert.match(calc('physics-kinematics',6,2,6).text,/position .* is 0 m/);
+  for(const r of [1,2,6,12]){
+    const [a,b,total]=numbers(calc('physics-kirchhoff',18,r,4,12));
+    close(a+b,total);
+    close(total*r+a*4,18);
+    close(total*r+b*12,18);
+  }
+  const wave='physics-v06-lab-explore-wave-interference';
+  close(numbers(calc(wave,7,7,180)).at(-1),0);
+  close(numbers(calc(wave,7,7,0)).at(-1),14);
+  const energy='physics-v08-deep-dive-gravitational-potential-energy-near-earth';
+  for(const ref of [0,1,3,9])close(numbers(calc(energy,5,3,ref)).at(-1),98);
+  for(const a of [0,30,45,90]){
+    const [total,kinetic,potential]=numbers(calc('physics-v08-evidence-lab-gravitational-potential-energy-near-earth',2,8,a));
+    close(total,kinetic+potential);
+    close(kinetic,64*Math.cos(a*Math.PI/180)**2);
+  }
+  const square='math-v06-lab-explore-dot-product-geometry';
+  assert.match(calc(square,0,0,3,4).text,/no angle/);
+  assert.match(calc(square,-1,0,1,0).text,/180°/);
+  assert.match(calc('math-v06-determinants',0,1,1,0).text,/reverses orientation/);
+  for(const n of [1,2,3,10,30]){
+    const [low,integral,high,width]=numbers(calc('math-v08-deep-dive-definite-integral',5,n));
+    assert.ok(low<=integral && integral<=high);
+    close(high-low,width);
+    close(width,125/n);
+  }
+  assert.match(calc('math-v08-deep-dive-system-of-linear-equations',50,120).text,/fractional/);
+  assert.match(calc('math-v08-deep-dive-system-of-linear-equations',50,80).text,/outside/);
+  assert.deepEqual(numbers(calc('math-integral',5,5)),[4,9,13,0]);
+});
+
+test('systems models handle exact fits, tied workers, missing data and deadline boundaries',()=>{
+  const calc=(id,...values)=>P.model(lessons.find(l=>l.id===id)).calculate(...values);
+  const numbers=r=>Array.from(r.bars,([,v])=>v);
+  for(const n of [1,31,32,33,256,1003,4096]){
+    const [all,used,spare]=numbers(calc('advanced-v06-cuda-grids-and-blocks',n,32));
+    assert.equal(all%32,0);
+    assert.equal(used,n);
+    assert.ok(spare>=0 && spare<32);
+    assert.equal(used+spare,all);
+  }
+  const checkpoint='advanced-v05-checkpoint-restart';
+  assert.deepEqual(numbers(calc(checkpoint,80,20,2)),[0,8,109]);
+  assert.deepEqual(numbers(calc(checkpoint,99,100,2)),[99,0,200]);
+  assert.deepEqual(numbers(calc('software-queue',5,5,3)),[5,5,8]);
+  assert.deepEqual(numbers(calc('software-sql-joins',0,0,0)),[3,0,3]);
+  assert.match(calc('software-arrays-linked',2,3).text,/leaves a gap/);
+  assert.match(calc('software-tree',7,8).text,/without a match/);
+  assert.match(calc('cloud-dns-resolution',300,120,300).text,/expired/);
+  assert.deepEqual(numbers(calc('cloud-observability-signals',340,20)),[340,160,160,180]);
+  assert.deepEqual(numbers(calc('cloud-v07-lab-calculate-hpa-replica-targets',7,51,50,7)),[7,8,7]);
+  assert.match(calc('leadership-error-budget',100,100).text,/no margin/);
+  assert.match(calc('leadership-v08-deep-dive-toil',10,30,30).text,/no time payback/);
+  assert.match(calc('cyber-v08-evidence-lab-csf-protect-function',0,2,4).text,/no duplicate/);
+});
+
 test('linked activities preserve the original question and include source applications once',()=>{
   let extended=0;
   for(const l of lessons) {
@@ -365,6 +476,7 @@ test('calculation keys agree with the live plots, including zero and signed answ
           result=Number(text.match(/≈ ([0-9.]+) s/)[1]);break;
         case 'cyber-ransomware-recovery': result=Math.max(0,c-d);break;
         case 'physics-power':case 'advanced-memory-bandwidth': result=bars[1][1];break;
+        case 'math-v06-radians':result=Number(last.toFixed(3));break;
         case 'math-dot-product':result=Math.sign(6*a+8*b)*bars[1][1];break;
         case 'cloud-v06-lab-kubernetes-resource-scheduling':
           result=Number(bars[0][1]<=100 && bars[1][1]<=100)+Number(bars[2][1]<=100 && bars[3][1]<=100);break;
@@ -375,5 +487,5 @@ test('calculation keys agree with the live plots, including zero and signed answ
     assert.equal(results.size,3,l.id);
     assert.deepEqual(P.challenge(l,3),P.challenge(l,0));
   }
-  assert.equal(count,48);
+  assert.equal(count,192);
 });

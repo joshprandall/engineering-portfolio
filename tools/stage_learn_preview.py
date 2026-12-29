@@ -9,7 +9,7 @@ PAGES = ('learn.html', 'lesson.html', 'learn-browse.html', 'learn-glossary.html'
          'learn-labs.html', 'learn-map.html', 'learn-mastery.html', 'learn-paths.html',
          'learn-practice.html', 'learn-verify.html')
 REPLACE = ('knowledge-data.js', 'knowledge.js')
-ADDITIONS = ('learning-guides.js', 'learning-cases.js', 'learning-practice.js',
+ADDITIONS = ('learning-guides.js', 'learning-cases.js', 'learning-practice.js', 'learning-playback.js',
              'learning-practice.css', 'learning-lab-index.js', 'learn-workshop.html',
              'learning-workshop.css', 'learning-workshop.js',
              'deep-learning/ai/model-evaluation.json', 'deep-learning/robotics/controls.json',
@@ -56,6 +56,14 @@ def stage(snapshot, output, with_layout=False):
             if sha256((snapshot / name).read_bytes()).hexdigest() != expected:
                 raise ValueError('Shared script has changed since inspection: ' + name)
             files[name] = (ROOT / name).read_bytes()
+    # These two previously deployed paths also have newer, audited Learn interfaces.
+    for name,expected in {
+        'learning-next.js':'4022294b21e2c0308ea45ea839ddaf1ce81207a6f314d4737066c453c2a1a8ae',
+        'learn-capstones.html':'3493f6217703672c67276d6fde87e1216ab8f94aae6eefb6aaecc4cf149129c5',
+    }.items():
+        if sha256((snapshot / name).read_bytes()).hexdigest() != expected:
+            raise ValueError('Learn dependency has changed since inspection: ' + name)
+        files[name]=(ROOT / name).read_bytes()
     for name in snapshot_files() + list(ADDITIONS):
         data = (ROOT / name).read_bytes()
         current = snapshot / name
