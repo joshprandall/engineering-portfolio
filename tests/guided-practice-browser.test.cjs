@@ -97,7 +97,11 @@ async function checkViewport(browser,base,mobile) {
     await el('#record-filter').selectOption('activity');assert.equal(await count(),6600);
     await el('#record-filter').selectOption('due');assert.equal(await count(),0);
     await el('#record-filter').selectOption('cases');
-    assert.equal(await count(),await page.evaluate(()=>LearnLabIds.length));
+    assert.equal(await count(),await page.evaluate(()=>{
+      const P=window.LearnPractice;
+      return window.JR_KNOWLEDGE.lessons.filter(l=>P.caseRecord(l)===l ||
+        (!l.verification?.parentLessonId && P.application(l))).length;
+    }));
     assert.equal(await el('.lesson-card').first().getAttribute('data-entry'),'practice');
     await el('#record-filter').selectOption('labs');assert.equal(await count(),await page.evaluate(()=>LearnLabIds.length));
     assert.equal(await el('.lesson-card').first().getAttribute('data-entry'),'lab');
@@ -252,6 +256,90 @@ async function checkViewport(browser,base,mobile) {
     await el('#concept').waitFor();
     await el('.academy-lesson-contract[data-lesson="cloud-terraform-state"]').waitFor({state:'attached'});
     await fit('source after activity');
+
+    // One video can serve several source lessons. Follow its search result
+    // so the check exercises whichever member represents the group.
+    await go('learn-browse.html?show=video#discover');
+    await el('#record-filter').waitFor();
+    assert.equal(await el('#record-filter').inputValue(),'video');
+    assert.equal(await count(),618);
+    const cards=el('.lesson-card[data-entry="video"]');
+    assert.ok(await cards.count()>0);
+    assert.equal(await cards.count(),await el('.lesson-card').count());
+    await cards.first().evaluate(n=>n.scrollIntoView({block:'center'}));
+    if (mobile) assert.ok(await cards.first().evaluate(n=>
+      document.querySelector('.search-stage').getBoundingClientRect().bottom<=n.getBoundingClientRect().top));
+    await fit('topic collection');await shot('videos');
+    const search=el('#knowledge-search');
+    assert.match(await search.getAttribute('placeholder'),/video title or channel/i);
+    await search.fill('Jakob Jenkov');
+    const channelCount=await count();
+    assert.ok(channelCount>0 && channelCount<618);
+    const channelIds=await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.lesson));
+    await search.fill('Race Conditions in Java Multithreading');
+    assert.equal(await count(),1);
+    const sampleId=await cards.getAttribute('data-lesson');
+    assert.ok(channelIds.includes(sampleId));
+    await cards.locator('h3').click();
+    await el('.academy-lesson-contract[data-lesson="'+sampleId+'"]').waitFor({state:'attached'});
+    const app=await page.evaluate(id=>{
+      const lesson=JR_KNOWLEDGE.lessons.find(l=>l.id===id);
+      return {...LearnPractice.application(lesson),why:lesson.why};
+    },sampleId);
+    assert.equal(app.video.youtubeId,'RMR75VzYoos');
+    assert.equal(app.why,app.focus);
+    assert.equal(await el('[data-video-load]').getAttribute('data-video-load'),app.video.youtubeId);
+    assert.equal(await el('[data-video-slot] iframe').count(),0);
+    assert.equal(await el('.video-meta h3').textContent(),app.video.title);
+    assert.ok((await el('.video-meta').innerText()).includes(app.video.why));
+    const prompts=await el('#video-prompts .video-prompts').innerText();
+    for(const text of [app.problem,app.focus,app.pitfall])assert.ok(prompts.includes(text));
+    await el('[data-video-load]').click();
+    assert.ok((await el('[data-video-slot] iframe').getAttribute('src')).includes('/embed/'+app.video.youtubeId+'?'));
+    await el('[data-video-stop]').click();
+    assert.equal(await el('[data-video-slot] iframe').count(),0);
+    const related=await el('[data-entry="video"][data-open]').evaluateAll(nodes=>nodes.map(n=>n.dataset.open));
+    for(const id of related)assert.ok(id!==sampleId && Object.hasOwn(app.connections,id));
+    await fit('shared topic video');
+    await el('.video-meta').evaluate(n=>n.scrollIntoView({block:'start'}));
+    await shot('topic');
+
+    await el('[data-lesson-view="explain"]').click();
+    const example=await el('.application-example').textContent();
+    assert.ok(example.includes(app.problem) && example.includes(app.solution));
+    await el('[data-lesson-view="practice"]').click();
+    assert.equal(await el('#lp-problem').textContent(),app.problem);
+    const steps=el('#lp-steps li:visible');
+    assert.equal(await steps.count(),0);
+    await el('[data-show-step]').click();
+    assert.deepEqual(await steps.locator('strong').allTextContents(),['Hint']);
+    await el('[data-show-all]').click();
+    assert.deepEqual(await steps.locator('strong').allTextContents(),['Hint','Solution','Common mistake']);
+    assert.deepEqual(await steps.locator('p').allTextContents(),[app.focus,app.solution,app.pitfall]);
+    assert.equal(await el('.quiz h3').textContent(),app.check.q);
+    const options=(await choices.allTextContents()).map(s=>s.slice(3));
+    assert.deepEqual([...options].sort(),[...app.check.options].sort());
+    await choices.nth(options.indexOf(app.check.options[app.check.answer])).click();
+    assert.match(await el('#quiz-feedback').innerText(),/^Correct\./);
+    assert.deepEqual(await el('[data-option-explanations] li').allTextContents(),
+      options.map(s=>app.check.optionExplanations[app.check.options.indexOf(s)]));
+    await fit('applied check');
+    await go('lesson.html?lesson=cloud-v05-documentation-only-ipv4-ranges&view=video');
+    assert.match(await el('[data-video-load]').textContent(),/8:24/);
+    assert.equal(await el('[data-video-slot] iframe').count(),0);
+    await el('[data-video-load]').click();
+    const chapter=new URL(await el('[data-video-slot] iframe').getAttribute('src'));
+    assert.equal(chapter.pathname,'/embed/EiBuTzXZ2KM');
+    assert.equal(chapter.searchParams.get('start'),'504');
+    await el('[data-video-stop]').click();
+    await el('.video-curator summary').click();
+    await el('[data-video-url]').fill('https://youtu.be/lP7xoqkqDZQ');
+    await el('[data-pin-video]').click();
+    await el('[data-video-load]').click();
+    const pinned=new URL(await el('[data-video-slot] iframe').getAttribute('src'));
+    assert.equal(pinned.pathname,'/embed/lP7xoqkqDZQ');
+    assert.equal(pinned.searchParams.has('start'),false);
+    await el('[data-video-stop]').click();
     assert.deepEqual(errors,[]);
     console.log('PASS',engine,name,'filters, checks, video choice, lab notes, legacy routes');
   } catch(e) {

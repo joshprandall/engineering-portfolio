@@ -9,11 +9,12 @@ The starting point is curriculum integration commit `02a46ef`. This preview keep
 | Source lessons | 1,400 | The concepts from which the practice activities draw their examples |
 | Practice activities | 6,600 | An inherited example, a task chosen from 44 formats and an expandable explanation with a return link to the source |
 | Worked lessons | 200 | Eight existing flagship lessons and 192 source lessons with new material |
-| Authored checks | 384 | Two per new lesson, with individual feedback for all 1,152 options |
+| Additional source lessons | 1,200 | Each has its own viewing note and uses one of 419 worked problems |
+| Authored checks | 803 | The first 384 checks and 419 new questions have individual feedback for all 2,409 options |
 | Source matching | 7,655 | A recall question assembled from claims in the catalog |
 | Guided labs | 1,673 | A specialized lab sequence, excluding the shared template |
 | Related lab links | 5,785 | A link to a different activity from the same source family |
-| Topic videos | 1,572 records | 200 distinct topic videos with viewing prompts and 1,372 related activities |
+| Topic videos | 8,000 records | 618 distinct videos selected for 1,400 source lessons and inherited by 6,600 activities |
 | Interactive examples | 16 | Adjustable models on 142 records, with 48 ungraded calculation problems |
 | Workshop | 48 | 36 robotics and 12 AI evaluation cases, separate from the 8,000 records |
 
@@ -28,25 +29,43 @@ Practice accepts a written response on all 8,000 records. A student can reveal t
 | Practice format | Records | Origin |
 | --- | ---: | --- |
 | Worked example | 1,432 | A case with an explanation, an example and a common mistake |
-| Guided investigation | 4,881 | A lab in the same topic family with a structured reasoning sequence |
-| Reflection | 1,687 | An open prompt, the concept example and a comparison with the source explanation |
+| Guided investigation | 948 | A lab in the same topic family with a structured reasoning sequence |
+| Applied problem | 5,620 | A topic-specific problem with a hint, solution and common mistake revealed on request |
 
 ## Video coverage
 
-Every worked lesson now pairs a different topic video with a viewing prompt. The eight flagship videos fill the last reader slots without an embedded video ID. The eigenvalues lesson still offers the MIT lecture and transcript. Across 8,000 records, 1,572 use these topic videos and 6,428 use broader introductions labeled “Background viewing.” Those background choices come from 11 videos. They are still candidates for more focused material.
+The remaining 1,200 source lessons and 5,228 related activities now have topic videos. No reader assignment defaults to any of the 11 previous background videos. The reader resolves each selection from the source ID before and after the teaching pack loads. Personal video choices still take precedence. The searchable collection shows one card per video after applying the chosen filters, so saved activities and subject filters still work.
 
-The browser creates a YouTube privacy-enhanced embed only after the learner asks to load it. The checks verify formatted IDs, video metadata and the embed flow. Restrictions by a provider, network or device may still prevent playback.
+| Added coverage | Source lessons | Worked problems |
+| --- | ---: | ---: |
+| Cloud and systems | 300 | 121 |
+| Advanced computing | 292 | 85 |
+| Software | 152 | 46 |
+| Cybersecurity | 141 | 34 |
+| Physics | 114 | 51 |
+| Leadership | 112 | 36 |
+| Mathematics | 89 | 46 |
+| Total | 1,200 | 419 |
+
+Each of the 419 groups pairs a video with a problem, solution, common error and a separate multiple-choice question. One video on NIST cybersecurity profiles also appears in the earlier set of 200. The resulting 618 videos can be found by topic, title or channel. The IPv4 documentation, observability, IAM and recursion lessons open at a relevant chapter. A personal replacement starts independently of the assigned chapter.
+
+Each source lesson has a distinct focus sentence. For example, a lesson about collecting process information asks what to do when an entry disappears. A related lesson asks why two reads might disagree. The site retains 233 earlier examples for comparison. The 6,428 updated records lead with the new applied question. They keep all 6,283 source matches and 145 other existing primary questions as further practice. Activities still offer their own labs when available. The case filter now opens 2,292 records, including specialized labs and the additional source problems.
+
+The reader creates a YouTube privacy-enhanced embed only when the learner asks. The eigenvalues lesson retains its MIT lecture and transcript. Provider metadata confirms the identity of the selection. Playback can still depend on regional restrictions, network policy, sign-in or later changes by the uploader.
 
 ## Scope and evidence
 
 The worked lessons include objectives, prerequisites, examples, misconceptions, practice and references. Thirty-one include a second investigation from an earlier guide. The integration branch already contained corrections to 453 leadership records. Comparing its original subject packs to the captured OSU files shows 1,503 changed teaching sequences and seven further vocabulary updates.
 
-Source matching checks recall. The presence of a lab describes its structure. Neither establishes mastery. The remaining 1,200 source lessons still need individual work to reach the same standard.
+Source matching checks recall. The presence of a lab describes its structure. Neither establishes mastery. The new video notes and shared problems cover the other 1,200 lessons. The count of 200 fully worked lessons remains separate because those include more extensive explanations, prerequisites and tailored study sequences.
 
 For the first 62 lessons, the HTTP check reached 64 of 65 distinct references. A Cisco URL returned 403 and the VLAN lesson includes a Juniper reference. For the next 130 lessons, 142 of 145 distinct URLs returned HTTP 200. A CISA PDF and two RabbitMQ documentation pages returned 403 to automated requests. Those lessons also include a reachable NIST guide or RabbitMQ tutorial. Every lesson in this batch has at least one reachable reference. An HTTP response does not establish factual accuracy.
 
 ## Explore in a local preview
 
+- [Search topic videos](../../learn-browse.html?show=video#discover)
+- [IPv4 documentation example at 8:24](../../lesson.html?lesson=cloud-v05-documentation-only-ipv4-ranges&view=video)
+- [Practice the OpenMP nowait clause](../../lesson.html?lesson=advanced-v07-openmp-nowait-clause&view=practice)
 - [Worked lessons](../../learn-browse.html?show=guided#discover)
 - [Interactive examples](../../learn-browse.html?show=models#discover)
 - [Solve a case](../../learn-browse.html?show=cases#discover)
@@ -82,6 +101,8 @@ do
   PORTFOLIO_BROWSER_ENGINE="$engine" node tests/workshop-browser.test.cjs
 done
 ```
+
+To check YouTube metadata separately, run `python3 tools/check_topic_videos.py` or provide specific video IDs as arguments. The script contacts the public oEmbed endpoint once per distinct ID. It reports unavailable responses or title and channel changes alongside affected source lesson IDs. Review a failure before replacing a selection, since a timeout may be transient. The normal test suite uses offline fixtures.
 
 ## OSU compatibility
 

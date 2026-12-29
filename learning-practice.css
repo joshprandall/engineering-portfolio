@@ -32,6 +32,13 @@
 #lesson-page-content .video-curator summary { cursor:pointer; padding:.75rem 0 }
 :is(.lp-facts,.lp-shortcuts,#lesson-page-content,.lesson-page-tabs,.filters) :focus-visible {outline:3px solid var(--accent2); outline-offset:3px}
 @media(max-width:720px) {
+  /* Let multi-row filters scroll away so the first result stays readable. */
+  #discover .search-stage {position:static}
+  #discover, #discover :is(input,select,.lesson-card), #lesson-page-content .video-meta {scroll-margin-top:11rem}
+  #discover .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #discover .filters label:not(.check-label) {min-width:0;flex-direction:column;align-items:stretch;gap:.3rem}
+  #discover .filters select {min-width:0;width:100%;min-height:44px;padding-inline:.4rem}
+  #discover .filters .check-label {grid-column:1/-1;justify-content:flex-start;min-height:44px}
   #lesson-article .lesson-actions {display:flex; flex-wrap:wrap}
   #lesson-article .lesson-actions > * {min-width:0;max-width:100%;width:auto}
   #lesson-article .lesson-actions .voice-control {width:100%}
@@ -40,6 +47,9 @@
   #lesson-article .lesson-page-tabs button {padding-inline:1px;font-size:clamp(.7rem,3.1vw,.88rem)}
   #lesson-page-content .video-pin-row {display:flex;flex-direction:column}
   .lp-shortcuts .button {width:100%;text-align:center}
+}
+@media(min-width:721px) {
+  #lesson-page-content .video-meta, #lesson-grid .topic-card {scroll-margin-top:11rem}
 }
 .lp-related { display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem 1.2rem; padding:1rem 0; border-block:1px solid var(--line2) }
 .lp-related span { font-size:.85rem; color:var(--muted) }
@@ -142,3 +152,31 @@
 .lp-demo #lp-forecast {min-height:3.15em;margin:.2rem 0 1.25rem}
 .lp-demo input:focus-visible {outline:3px solid var(--accent2)}
 .hero-copy .philosophy a {text-decoration:underline;text-underline-offset:.25em}
+
+/* Video browsing and worked examples share the lesson palette. */
+#lesson-grid .topic-card :is(h3,p,.bottomline span) {
+  overflow-wrap:anywhere;
+  white-space:normal;
+  display:block;
+  max-height:none;
+  line-height:1.35;
+}
+#lesson-grid .topic-card h3 {font-size:clamp(1.05rem,1.5vw,1.35rem);text-wrap:pretty}
+#lesson-grid .topic-card .bottomline {gap:.75rem;align-items:center}
+#lesson-grid .topic-card .bottomline span {color:var(--accent2);font-weight:600}
+#lesson-page-content :is(.application-example,.video-prompts,.video-meta,.lp-key) {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#lesson-page-content .application-example {
+  padding-inline-start:clamp(.85rem,2vw,1.5rem);
+  border-inline-start:3px solid var(--accent);
+  max-width:75ch;
+}
+#lesson-page-content .application-example strong,
+#lesson-page-content .video-channel {font-weight:700;color:var(--accent2)}
+#lesson-page-content .application-example p {margin:.35rem 0 1.2rem}
+#lesson-page-content .video-prompts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+#lesson-page-content .video-prompts article {min-width:0;height:auto}
+#video-prompts .lp-key ul {padding-inline-start:1.2rem}
+#video-prompts .lp-key a {display:inline-block;padding-block:.5rem;color:var(--accent2);text-underline-offset:.25em}

@@ -7,6 +7,13 @@
   const videos = window.LearnVideos || {};
   const lessons = new Map(corpus.lessons.map(l => [l.id, l]));
   const parent = l => lessons.get(l.verification?.parentLessonId) || l;
+  // Each topic can share a demonstration, with its own teaching note.
+  const applications = new Map();
+  for (const app of window.LearnApplications || []) {
+    for (const [id, focus] of Object.entries(app.connections)) applications.set(id,{...app,focus});
+  }
+  const application = l => applications.get(parent(l).id);
+  const topicVideo = l => videos[parent(l).id] || application(l)?.video;
   const source = l => l.verifiedClaims?.[0] || l.takeaway;
   // Each practice format uses the actual source case. The source, inherited
   // claim and activity keep their separate identities and progress records.
@@ -125,6 +132,19 @@
     } else if (!l.quiz || boilerplate.has(l.quiz.options[1])) {
       l.quiz = match(l);
     }
+    const app=application(l);
+    if (!app) continue;
+    // Keep existing checks, including the original source-matching exercise.
+    l.assessment=[l.quiz,...(l.assessment || [])].filter(q=>q && q.q!==app.check.q);
+    l.quiz=app.check;
+    if (l!==parent(l)) continue;
+    const boilerplateExample=/^(Open the Evidence view, verify|Before opening the source, predict|Use the cited evidence to|Use the evidence link to|Use the cited source to)/;
+    if (l.example && !boilerplateExample.test(l.example)) app.alternate=l.example;
+    if (app.alternate && l.why) app.context=l.why;
+    l.explanation=l.explanation.split('\n\n').filter(p=>!/^(This object is|This learning object|The linked authoritative|This object focuses)/i.test(p)).join('\n\n') || source(l);
+    l.why=app.focus;
+    l.example=app.problem+'\n\n'+app.solution;
+    l.misconception=[app.pitfall,l.misconception].filter(Boolean).join(' ');
   }
 
   // Follow recall with a worked application where the source supplies one.
@@ -156,6 +176,11 @@
   }
   function investigation(l, getGuide) {
     const record=caseRecord(l), a=activity(l), p=parent(l);
+    const app=application(l);
+    if (app && (!record || record===p || !labIds.has(l.id))) return {
+      question:app.problem, context:'', steps:[app.focus,app.solution,app.pitfall],
+      origin:p, type:'application'
+    };
     if (!record) return {
       question:a?.prompt || 'Which detail in the example illustrates the central rule? Explain the connection in your own words.',
       context:p.example,
@@ -175,8 +200,15 @@
   }
   function guide(l, base) {
     const study = cases[l.id];
-    const video = videos[parent(l).id];
+    const video = topicVideo(l);
     const g = video ? {...base, video:{...video, focused:true}} : {...base};
+    const app=applications.get(l.id);
+    if (app && !labIds.has(l.id)) {
+      return {...g, essentialQuestion:app.problem,
+        starter:{...g.starter, plainStart:source(l), tryThis:app.problem},
+        reasoningSteps:[app.focus,app.solution,app.pitfall],
+        memoryLadder:[...(g.memoryLadder||[]).slice(0,2),app.problem,app.check.q,...(g.memoryLadder||[]).slice(4)]};
+    }
     if (!study) return g;
     const priorLab = g.labPlan?.length && ![
       'Predict the outcome first.',
@@ -427,5 +459,5 @@
 
   window.LearnPractice = {challenge, model, guide, parent, activity, labFor, caseRecord, investigation,
     hasLab:l => labIds.has(l.id), study:l => cases[l.id],
-    guided:l => !!cases[l.id] || !!l.flagship, focused:l => !!videos[parent(l).id]};
+    application, topicVideo, guided:l => !!cases[l.id] || !!l.flagship, focused:l => !!topicVideo(l)};
 })();

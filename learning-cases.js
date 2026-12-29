@@ -13969,6 +13969,7 @@ window.LearnVideos = {
   },
   "software-observability-code": {
     "youtubeId": "jhS_VD247Qo",
+    "start": 4298,
     "title": "Observability Full Course: Logs, Metrics & Traces",
     "channel": "Boot dev",
     "why": "When structured logging appears, choose one field for finding a single request and another for grouping thousands of requests. Explain why you would store them differently."
@@ -14569,3 +14570,13361 @@ window.LearnVideos = {
     "why": "Distinguish the results for each qubit by itself from the pattern of paired results. Why is agreement in just one basis insufficient evidence?"
   }
 };
+
+// Each connection maps a source lesson to its own application of a shared example.
+window.LearnApplications = [
+  {
+    "video": {
+      "youtubeId": "0XdjODvsRN8",
+      "title": "Linux Sysadmin Basics -- 6.3 The /proc Filesystem",
+      "channel": "tutoriaLinux",
+      "why": "Compare the numbered directories with the machine-wide files in /proc."
+    },
+    "connections": {
+      "cloud-v07-proc-process-information": "A process monitor must tolerate an entry disappearing after it builds its list.",
+      "cloud-linux-procfs": "Reading a process file asks the kernel for current information, so two reads can disagree.",
+      "cloud-v05-the-linux-proc-interface": "A collector can pair the PID with a start time to distinguish two jobs that reuse a number."
+    },
+    "problem": "A monitor lists /proc/418 but cannot read its status a moment later. The same path returns information an hour later. Is that necessarily the same job?",
+    "solution": "No. The first process may have exited between reads and the operating system may have reused 418. Compare start times from the same boot before joining samples.",
+    "pitfall": "A process number identifies a running process in one PID namespace at an instant. It is recyclable.",
+    "check": {
+      "q": "A dashboard reads /proc/meminfo twice without writing to it. Available memory changes. Why?",
+      "options": [
+        "A scheduled job must have rewritten a disk file.",
+        "The kernel supplies current values on each read.",
+        "The first read consumed the memory report."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The kernel provides this virtual file without requiring a disk update.",
+        "Memory allocations can change between samples of a live kernel view.",
+        "Reading the report does not clear the kernel’s memory counters."
+      ],
+      "kind": "application",
+      "explanation": "Memory allocations can change between samples of a live kernel view."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "HbgzrKJvDRw",
+      "title": "Linux File System/Structure Explained!",
+      "channel": "DorianDotSlash",
+      "why": "Separate paths that hold configuration from paths that hold changing data."
+    },
+    "connections": {
+      "cloud-linux-filesystem": "Classify a file by who controls it and how long it must survive before choosing its directory."
+    },
+    "problem": "A service has a site-wide settings file, a persistent local database and a temporary PID file. Which standard Linux directory fits each?",
+    "solution": "Use /etc for the configuration, a service directory under /var/lib for persistent state and /run for the current PID file. The PID has no purpose after a reboot.",
+    "pitfall": "A database stored under /run can vanish on restart.",
+    "check": {
+      "q": "A tool stores diagnostic reports for later review across reboots. Which location best fits normal Linux conventions?",
+      "options": [
+        "A directory under /run",
+        "A directory under /var/log",
+        "A directory under /usr/bin"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Runtime data there is normally cleared on reboot.",
+        "The log hierarchy holds changing diagnostic output subject to retention settings.",
+        "That directory contains executable programs rather than their diagnostic history."
+      ],
+      "kind": "application",
+      "explanation": "The log hierarchy holds changing diagnostic output subject to retention settings."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Whh3kPS0FdA",
+      "title": "MCITP 70-640: Active Directory forest and trees",
+      "channel": "ITFreeTraining",
+      "why": "Distinguish the boundary for a forest from the containers inside one domain."
+    },
+    "connections": {
+      "cloud-ad-structure": "Use an OU for scoped administration and a forest boundary when independent control is actually required."
+    },
+    "problem": "Two departments share one directory and both want local administrators to reset passwords only for their own staff. Must the company create two forests?",
+    "solution": "No. Place the users in separate organizational units and delegate the specific reset permission on each unit to its own support group. Verify that no broader grant already exists.",
+    "pitfall": "An OU is useful for delegation but does not isolate its contents from forest administrators.",
+    "check": {
+      "q": "Two domains belong to the same Active Directory forest. Which resource do they share?",
+      "options": [
+        "The directory schema",
+        "A single domain naming context",
+        "One identical OU hierarchy"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Classes and attributes are defined at forest scope.",
+        "Each domain has its own domain directory partition.",
+        "Each domain can organize its own containers independently."
+      ],
+      "kind": "application",
+      "explanation": "Classes and attributes are defined at forest scope."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "VF9oxElysCQ",
+      "title": "Active Directory Sites and Services Explained | AD Sites, Subnets & DC Migration",
+      "channel": "Cloud Techy",
+      "why": "Look for the connection between a physical office and a directory site."
+    },
+    "connections": {
+      "cloud-ad-replication": "Replication lets two healthy controllers temporarily return different versions of the same object.",
+      "cloud-v05-active-directory-replication": "A site link can change when a branch receives an update even though both controllers share one domain."
+    },
+    "problem": "A user changes a department field at headquarters. A branch controller still shows the old value eight minutes later. The next scheduled intersite replication opportunity is in seven minutes. What can you conclude?",
+    "solution": "The discrepancy is compatible with the schedule. Compare the field on both controllers after the next successful cycle, then investigate connectivity or replication errors if it persists.",
+    "pitfall": "A change committed on one controller does not demonstrate convergence everywhere.",
+    "check": {
+      "q": "A branch office has a local controller, but clients are assigned to a distant site. What directory configuration connects client addresses to sites?",
+      "options": [
+        "Subnet associations",
+        "Organizational unit links",
+        "Group memberships"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Active Directory sites associate IP subnets with network locations.",
+        "OUs organize accounts and policy scope without defining network location.",
+        "Group assignments describe membership rather than client network topology."
+      ],
+      "kind": "application",
+      "explanation": "Active Directory sites associate IP subnets with network locations."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nusqakGh4sM",
+      "title": "DNS for Active Directory: SRV Records and _msdcs | Joshua Moses | Cybertrace Foundation",
+      "channel": "Joshua Moses | Cybertrace Foundation",
+      "why": "Find the DNS record that identifies a service and its port."
+    },
+    "connections": {
+      "cloud-v05-dns-in-active-directory": "SRV records let a client find candidate domain controllers without hard-coding a host name.",
+      "cloud-ad-dns": "A reachable server can remain undiscoverable if the client asks a resolver without the directory zone."
+    },
+    "problem": "A client resolves dc1.example.test to an address. Its directory service lookup returns no SRV records. Does resolving the host prove domain controller discovery works?",
+    "solution": "No. A host record answers where one named machine lives. The service lookup must also provide eligible controller names and ports. Check which DNS zone the client is querying and whether the service records exist there.",
+    "pitfall": "A successful host lookup tests a different record type from service discovery.",
+    "check": {
+      "q": "An AD domain moves a domain controller to a new address while retaining its hostname and service port. Which DNS value must reflect the new IPv4 address?",
+      "options": [
+        "The target host’s A record",
+        "The zone’s MX preference",
+        "The SRV priority"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The host record maps the unchanged target name to its new address.",
+        "Mail delivery preference has no role in locating this directory host.",
+        "Priority ranks candidate services and does not encode an IP address."
+      ],
+      "kind": "application",
+      "explanation": "The host record maps the unchanged target name to its new address."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "fMZ9tYKqlQ0",
+      "title": "#6 | Mastering Active Directory (AD DS) | FSMO Roles Explained & Transfer | Step-by-Step Demo",
+      "channel": "Labs Hands On",
+      "why": "Sort the five operations master roles by forest and domain scope."
+    },
+    "connections": {
+      "cloud-v05-fsmo-roles": "The schema master is shared across the forest, while every domain has its own RID master."
+    },
+    "problem": "A forest has three domains. How many role assignments should its administrator inventory, counting a role in each domain separately?",
+    "solution": "There are two forest-wide assignments and three per domain. The total is 2 + 3 × 3 = 11 assignments. Several can belong to the same controller.",
+    "pitfall": "Counting role assignments as distinct servers overstates the required machine count.",
+    "check": {
+      "q": "A forest grows from two domains to four. How many additional domain-specific FSMO assignments are required?",
+      "options": [
+        "10",
+        "2",
+        "6"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The two forest-wide assignments are shared across all domains.",
+        "Two counts the added domains but omits two roles in each.",
+        "Each additional domain needs three domain-specific assignments, so two add six."
+      ],
+      "kind": "application",
+      "explanation": "Each additional domain needs three domain-specific assignments, so two add six."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rjV51k3b2DA",
+      "title": "EBS vs EFS vs S3  (AWS Storage Options & AWS Storage Tutorial)",
+      "channel": "Go Cloud Architects",
+      "why": "Compare how an application addresses a block volume and a stored object."
+    },
+    "connections": {
+      "cloud-v05-amazon-ebs": "A block volume supports the random page writes that a database expects from its filesystem.",
+      "cloud-v05-amazon-s3": "An export can be fetched by its S3 object key without attaching a disk to the reader.",
+      "cloud-object-block-storage": "Choose storage by the operations the application needs, including whether it must update bytes in place."
+    },
+    "problem": "A service updates small pages inside a local database file and delivers completed image exports through an API. Which AWS storage type fits each path?",
+    "solution": "Use an EBS volume attached to the compute instance for the filesystem and page updates. Store completed exports as S3 objects, each with a key. The first workload edits offsets and the second retrieves named objects.",
+    "pitfall": "An object key that resembles a directory path does not give ordinary filesystem write semantics.",
+    "check": {
+      "q": "A job needs an attached disk with a filesystem for frequent small overwrites on one EC2 instance. Which interface fits?",
+      "options": [
+        "An EC2 machine image",
+        "An S3 object key",
+        "An attached EBS block volume"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "An image is a launch template, not the live writable disk interface.",
+        "An object key names an object rather than an attached disk address space.",
+        "A filesystem can organize the volume and update individual blocks."
+      ],
+      "kind": "application",
+      "explanation": "A filesystem can organize the volume and update individual blocks."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "LJNNMTicv1c",
+      "title": "Amazon Virtual Private Cloud (VPC) Routing Deep Dive",
+      "channel": "Digital Cloud Training",
+      "why": "Identify which subnet owns the route table used at the start of a trip."
+    },
+    "connections": {
+      "cloud-v05-amazon-vpc-route-tables": "Start route analysis with the table associated with the packet’s source subnet.",
+      "cloud-aws-vpc": "Two VPCs need a configured path between them even if their address spaces do not overlap.",
+      "cloud-v07-aws-route-table-longest-prefix-match": "In a longest-prefix comparison, a matching /24 takes priority over a matching /16.",
+      "cloud-v06-aws-route-tables": "Changing a route in a table that the affected subnet does not use leaves its traffic unchanged."
+    },
+    "problem": "A subnet table sends 10.40.0.0/16 to a transit gateway, 10.40.7.0/24 to a peering connection and all other external traffic to a NAT gateway. Which path matches 10.40.7.80?",
+    "solution": "Both private prefixes match, but the /24 specifies eight more address bits. The peering route wins over the transit and default routes.",
+    "pitfall": "A matching default route is not selected before a more specific matching route.",
+    "check": {
+      "q": "A VPC route table has routes for 10.0.0.0/8, 10.20.0.0/16 and 0.0.0.0/0. Which prefix handles 10.21.5.8?",
+      "options": [
+        "10.20.0.0/16",
+        "0.0.0.0/0",
+        "10.0.0.0/8"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The destination’s second octet is 21, outside this prefix.",
+        "The default matches but loses to the matching /8.",
+        "The first octet matches and the more specific route does not."
+      ],
+      "kind": "application",
+      "explanation": "The first octet matches and the more specific route does not."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "gZYZogLegGA",
+      "start": 949,
+      "title": "EP-12: AWS IAM Tutorial for Beginners | Users, Roles & Policies Explained",
+      "channel": "Our Cloud School",
+      "why": "Identify the principal, action and resource in one permission decision."
+    },
+    "connections": {
+      "cloud-v05-aws-iam": "Check the operation and resource together when a role can browse an inventory but cannot read an item."
+    },
+    "problem": "A reporting role may list an S3 bucket but gets denied when reading a report. Can the two results be consistent?",
+    "solution": "Yes. Listing is a bucket action and reading an object is a separate action on an object resource. Evaluate the role’s effective permission for that report, including any explicit deny.",
+    "pitfall": "The ability to see a name in a listing does not imply permission to read the contents.",
+    "check": {
+      "q": "An AWS role has an applicable Allow and an applicable explicit Deny for the same action on the same resource. What is the decision?",
+      "options": [
+        "Allowed for the first request only",
+        "Allowed if the Allow was added last",
+        "Denied"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "IAM has no first-request exception for an explicit Deny.",
+        "Policy evaluation does not use edit order to resolve this conflict.",
+        "An applicable explicit Deny overrides the Allow."
+      ],
+      "kind": "application",
+      "explanation": "An applicable explicit Deny overrides the Allow."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Qrg0gsehllY",
+      "title": "Security Groups and Network Access Control Lists (ACL)",
+      "channel": "Digital Cloud Training",
+      "why": "Compare what connection tracking remembers with what each subnet rule evaluates."
+    },
+    "connections": {
+      "cloud-v06-aws-network-acl-rule-ordering": "An earlier narrow deny can take effect before a broad allow is reached.",
+      "cloud-v05-aws-network-acls": "A subnet ACL evaluates inbound and outbound packets independently.",
+      "cloud-v05-aws-security-groups": "A security group can allow a connection whose packets still fail a separate subnet control.",
+      "cloud-v07-lab-test-security-group-statefulness": "To test statefulness, distinguish replies on an accepted connection from a fresh connection in reverse."
+    },
+    "problem": "An AWS network ACL denies new traffic from one partner subnet at rule 80 and allows a larger block containing it at rule 100. A security group permits the service. Can a new request from that partner pass?",
+    "solution": "No. The network ACL stops at rule 80. The security group cannot override it. Even after a permitted request, the stateless ACL must also allow the return path.",
+    "pitfall": "A stateful security group does not make a subnet ACL stateful.",
+    "check": {
+      "q": "A new AWS connection matches an inbound security group rule. The subnet ACL permits the request but denies its reply. What happens?",
+      "options": [
+        "The ACL blocks the reply.",
+        "The first request creates a permanent ACL exception.",
+        "The security group overrides the ACL."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Subnet ACLs independently evaluate traffic in each direction.",
+        "An ACL does not create per-connection permissions.",
+        "Connection tracking in one control cannot grant passage through another."
+      ],
+      "kind": "application",
+      "explanation": "Subnet ACLs independently evaluate traffic in each direction."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "4nDRvZR2EjU",
+      "title": "Understanding Microsoft Azure Availability Zones!",
+      "channel": "John Savill's Technical Training",
+      "why": "Track which resources would stop together during a single-zone outage."
+    },
+    "connections": {
+      "cloud-v06-azure-availability-zones": "Size each surviving deployment for the demand it must carry after a zone becomes unavailable."
+    },
+    "problem": "Three application instances run in zone A and one in zone B. Each can handle 100 requests per second. Can the design sustain 180 requests per second after either zone fails?",
+    "solution": "No. Losing zone A leaves only 100 requests per second of capacity. Moving one instance from A to B leaves 200 on either side, assuming traffic can fail over and dependencies also survive.",
+    "pitfall": "A multi-zone placement alone says nothing about the remaining capacity.",
+    "check": {
+      "q": "Six identical instances serve 40 requests per second each across three zones, two per zone. What capacity remains after losing one zone?",
+      "options": [
+        "80 requests per second",
+        "240 requests per second",
+        "160 requests per second"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That is the lost capacity of the two unavailable instances.",
+        "That total assumes all six instances remain healthy.",
+        "Four remaining instances supply 4 × 40 under ideal distribution."
+      ],
+      "kind": "application",
+      "explanation": "Four remaining instances supply 4 × 40 under ideal distribution."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3WtiDjVz4n4",
+      "title": "Azure Load Balancer: Health Probes & Backend Pools Explained",
+      "channel": "m365 Show | M365, Azure Cloud, Power Platform & AI",
+      "why": "Watch how the health probe changes which backends receive new flows."
+    },
+    "connections": {
+      "cloud-v07-azure-load-balancer": "Probe selection determines whether Azure Load Balancer regards a backend as usable.",
+      "cloud-load-balancing": "A single service address can hide a sharp fall in the capacity available behind it."
+    },
+    "problem": "Four eligible servers can each handle 75 new requests per second. One fails its health probe. Can the remaining pool handle a steady 240 requests per second?",
+    "solution": "Three healthy servers supply at most 225 requests per second. The pool is short by 15 even with ideal distribution. Repair or add capacity before expecting it to keep up.",
+    "pitfall": "Removing a failing backend protects new flows but reduces the pool’s capacity.",
+    "check": {
+      "q": "A load balancer’s probe checks a static file. The file works while all order submissions fail. What would best improve the probe?",
+      "options": [
+        "Check lightweight readiness for accepting orders.",
+        "Check the static file twice as often.",
+        "Increase the size of the static file."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The probe should represent whether this backend can serve the traffic it receives.",
+        "Greater frequency preserves the same blind spot.",
+        "A bigger transfer does not test order-processing readiness."
+      ],
+      "kind": "application",
+      "explanation": "The probe should represent whether this backend can serve the traffic it receives."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rC1TV0_sIrM",
+      "title": "Microsoft Azure Managed Identity Deep Dive",
+      "channel": "John Savill's Technical Training",
+      "why": "Notice whether the identity survives replacement of its host resource."
+    },
+    "connections": {
+      "cloud-v05-azure-managed-identities": "A stable principal can preserve authorization across redeployments without embedding credentials in application files."
+    },
+    "problem": "A nightly reporting job is rebuilt on a new compute resource every week. The application needs a stable identity with the same storage access. Which managed identity fits?",
+    "solution": "Assign a user-assigned managed identity to each replacement and grant the necessary storage role to that identity. Its lifecycle is separate from the compute resource.",
+    "pitfall": "A system-assigned identity belongs to its original resource. Recreating the resource can yield a different principal.",
+    "check": {
+      "q": "An Azure workload needs an identity automatically removed with its host and never reused elsewhere. Which identity fits?",
+      "options": [
+        "User-assigned managed identity",
+        "A shared operator account",
+        "System-assigned managed identity"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This identity is a separate resource that can survive host replacement.",
+        "A human account does not automatically follow the workload’s lifecycle.",
+        "Its lifecycle is tied to the Azure resource that owns it."
+      ],
+      "kind": "application",
+      "explanation": "Its lifecycle is tied to the Azure resource that owns it."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "aP-8PiiB7fA",
+      "title": "Azure NSG Basics: What is a Network Security Group?",
+      "channel": "A Cloud Guru",
+      "why": "Follow the priority numbers as the network security group evaluates a new flow."
+    },
+    "connections": {
+      "cloud-v05-azure-network-security-groups": "For a new Azure flow, a broad higher-priority rule can hide an intended exception."
+    },
+    "problem": "An Azure NSG has a broad deny at priority 200 and a narrower allow at 300 for the same direction and port. Which rule decides a new flow that matches both?",
+    "solution": "Priority 200 is evaluated first because it has the lower number. Its deny ends the decision, so the narrower rule is never reached.",
+    "pitfall": "Rule specificity does not automatically outrank the priority field.",
+    "check": {
+      "q": "Two matching inbound Azure NSG rules allow at priority 130 and deny at 170. Which controls a new connection?",
+      "options": [
+        "The default inbound rule",
+        "Deny at 170",
+        "Allow at 130"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The custom match terminates evaluation before default rules.",
+        "A denial has no automatic precedence over an earlier matching allow.",
+        "Azure evaluates the lower number first and stops at the matching rule."
+      ],
+      "kind": "application",
+      "explanation": "Azure evaluates the lower number first and stops at the matching rule."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2VkS3wD5no8",
+      "title": "Azure Virtual Network (VNET) Explained for Beginners",
+      "channel": "m365 Show | M365, Azure Cloud, Power Platform & AI",
+      "why": "Sketch how the subnet prefixes fit inside a virtual network address space."
+    },
+    "connections": {
+      "cloud-azure-vnet": "A VNet prefix defines the allocation envelope for its subnets.",
+      "cloud-v06-azure-virtual-networks": "Two adjacent and correctly aligned /24 ranges can fill one /23 network exactly."
+    },
+    "problem": "An Azure virtual network uses 10.20.0.0/23. Can 10.20.0.0/24 and 10.20.1.0/24 coexist inside it? How many addresses remain unallocated to subnets?",
+    "solution": "Yes. Each /24 covers 256 addresses and their ranges do not overlap. Together they fill the 512-address /23, leaving zero addresses for a third subnet.",
+    "pitfall": "Raw address counts include addresses the platform reserves and therefore overstate assignable host capacity.",
+    "check": {
+      "q": "An Azure VNet uses 10.18.4.0/24. Which proposed subnet lies entirely inside it?",
+      "options": [
+        "10.18.4.192/26",
+        "10.18.5.0/26",
+        "10.18.4.0/23"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The final 64 addresses of this /24 run from .192 through .255.",
+        "The third octet falls outside the enclosing /24.",
+        "This larger prefix also covers 10.18.5.0 through 10.18.5.255."
+      ],
+      "kind": "application",
+      "explanation": "The final 64 addresses of this /24 run from .192 through .255."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "dWa2YcrDb-U",
+      "title": "Disaster Recovery Testing Explained | The Right Way to Test DR",
+      "channel": "The Backup Wrap-up",
+      "why": "Look for the point where restoring files becomes a test of a usable service."
+    },
+    "connections": {
+      "cloud-v07-backup-restore-testing": "A restore drill should verify known records and complete a representative transaction.",
+      "cloud-v05-contingency-planning": "A contingency plan needs a named person who can decide when normal operations may resume."
+    },
+    "problem": "Copying a backup back to disk takes 18 minutes. Database checks need 12 more and a business user signs off after another 8. Does this sequential rehearsal meet a 35-minute target?",
+    "solution": "The total is 18 + 12 + 8 = 38 minutes, three minutes late. Measure each stage separately before choosing which delay to reduce.",
+    "pitfall": "Stopping the clock at the end of the copy misses the validation the business requires.",
+    "check": {
+      "q": "A restore drill copies data in 22 minutes and restarts the app in 4. User validation then takes 7. The target is verified service within 30 minutes. What is the outcome?",
+      "options": [
+        "Eight minutes early",
+        "Three minutes late",
+        "Four minutes early"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Data transfer alone does not satisfy the service target.",
+        "The sequential phases take 33 minutes before verified service.",
+        "A running application at minute 26 still needs validation."
+      ],
+      "kind": "application",
+      "explanation": "The sequential phases take 33 minutes before verified service."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "McBnARj4xlU",
+      "title": "RTO and RPO Explained - why are they important concepts in Disaster Recovery",
+      "channel": "DisasterRecoveryPro",
+      "why": "Separate the data timeline from the time spent restoring service."
+    },
+    "connections": {
+      "cloud-v05-lab-choose-rto-and-rpo-priorities": "Compare downtime with RTO and possible lost history with RPO before picking an investment."
+    },
+    "problem": "The last usable copy is from 09:52. An outage begins at 10:00 and service resumes at 10:24. The time target is 30 minutes and the data target is 5 minutes. What needs improvement?",
+    "solution": "The 24-minute interruption meets the time target. The eight-minute data gap exceeds the data target by three minutes. Prioritize more frequent usable recovery points.",
+    "pitfall": "Restoring faster cannot recover changes missing from the selected copy.",
+    "check": {
+      "q": "The recovery point target is 15 minutes. A service fails at 14:30 and restores data current through 14:12. How did it perform?",
+      "options": [
+        "Missed by 3 minutes",
+        "Met with 3 minutes to spare",
+        "Missed by 18 minutes"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The 18-minute data gap exceeds the target by three.",
+        "Subtracting 12 from 15 ignores the actual interruption time.",
+        "Eighteen is the total gap before deducting the allowed loss."
+      ],
+      "kind": "application",
+      "explanation": "The 18-minute data gap exceeds the target by three."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "6N4RNPRx0xs",
+      "title": "How To Write Bash Scripts In Linux - Complete Guide (Part 6 - Exit Codes)",
+      "channel": "Learn Linux TV",
+      "why": "Follow the exit status that controls whether the next command runs."
+    },
+    "connections": {
+      "cloud-v07-bash-and-and-or-lists": "An AND list runs its next command only after a zero status, while an OR list responds to failure.",
+      "cloud-v05-bash-exit-status": "A shell program can print nothing and still report success through its exit status.",
+      "cloud-v06-bash-pipeline-exit-status": "The status of a pipeline depends on its shell options as well as the commands inside it."
+    },
+    "problem": "A Bash pipeline has stage statuses 2 and 0. A success message follows through &&. Will it run under the default settings and with pipefail enabled?",
+    "solution": "By default the final stage supplies status 0, so the message runs. With pipefail, the rightmost nonzero status is 2, so the message is skipped.",
+    "pitfall": "A printed success message may reflect only the final pipeline stage.",
+    "check": {
+      "q": "With Bash pipefail enabled, a three-stage pipeline returns statuses 4, 2 and 0 in order. What is its status?",
+      "options": [
+        "0",
+        "2",
+        "4"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The final stage alone controls the result only with ordinary default pipeline semantics.",
+        "The rightmost stage with a nonzero status determines the result.",
+        "This is the first failure, but another failing stage follows it."
+      ],
+      "kind": "application",
+      "explanation": "The rightmost stage with a nonzero status determines the result."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-CEllR7XK2w",
+      "title": "Understanding Linux: EP0003 - File Descriptors, stdin, stdout, stderr, redirections, pipes explained",
+      "channel": "Linux with JayDee",
+      "why": "Keep separate columns for normal output and diagnostics."
+    },
+    "connections": {
+      "cloud-v07-bash-append-redirection": "Append mode preserves earlier report runs when a new process writes its results.",
+      "cloud-v07-bash-standard-error-redirection": "A warning can remain visible even after the report stream is redirected.",
+      "cloud-v07-bash-standard-output-redirection": "The usual destination for normal program output is descriptor 1.",
+      "cloud-linux-file-descriptors": "Descriptors 1 and 2 can point to different open files in the very same process."
+    },
+    "problem": "A report file already has 20 lines. A job appends four lines to standard output and emits two warnings on standard error, which goes to a separate empty file. How many lines are in each file?",
+    "solution": "The report has 24 lines because append preserves all 20 existing lines. The warning file has two lines because descriptor 2 was routed separately.",
+    "pitfall": "Redirecting just standard output leaves diagnostics on their own destination.",
+    "check": {
+      "q": "A job sends stdout to a fresh report and leaves stderr at the terminal. It writes six normal lines and one warning to stderr. How many lines enter the report?",
+      "options": [
+        "6",
+        "7",
+        "1"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Only the normal output uses the redirected descriptor.",
+        "The warning stays on its separate error stream.",
+        "Only redirecting stderr would isolate the warning instead."
+      ],
+      "kind": "application",
+      "explanation": "Only the normal output uses the redirected descriptor."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "b8U_fz0pc-g",
+      "title": "How to use Command Substitution in Bash",
+      "channel": "root tech",
+      "why": "Listen for when expansion happens relative to splitting words."
+    },
+    "connections": {
+      "cloud-v07-bash-command-substitution": "A command substitution discards trailing newlines before the enclosing command receives its value.",
+      "cloud-v07-bash-quoting": "Double quotes protect an expanded value from ordinary word splitting and filename expansion."
+    },
+    "problem": "A Bash command substitution produces the text South Hall followed by two newline characters. With ordinary shell settings, how many arguments does it supply when double-quoted? What if it is unquoted?",
+    "solution": "Substitution removes the trailing newlines. Double quotes preserve South Hall as one argument. Without quotes, default word splitting produces South and Hall as two arguments.",
+    "pitfall": "Removing a trailing newline and preserving an internal space are different operations.",
+    "check": {
+      "q": "A shell expression places the result of a command in double quotes. The command prints red, a space, blue and a trailing newline. How many arguments does this expansion produce?",
+      "options": [
+        "One containing the trailing newline",
+        "Two separate color arguments",
+        "One containing red blue"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The trailing newline is removed during command substitution.",
+        "Word splitting is suppressed by the double quotes.",
+        "Command substitution removes the final newline and quotes preserve the internal space."
+      ],
+      "kind": "application",
+      "explanation": "Command substitution removes the final newline and quotes preserve the internal space."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "z8INzy9E628",
+      "title": "MicroNugget: What is BGP and BGP Configuration Explained | CBT Nuggets",
+      "channel": "CBT Nuggets",
+      "why": "Trace an advertised prefix through each autonomous system on its path."
+    },
+    "connections": {
+      "cloud-v07-bgp-autonomous-systems": "An autonomous system number identifies the routing domain that administers a policy.",
+      "cloud-v07-bgp-path-vector-routing": "The AS path provides a sequence of routing domains that BGP can inspect for loops."
+    },
+    "problem": "AS 64512 receives a route with the AS path 64513, 64517, 64512. Under normal loop prevention should it accept this route?",
+    "solution": "No. Its own number already appears in the path. The receiving system treats the advertisement as a loop and rejects it even if the path otherwise looks attractive.",
+    "pitfall": "A short path still has to satisfy loop checks and local policy.",
+    "check": {
+      "q": "A BGP route reaches an autonomous system with a short AS path and a competing route has a longer path but higher local preference. Under ordinary selection, which property wins?",
+      "options": [
+        "The numerically smaller origin AS",
+        "Higher local preference",
+        "Shorter AS path regardless of policy"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The origin AS number is not an ordinary preference ranking.",
+        "Local preference is compared before AS path length in the usual selection process.",
+        "Path length matters after higher-priority criteria tie."
+      ],
+      "kind": "application",
+      "explanation": "Local preference is compared before AS path length in the usual selection process."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "iX8QC2pRuYM",
+      "title": "What is BitLocker and BitLocker recovery?",
+      "channel": "Microsoft Helps",
+      "why": "Identify the difference between normal startup and recovery after a hardware change."
+    },
+    "connections": {
+      "cloud-v07-bitlocker-full-volume-encryption": "Recovery readiness depends on a retrievable record matching the encrypted volume’s current recovery identifier."
+    },
+    "problem": "A school plans motherboard replacements on 18 encrypted laptops. The authorized recovery inventory contains matching current recovery records for 16. How should it stage the work?",
+    "solution": "Keep the two unmatched laptops out of the maintenance batch until authorized staff verify their recovery records. Replacing hardware can change startup measurements and cause a recovery prompt.",
+    "pitfall": "A record for the right device name may still refer to a previous recovery key.",
+    "check": {
+      "q": "A powered-off laptop has BitLocker protection. A user later signs in and opens its protected volume. Which statement is accurate?",
+      "options": [
+        "Opening the volume permanently removes encryption.",
+        "Authorized software can read data on the unlocked volume.",
+        "Every application sees only encrypted bytes."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Unlocking enables access without turning off protection for future shutdowns.",
+        "Volume encryption protects stored data while normal access controls still matter in a running session.",
+        "The unlocked system provides ordinary file access to permitted applications."
+      ],
+      "kind": "application",
+      "explanation": "Volume encryption protects stored data while normal access controls still matter in a running session."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "kcnFQgg9ToY",
+      "title": "An introduction to control groups (cgroups) version 2 - Michael Kerrisk - NDC TechTown 2021",
+      "channel": "NDC Conferences",
+      "why": "Draw the parent and child control groups before examining each resource limit."
+    },
+    "connections": {
+      "cloud-v07-cgroup-v2-hierarchy": "A tighter ancestor ceiling applies across its entire subtree.",
+      "cloud-v07-cgroup-v2-i-o-controller": "Disk access and the number of tasks have separate controllers, so a task count alone says little about I/O bandwidth.",
+      "cloud-v07-cgroup-v2-pid-controller": "The PID controller counts tasks, including threads, when deciding whether another can be created.",
+      "cloud-v06-control-groups-v2": "A unified hierarchy lets different controllers apply policies to the same group of workloads.",
+      "cloud-v05-linux-control-groups-v2": "Compare the relevant resource’s current counter with the limit at every ancestor before blaming the application."
+    },
+    "problem": "A parent cgroup limits tasks to 100. Its two children currently account for 47 and 49 tasks. Both have higher local ceilings and no other tasks belong to the parent. How many additional tasks can they create together?",
+    "solution": "The children account for 96 tasks, leaving four slots at the parent. One child can use all four or they can split them. An ancestor limit constrains both branches.",
+    "pitfall": "Adding local maximums does not reveal the capacity available through a shared ancestor.",
+    "check": {
+      "q": "A cgroup v2 parent allows 60 tasks. Children use 22 and 31 tasks and the parent has no others. With no tighter limits, how many more fit?",
+      "options": [
+        "29",
+        "60",
+        "7"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Subtracting only 31 ignores the sibling’s consumption.",
+        "The limit applies to the collective subtree rather than a fresh allowance per child.",
+        "The children consume 53 of the shared 60 task slots."
+      ],
+      "kind": "application",
+      "explanation": "The children consume 53 of the shared 60 task slots."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "kHTzpq1uGxM",
+      "title": "Linux Namespaces Deep Dive - The Isolation Foundation",
+      "channel": "MattOps | DevOps & SRE",
+      "why": "List what two containers can see differently despite running on one kernel."
+    },
+    "connections": {
+      "cloud-v07-cgroup-namespaces": "A cgroup namespace changes the visible root of the cgroup tree without granting extra resources.",
+      "cloud-v07-ipc-namespaces": "An IPC namespace can keep two applications’ System V message queues separate.",
+      "cloud-v05-linux-namespaces": "Each namespace type isolates a particular view of a kernel resource.",
+      "cloud-v07-mount-namespaces": "A mount namespace can give a process a different set of visible mounts even on the same machine.",
+      "cloud-v07-pid-namespaces": "PID 1 can identify a container’s initial process while that process has another number on the host.",
+      "cloud-v07-user-namespaces": "A user namespace maps user IDs between views, so the number alone cannot establish host privileges.",
+      "cloud-v07-uts-namespaces": "The UTS namespace accounts for a container seeing its own hostname."
+    },
+    "problem": "A process in a training container reports PID 1 and hostname lab-a. The host sees that process as PID 4821 on node-7. Are either of these observations necessarily wrong?",
+    "solution": "No. A PID namespace can number the same task differently, and a UTS namespace can give the container its own hostname. Both views are consistent with one underlying kernel.",
+    "pitfall": "A separate process view does not imply a separate kernel or dedicated hardware.",
+    "check": {
+      "q": "Two containers show different hostnames on the same Linux kernel. Which namespace isolates that setting?",
+      "options": [
+        "PID",
+        "Mount",
+        "UTS"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "PID namespaces change the process-number view.",
+        "Mount namespaces control filesystem mount visibility.",
+        "UTS namespaces isolate the hostname and domain name."
+      ],
+      "kind": "application",
+      "explanation": "UTS namespaces isolate the hostname and domain name."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "j_UUnlVC2Ss",
+      "title": "Network Namespaces Basics Explained in 15 Minutes",
+      "channel": "KodeKloud",
+      "why": "Identify the interfaces and routing table visible from each network namespace."
+    },
+    "connections": {
+      "cloud-v06-linux-network-namespace-isolation": "A process sees the route table associated with its network namespace.",
+      "cloud-v07-network-namespaces": "A port number is meaningful only together with its transport, address and network namespace."
+    },
+    "problem": "Two services in separate Linux network namespaces both bind their own loopback address on TCP port 8080. Must one fail? Can the first reach the second using its own loopback address?",
+    "solution": "Both can bind because the socket spaces differ. The first service’s loopback stays in its own namespace. Communication requires an appropriate connection between their networks.",
+    "pitfall": "Shared physical hardware does not create shared loopback connectivity.",
+    "check": {
+      "q": "A service listens only on loopback in one isolated network namespace. Where does a second namespace’s loopback address lead?",
+      "options": [
+        "Back to the second namespace",
+        "To the physical gateway",
+        "To the first namespace’s listener"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Each network namespace has its own loopback interface and network stack.",
+        "Loopback traffic is handled locally without routing to a physical gateway.",
+        "The same numeric address can refer to a different local stack."
+      ],
+      "kind": "application",
+      "explanation": "Each network namespace has its own loopback interface and network stack."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "XA1otBzpoOA",
+      "title": "7. Classless Inter Domain Routing CIDR",
+      "channel": "System Engineer",
+      "why": "Count the common leading bits before proposing an aggregate route."
+    },
+    "connections": {
+      "cloud-v07-cidr-prefix-length": "Shortening a prefix by one bit doubles the number of addresses in its range.",
+      "cloud-v05-cidr-prefixes-and-address-aggregation": "A safe aggregate must cover exactly the intended destinations unless extra reachability is deliberate."
+    },
+    "problem": "Can 10.12.4.0/24 and 10.12.5.0/24 be represented exactly by one prefix? Would the same work for 10.12.5.0/24 and 10.12.6.0/24?",
+    "solution": "The first pair forms the aligned 10.12.4.0/23 block. The second pair crosses a /23 boundary. Its smallest single covering prefix is 10.12.4.0/22, which includes two additional /24 networks.",
+    "pitfall": "Adjacency alone does not guarantee a lossless aggregate.",
+    "check": {
+      "q": "What is the smallest single prefix covering 10.8.10.0/24 and 10.8.11.0/24?",
+      "options": [
+        "10.8.10.0/24",
+        "10.8.10.0/23",
+        "10.8.8.0/22"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This covers only the first of the two networks.",
+        "The adjacent pair starts at an even third octet on a /23 boundary.",
+        "This covers both but includes two unnecessary networks."
+      ],
+      "kind": "application",
+      "explanation": "The adjacent pair starts at an even third octet on a /23 boundary."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "aW-jALb3q6c",
+      "title": "Learn Conditional Access in just 25 Mins",
+      "channel": "Andy Malone MVP",
+      "why": "Separate the signals a policy reads from the conditions it requires."
+    },
+    "connections": {
+      "cloud-v07-conditional-access-policies": "A policy’s scope determines which sign-ins are evaluated for additional controls.",
+      "cloud-v05-conditional-access-signals": "A device’s reported compliance is an input to the decision, alongside the user and requested application.",
+      "cloud-conditional-access": "A successful identity check can be followed by an unmet application access requirement.",
+      "cloud-v05-lab-trace-an-identity-sign-in-decision": "Trace the applicable policies and each required result before explaining a denied sign-in."
+    },
+    "problem": "A sign-in policy for payroll requires both a compliant device and multifactor authentication. A user completes the second factor from a device with unknown compliance. Is the requirement met?",
+    "solution": "No. One required control succeeded and the other lacks a positive compliance result. Review the device record and the policy evaluation before assuming the password failed.",
+    "pitfall": "Satisfying one control is sufficient only when the policy explicitly accepts alternatives.",
+    "check": {
+      "q": "A sign-in policy accepts either multifactor authentication or a compliant device. Only the device condition passes. With no other policies, what happens?",
+      "options": [
+        "Both controls must pass.",
+        "The policy is skipped.",
+        "This grant requirement is satisfied."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That would describe a policy configured to require all controls.",
+        "A satisfied requirement means evaluation succeeded, not that evaluation was skipped.",
+        "One passing control is sufficient when the policy explicitly accepts either."
+      ],
+      "kind": "application",
+      "explanation": "One passing control is sufficient when the policy explicitly accepts either."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "5QhnovYb6yM",
+      "title": "DHCP Leases",
+      "channel": "ITFreeTraining",
+      "why": "Mark the initial lease, renewal and rebinding points on one timeline."
+    },
+    "connections": {
+      "cloud-v07-dhcp-client-bound-state": "After receiving its lease, a client can remain bound until a renewal timer or another relevant event occurs.",
+      "cloud-v07-dhcp-dora-sequence": "The initial exchange ends in an acknowledgment that confirms the lease and its configuration.",
+      "cloud-v05-dhcp-lease-lifetime": "An eight-hour lifetime runs from lease acquisition, including time spent trying to renew.",
+      "cloud-v07-dhcp-lease-renewal": "T1 starts renewal while the existing address remains usable.",
+      "cloud-v07-dhcp-rebinding": "T2 broadens the search for a server before the lease expires.",
+      "cloud-dhcp": "An address lease can also provide router and DNS settings with their own operational consequences."
+    },
+    "problem": "An eight-hour DHCP lease starts at 08:00 with default T1 and T2 fractions of one half and seven eighths. If no reply arrives, when does the client change behavior?",
+    "solution": "At 12:00 it tries to renew with its original server. At 15:00 it enters rebinding and can seek a reply from other servers. At 16:00 the lease expires and the address can no longer be used without a valid lease.",
+    "pitfall": "Missing the first renewal response does not immediately end the lease.",
+    "check": {
+      "q": "A DHCP server grants a 12-hour lease at 06:00 with default renewal and rebinding timers. When does the first renewal attempt normally occur?",
+      "options": [
+        "16:30",
+        "12:00",
+        "18:00"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "That is the default 87.5% rebinding point.",
+        "Default T1 occurs halfway through the lease, six hours after 06:00.",
+        "This is lease expiry if no renewal succeeds."
+      ],
+      "kind": "application",
+      "explanation": "Default T1 occurs halfway through the lease, six hours after 06:00."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "HnUDtycXSNE",
+      "title": "DNS Records Explained",
+      "channel": "PowerCert Animated Videos",
+      "why": "Match each kind of DNS question to the record that answers it."
+    },
+    "connections": {
+      "cloud-v07-dns-a-records": "An A record associates a host name with an IPv4 address.",
+      "cloud-v07-dns-cname-records": "The target of a CNAME is another DNS name that requires further resolution.",
+      "cloud-v07-dns-mx-records": "Mail routing uses MX preferences, with lower numbers preferred.",
+      "cloud-v07-dns-ns-records": "An NS record names the servers responsible for a zone, independently of the zone’s web address.",
+      "cloud-v07-dns-ptr-records": "A PTR record answers the reverse lookup for an address and can differ from the forward name.",
+      "cloud-dns-record-types": "Choose a record type by what the requesting application expects to learn.",
+      "cloud-v07-dns-soa-records": "The SOA serial allows secondary servers to compare zone versions after a record change."
+    },
+    "problem": "A site needs an IPv4 address for web.example.test, an alias called www.example.test and a mail destination for example.test. Which three records fit?",
+    "solution": "Use an A record for web, a CNAME at www targeting web.example.test and an MX record at the domain naming the mail server. Give the mail host its own address record so it can be resolved.",
+    "pitfall": "An MX target should be a host name with an address record. Putting a numeric address directly in the target field changes its meaning.",
+    "check": {
+      "q": "A mail team wants receiving systems to find the server handling mail for a domain. Which DNS record should name that destination?",
+      "options": [
+        "NS",
+        "MX",
+        "PTR"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A name server record identifies a DNS authority, not a mail exchanger.",
+        "An MX record advertises a mail exchanger and its preference.",
+        "A pointer maps a reverse lookup name to a hostname."
+      ],
+      "kind": "application",
+      "explanation": "An MX record advertises a mail exchanger and its preference."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Ah7fYex6Ups",
+      "title": "How DNS Works",
+      "channel": "John Savill's Technical Training",
+      "why": "Sketch the boundary between the client’s request and the resolver’s upstream queries."
+    },
+    "connections": {
+      "cloud-v07-dns-authoritative-server": "A server authoritative for the requested zone can provide the final record from its own zone data.",
+      "cloud-v07-dns-recursive-resolution": "A recursive resolver performs the follow-up work on the client’s behalf.",
+      "cloud-v05-dns-recursive-vs-iterative-queries": "The client can ask a recursive question while the resolver uses iterative requests upstream.",
+      "cloud-v07-dns-resolver": "A warm resolver cache can remove several exchanges from an otherwise identical lookup.",
+      "cloud-v07-dns-zone-delegation": "Delegation points a resolver toward the servers responsible for a more specific zone.",
+      "lab-dns-trace": "Before counting a lookup, state which referrals and final answers were already cached."
+    },
+    "problem": "A resolver has an empty cache. Assume one root referral, one top-level domain referral and a final authoritative address answer. How many upstream exchanges does the resolver make?",
+    "solution": "Three. It asks the root, follows the referral to the top-level domain, then asks the authoritative server. The original client-to-resolver request is a separate exchange. This model assumes reachable server addresses and no aliases.",
+    "pitfall": "Counting every upstream lookup as another request from the original application confuses the two roles.",
+    "check": {
+      "q": "A recursive resolver receives a valid delegation to a child zone. Which server should it normally ask next for an uncached name below that zone?",
+      "options": [
+        "A mail exchanger for the parent",
+        "The requesting workstation",
+        "One of the delegated name servers"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Mail delivery and zone delegation have separate DNS roles.",
+        "The workstation asked the resolver to complete the lookup.",
+        "The referral points to servers responsible for the child zone."
+      ],
+      "kind": "application",
+      "explanation": "The referral points to servers responsible for the child zone."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "lZXu5ymxeks",
+      "title": "What is DNS TTL (Time to live) ?",
+      "channel": "DNSimple",
+      "why": "Track how the remaining lifetime decreases after a resolver stores an answer."
+    },
+    "connections": {
+      "cloud-v07-dns-ttl-and-caching": "The TTL bounds ordinary freshness at each cache rather than scheduling a simultaneous update across all clients.",
+      "cloud-v07-lab-watch-dns-ttl-expire": "Measuring remaining lifetime before and after a query shows whether a resolver reused an answer."
+    },
+    "problem": "A resolver caches an address at 14:02:00 for 300 seconds. The authoritative address changes at 14:03:30. At 14:05:00 how much longer can the original entry remain fresh?",
+    "solution": "It expires at 14:07:00, two minutes after the check. The authoritative edit did not restart or clear the resolver’s timer. This assumes no early refresh or eviction.",
+    "pitfall": "The cache’s original receipt time matters more than the time someone edited the zone.",
+    "check": {
+      "q": "An address enters a resolver cache at 11:20 with TTL 180 seconds. At 11:22, how much lifetime remains without refresh or eviction?",
+      "options": [
+        "120 seconds",
+        "60 seconds",
+        "180 seconds"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This is the elapsed time rather than the remaining time.",
+        "Two minutes consume 120 of the 180 seconds.",
+        "An ordinary cache hit does not restart the original timer."
+      ],
+      "kind": "application",
+      "explanation": "Two minutes consume 120 of the 180 seconds."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "s1NLnxEULfw",
+      "title": "NAT saved IPv4, the 3 RFC1918 ranges explained simply",
+      "channel": "David Bombal Tech",
+      "why": "Write the exact start and end of the private 172 range."
+    },
+    "connections": {
+      "cloud-v05-private-ipv4-address-blocks": "The private block beginning at 172.16 covers sixteen distinct second-octet values.",
+      "cloud-v06-private-ipv4-address-space": "Unrelated organizations can reuse the same private range, creating conflicts when the networks later connect.",
+      "cloud-private-ipv4": "RFC 1918 reserves 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for private use."
+    },
+    "problem": "A design document calls 172.15.10.2, 172.20.10.2 and 172.32.10.2 private. Which belong to the RFC 1918 range?",
+    "solution": "Only 172.20.10.2. The 172.16.0.0/12 block spans second octets 16 through 31. The other two addresses lie outside that block.",
+    "pitfall": "An address outside RFC 1918 is not automatically globally reachable or available for assignment.",
+    "check": {
+      "q": "Which address belongs to an RFC 1918 private block?",
+      "options": [
+        "169.254.60.9",
+        "192.169.60.9",
+        "192.168.60.9"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This belongs to the IPv4 link-local range, a different special-use category.",
+        "The second octet places this outside the private /16.",
+        "The private 192.168.0.0/16 block includes this address."
+      ],
+      "kind": "application",
+      "explanation": "The private 192.168.0.0/16 block includes this address."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "o_2aXxEqtao",
+      "title": "Linux File Permissions: chmod, umask & ACLs Explained | Linux Basics",
+      "channel": "WhiteboardDoodles",
+      "why": "Read each permissions triplet from the perspective of a particular user."
+    },
+    "connections": {
+      "cloud-v07-file-ownership": "Ownership determines which permission class the kernel checks for a matching user.",
+      "cloud-v05-lab-decode-linux-permissions-quickly": "Decode 640 as three separate digits before deciding which one applies to the caller.",
+      "cloud-linux-permissions": "For a regular file, read permission alone does not grant write or execute permission."
+    },
+    "problem": "A regular file has mode 640, owner Uma and group reports. Lee belongs to reports. Assuming no ACLs or special privileges, can Lee read or modify the file?",
+    "solution": "Lee uses the group digit 4, which grants read only. Uma uses 6 for read and write. Other users receive no permissions from the final 0.",
+    "pitfall": "File access also requires a usable path through the parent directories.",
+    "check": {
+      "q": "A regular file has mode 754 with no ACLs. Which permissions apply to a non-owner in its group?",
+      "options": [
+        "Read and execute",
+        "Read only",
+        "Read and write"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The middle digit is 5, combining read and execute.",
+        "The final digit 4 applies to other users outside the owner and group classes.",
+        "That combination would require a middle digit of 6."
+      ],
+      "kind": "application",
+      "explanation": "The middle digit is 5, combining read and execute."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "X4t9Sqz9ufU",
+      "title": "Active Directory Domain Services Group Policy",
+      "channel": "Cloud360 Training",
+      "why": "Follow the order of policy processing from the domain down to a child OU."
+    },
+    "connections": {
+      "cloud-v05-group-policy-inheritance": "Inherited settings still apply when a child OU has no conflicting policy.",
+      "cloud-v05-group-policy-objects": "A GPO stores settings, while its links help determine where those settings apply.",
+      "cloud-v07-group-policy-processing-scope": "User and computer settings can follow different object locations through the directory hierarchy.",
+      "cloud-group-policy": "Check links, filtering and processing order before deciding which setting wins."
+    },
+    "problem": "A domain GPO sets an ordinary user preference to 10 minutes. A child OU GPO sets the same single-valued policy to 5 minutes. Both apply with default inheritance and no enforcement. Which value normally takes effect?",
+    "solution": "The child OU policy is processed later, so its 5-minute value normally wins. Confirm that both links and security filters include the affected user.",
+    "pitfall": "A lower-level link cannot override an enforced higher-level setting in the ordinary way.",
+    "check": {
+      "q": "A user’s OU has an ordinary, non-enforced policy link. The policy is disabled for user configuration. What effect do its user settings have?",
+      "options": [
+        "They automatically become computer settings.",
+        "They do not apply through this policy.",
+        "They override domain settings because the OU is closer."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Group Policy keeps user and computer configuration in separate sections.",
+        "Disabling that configuration section prevents its user settings from being processed.",
+        "Link location cannot reactivate a disabled section."
+      ],
+      "kind": "application",
+      "explanation": "Disabling that configuration section prevents its user settings from being processed."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "qzMxDLT4cIU",
+      "title": "Symbolic vs. Hard Links: What's the Difference  | Into the Terminal 157",
+      "channel": "Red Hat Enterprise Linux",
+      "why": "Follow each link to either a file object or a path name."
+    },
+    "connections": {
+      "cloud-v07-hard-links": "Removing one hard link reduces the link count while another can keep the file reachable.",
+      "cloud-v07-symbolic-links": "A symbolic link can become dangling after its target name changes."
+    },
+    "problem": "A file named draft has a hard link called final and a symbolic link called latest pointing to draft. What happens if the draft name is removed?",
+    "solution": "The final name still refers to the original file object. The latest link still contains the path draft, but following it fails unless that path exists again.",
+    "pitfall": "A hard link is another name for the same object, so editing through either name can change the same contents.",
+    "check": {
+      "q": "Two names are hard links to one regular file. An application modifies the file contents in place through one name. What does the other name show?",
+      "options": [
+        "A frozen copy of the earlier contents",
+        "A broken reference",
+        "The modified contents"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A hard link does not copy the file’s data.",
+        "Updating bytes in place removes neither directory entry.",
+        "Both names refer to the same underlying file object."
+      ],
+      "kind": "application",
+      "explanation": "Both names refer to the same underlying file object."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "4j_ZFlOrqEc",
+      "title": "Web Caching & Conditional GET Explained | HTTP Cache, ETag, Last-Modified",
+      "channel": "CommunicationNetworks",
+      "why": "Look for the validator a client sends when a cached representation becomes stale."
+    },
+    "connections": {
+      "cloud-v07-http-cache-validation": "A conditional request can refresh a stale cache entry without downloading the representation again."
+    },
+    "problem": "A browser has a stale 2 MB object with ETag v7. It asks whether the same representation changed and receives 304. How much response-body data is transferred for the object?",
+    "solution": "Zero bytes of object body. The server confirms the cached representation is still usable, and the client uses its stored body. Request and response headers still travel.",
+    "pitfall": "A 304 response saves the body transfer but still requires a round trip.",
+    "check": {
+      "q": "A cached resource has ETag v3. The client validates it with If-None-Match, but the current resource now has ETag v4. What normally follows for a successful GET?",
+      "options": [
+        "A 304 response using the old body",
+        "A 200 response with the current representation",
+        "A 404 response because v3 changed"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A 304 would indicate that the cached representation still satisfies validation.",
+        "The old validator does not match, so the current body is needed.",
+        "A changed resource can still exist at the same URL."
+      ],
+      "kind": "application",
+      "explanation": "The old validator does not match, so the current body is needed."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "KGmateiteUc",
+      "title": "Session, connections,  sockets,  & ephemeral ports",
+      "channel": "Sunny Classroom",
+      "why": "Compare the stable service port with the changing source port."
+    },
+    "connections": {
+      "cloud-v07-iana-service-port-registry": "A registered port describes an expected service convention without guaranteeing what a particular endpoint runs.",
+      "cloud-v05-tcp-ports-and-socket-endpoints": "Changing the source port creates a different TCP connection tuple even with the same remote endpoint."
+    },
+    "problem": "A client makes two simultaneous TCP connections from one IP address to the same server IP and port 443. How can the server distinguish them?",
+    "solution": "The client can use two different local ports. The server sees distinct source ports within the two source and destination address-and-port pairs, even though its own endpoint is unchanged.",
+    "pitfall": "Port 443 is a conventional service assignment, not independent evidence about the contents of the traffic.",
+    "check": {
+      "q": "A TCP service and a UDP service both use port 5300 on the same host address. What distinguishes their endpoints?",
+      "options": [
+        "The local port number alone",
+        "A second IP address is mandatory",
+        "The transport protocol"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Both services use the identical number in this example.",
+        "Different transport protocols allow the same address and numeric port.",
+        "TCP and UDP have independent port spaces."
+      ],
+      "kind": "application",
+      "explanation": "TCP and UDP have independent port spaces."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "zesTvBZCESk",
+      "title": "CCNP ENCOR // Internet Control Message Protocol (ICMP) // ENCOR 350-401 Complete Course",
+      "channel": "Jeremy's IT Lab",
+      "why": "Separate evidence of network reachability from a response by the target application."
+    },
+    "connections": {
+      "cloud-v07-icmp-destination-unreachable": "An unreachable message identifies a delivery problem and its code narrows the reason.",
+      "cloud-v07-icmp-echo-messages": "An echo reply indicates that an echo request and its reply completed a round trip.",
+      "cloud-icmp": "ICMP carries network control information that can explain why a separate packet was not delivered."
+    },
+    "problem": "A device returns an ICMP echo reply, but the client later receives an ICMP port-unreachable response to a UDP request. Can both results be valid?",
+    "solution": "Yes. The device can answer echo while the requested UDP service lacks a listener or is rejected. Check the expected service and the source of the diagnostic before assigning a cause.",
+    "pitfall": "An echo reply does not test a particular application port.",
+    "check": {
+      "q": "A server sends a valid application response but never replies to ICMP Echo. What is the strongest conclusion?",
+      "options": [
+        "The application path works despite missing Echo replies.",
+        "The server has no working network connection.",
+        "Every transport service is healthy."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "ICMP handling may differ from the application’s traffic handling.",
+        "A received application response demonstrates connectivity for that transaction.",
+        "One successful service says little about different listeners."
+      ],
+      "kind": "application",
+      "explanation": "ICMP handling may differ from the application’s traffic handling."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rhj3CbCmfWA",
+      "title": "Ethernet Frame Format | Ethernet Frame Structure | Ethernet Frame Format Explained Field by Field",
+      "channel": "COMNET Protocols",
+      "why": "Keep destination IP and destination Ethernet address in separate columns."
+    },
+    "connections": {
+      "cloud-ethernet-frame": "The destination field in an Ethernet header identifies the next recipient on the current link.",
+      "cloud-mac-address": "A router’s local MAC address can carry traffic for many remote destinations."
+    },
+    "problem": "A workstation sends a packet to a remote subnet through its default router. Which destination goes on the first Ethernet frame and which stays in the IP packet?",
+    "solution": "The first frame uses the local router interface’s MAC address. The IP destination remains the remote host, assuming no translation. A router builds new link-layer framing when forwarding.",
+    "pitfall": "The remote host’s MAC address is irrelevant to delivery on this first LAN.",
+    "check": {
+      "q": "Two IPv4 hosts communicate on the same Ethernet subnet without a router. What destination MAC address belongs in the normal unicast data frame?",
+      "options": [
+        "The Ethernet broadcast address",
+        "The receiving host’s interface address",
+        "The default gateway’s interface address"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Address discovery can use broadcast, but ordinary unicast data targets the known peer.",
+        "Direct delivery uses the peer’s local hardware address.",
+        "The gateway is unnecessary for an on-link peer."
+      ],
+      "kind": "application",
+      "explanation": "Direct delivery uses the peer’s local hardware address."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "9TFhIRHma1E",
+      "title": "Managing devices w/Intune & implementing conditional access | Protect tenants & isolate prod systems",
+      "channel": "Microsoft Security",
+      "why": "Track where compliance is assessed and where access is decided."
+    },
+    "connections": {
+      "cloud-intune-compliance": "Conditional Access can use a device’s compliance result when deciding whether to grant application access.",
+      "cloud-v05-intune-device-compliance": "The device must satisfy the configured requirements before a successful check-in can demonstrate compliance."
+    },
+    "problem": "A managed laptop is enrolled and checks in regularly. It falls below a required operating system version. The application requires a compliant device. Is enrollment enough?",
+    "solution": "No. The compliance policy can flag the version shortfall even though management works. After remediation, check for a fresh compliance result before retesting the application.",
+    "pitfall": "Enrollment, recent check-in and a passing compliance assessment are separate facts.",
+    "check": {
+      "q": "A device is enrolled in Intune but has not yet reported its required settings. Access requires a positive compliance result. What evidence is missing?",
+      "options": [
+        "A current compliant status",
+        "Proof that an account exists",
+        "A successful network speed test"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Enrollment alone does not establish that policy conditions were met.",
+        "The stated requirement concerns device posture, not account creation.",
+        "Throughput does not demonstrate configuration compliance."
+      ],
+      "kind": "application",
+      "explanation": "Enrollment alone does not establish that policy conditions were met."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "6Lh8wpqJ0Oc",
+      "title": "IPv6 Overview",
+      "channel": "John Savill's Technical Training",
+      "why": "Classify each address by the scope in which it makes sense."
+    },
+    "connections": {
+      "cloud-v07-ipv6-128-bit-addresses": "A full IPv6 address consists of eight 16-bit groups, even when the text is abbreviated.",
+      "cloud-ipv6-basics": "Address scope can matter as much as the length of the IPv6 prefix.",
+      "cloud-v07-ipv6-link-local-addresses": "A link-local destination may need a zone identifier when several local links are available.",
+      "cloud-v07-ipv6-loopback-address": "The loopback address ::1 directs traffic back to the same host regardless of the selected external interface.",
+      "cloud-v07-ipv6-unspecified-address": "The unspecified address :: represents the absence of an assigned address in specific contexts and cannot identify a remote peer."
+    },
+    "problem": "A laptop has two active interfaces. A colleague gives you fe80::12 as the address of a local device. Why might the address alone be insufficient?",
+    "solution": "It is link-local. The same address can exist independently on both links. Select the correct interface or zone so the host knows which link to use.",
+    "pitfall": "The double colon compresses groups of zeroes. It does not encode the interface identifier needed to select a link.",
+    "check": {
+      "q": "A developer needs a local IPv6 connection that never leaves the host. Which destination is appropriate?",
+      "options": [
+        "::",
+        "::1",
+        "fe80::1"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The unspecified address expresses the absence of a specific address and is not a loopback destination.",
+        "This is the IPv6 loopback address.",
+        "A link-local address could identify a peer on one attached link."
+      ],
+      "kind": "application",
+      "explanation": "This is the IPv6 loopback address."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "a1AQfjWwPaE",
+      "title": "IPv6 -  Neighbor Discovery Protocol",
+      "channel": "Sunny Classroom",
+      "why": "Identify the target address, the multicast solicitation and the answering neighbor."
+    },
+    "connections": {
+      "cloud-v05-ipv6-duplicate-address-detection": "Duplicate address detection tests a tentative local address before normal use rather than discovering a peer for data delivery.",
+      "cloud-v07-ipv6-multicast": "Solicited-node multicast narrows which neighbors need to inspect an address query.",
+      "cloud-v07-ipv6-neighbor-advertisement": "A solicited advertisement can confirm the link-layer address associated with the target.",
+      "cloud-ipv6-ndp": "Neighbor Discovery handles local address resolution and other link functions through ICMPv6.",
+      "cloud-v07-ipv6-neighbor-solicitation": "The solicitation names the unicast address being resolved even when the packet’s destination is multicast.",
+      "cloud-v07-lab-trace-an-ipv6-neighbor-discovery-exchange": "Compare the neighbor cache before and after the exchange to identify which mapping was learned."
+    },
+    "problem": "A host wants to reach an on-link IPv6 peer and lacks its link-layer address. Which exchange can populate the missing neighbor entry?",
+    "solution": "The host normally sends a Neighbor Solicitation for the target to its solicited-node multicast address. A responding peer can return a Neighbor Advertisement with the link-layer information. The host can then send the frame.",
+    "pitfall": "A multicast solicitation is not an Ethernet broadcast and differs from an advertisement sent by a router.",
+    "check": {
+      "q": "An IPv6 host performing duplicate address detection receives a valid Neighbor Advertisement proving that another interface owns the tentative address. What follows?",
+      "options": [
+        "Reject that tentative address.",
+        "Assign it because the neighbor responded.",
+        "Use it only for off-link traffic."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The duplicate prevents ordinary assignment of the proposed address.",
+        "A response here signals a conflict rather than permission.",
+        "Restricting the destination does not resolve a duplicate source address."
+      ],
+      "kind": "application",
+      "explanation": "The duplicate prevents ordinary assignment of the proposed address."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "58S_W-KuES8",
+      "title": "IPv6 Header Format Fields Explained | Introduction to IPv6 Header Format",
+      "channel": "COMNET Protocols",
+      "why": "Start with the fixed header and follow each Next Header field in order."
+    },
+    "connections": {
+      "cloud-v07-ipv6-extension-headers": "An extension header occupies payload space even when it precedes the transport header.",
+      "cloud-v05-ipv6-hop-limit": "Each forwarding hop consumes one unit of the Hop Limit independently of the packet’s byte count."
+    },
+    "problem": "An IPv6 packet has a 40-byte base header, an 8-byte extension header, an 8-byte UDP header and 100 bytes of application data. What does the IPv6 Payload Length field contain?",
+    "solution": "It contains 116 bytes. The extension, UDP header and data follow the base header. The total packet is 156 bytes. A forwarding router also decrements the Hop Limit if the packet can be forwarded.",
+    "pitfall": "The IPv6 payload length excludes the fixed base header but includes extension headers.",
+    "check": {
+      "q": "An ordinary IPv6 packet has a Payload Length of 256 bytes, including a 16-byte extension header. What is the packet size before link-layer framing?",
+      "options": [
+        "312 bytes",
+        "296 bytes",
+        "256 bytes"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The extension header was already counted in the payload length.",
+        "Add the fixed 40-byte base header once to the advertised 256 bytes.",
+        "This omits the base header."
+      ],
+      "kind": "application",
+      "explanation": "Add the fixed 40-byte base header once to the advertised 256 bytes."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "k69cQREyjTA",
+      "title": "CCNP ENCOR // Maximum Transmission Unit (MTU) // ENCOR 350-401 Complete Course",
+      "channel": "Jeremy's IT Lab",
+      "why": "Identify the smallest permitted packet size along the example path."
+    },
+    "connections": {
+      "cloud-v07-ipv6-path-mtu-discovery": "IPv6 routers report oversized packets instead of fragmenting them on the way.",
+      "cloud-mtu-path": "The smallest link MTU constrains the path even when both endpoints support larger packets.",
+      "cloud-v05-path-mtu-discovery": "A Packet Too Big report can tell the sender which lower size to try."
+    },
+    "problem": "An IPv6 path has link MTUs of 1500, 1400 and 1500 bytes. With only a 40-byte IPv6 header and an 8-byte UDP header, how much application data fits without fragmentation?",
+    "solution": "The path limit is 1400 bytes. Subtract 48 bytes of headers to obtain 1352 bytes for the payload, assuming no extra encapsulation.",
+    "pitfall": "The first interface’s MTU may be larger than a later link’s limit.",
+    "check": {
+      "q": "An IPv6 path MTU is 1280 bytes. With a 40-byte IPv6 header, an 8-byte UDP header and no extensions, what application payload fits in one unfragmented datagram?",
+      "options": [
+        "1280 bytes",
+        "1232 bytes",
+        "1240 bytes"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The path limit covers the entire IP packet.",
+        "Subtract 48 bytes of combined headers from 1280.",
+        "This subtracts only the IPv6 header and leaves no space for UDP."
+      ],
+      "kind": "application",
+      "explanation": "Subtract 48 bytes of combined headers from 1280."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "caHb2yq6Mrs",
+      "title": "IPv6: SLAAC and Router Advertisements",
+      "channel": "NextDoorNetAdmin",
+      "why": "Mark which information comes from a router and which the host creates locally."
+    },
+    "connections": {
+      "cloud-v06-ipv6-router-advertisements": "One advertisement can carry distinct validity periods for the router and the announced prefix.",
+      "cloud-v05-ipv6-router-discovery": "A router lifetime of zero prevents that sender from being used as a default router based on the advertisement.",
+      "cloud-v07-ipv6-router-solicitation": "A host can solicit an advertisement rather than waiting for the next periodic announcement.",
+      "cloud-v07-ipv6-stateless-address-autoconfiguration": "Autonomous address configuration combines an eligible prefix with a locally formed interface identifier."
+    },
+    "problem": "A host receives an IPv6 router advertisement with a valid autonomous /64 prefix and a router lifetime of zero. Can the host form an address and still lack a default router?",
+    "solution": "Yes. With suitable prefix lifetimes, the host can form a candidate address and run duplicate address detection. The zero router lifetime means that sender is not offered as a default router.",
+    "pitfall": "Receiving a usable prefix and learning a default route are independent outcomes.",
+    "check": {
+      "q": "An IPv6 host wants to hear router information promptly after joining a link. Which message requests it?",
+      "options": [
+        "Router Solicitation",
+        "Neighbor Advertisement",
+        "ICMPv6 Packet Too Big"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "This asks local routers to send advertisements.",
+        "This announces information about a particular neighbor address.",
+        "That reports a forwarding size constraint."
+      ],
+      "kind": "application",
+      "explanation": "This asks local routers to send advertisements."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "5N242XcKAsM",
+      "title": "Kerberos Authentication Explained | A deep dive",
+      "channel": "Destination Certification",
+      "why": "Separate the initial sign-in from the later request to use a specific service."
+    },
+    "connections": {
+      "cloud-v06-kerberos-key-distribution-center": "The key distribution center coordinates the ticket services used by a Kerberos realm.",
+      "cloud-v05-kerberos-tickets": "A service ticket is associated with the named service for which it was issued.",
+      "cloud-kerberos": "Reusing an existing sign-in can avoid repeated password prompts while preserving separate application access checks."
+    },
+    "problem": "A signed-in employee has a valid ticket-granting ticket but needs access to two different named services. Does the original ticket give permission to use both services?",
+    "solution": "No. The client can request a service ticket for each service from the ticket-granting service. Each application still applies its own authorization rules after authentication.",
+    "pitfall": "A valid sign-in does not automatically confer every application permission.",
+    "check": {
+      "q": "A Kerberos client already holds a valid ticket-granting ticket and needs a ticket for a second service. Which component normally issues it?",
+      "options": [
+        "Ticket-granting service",
+        "The directory’s DNS server",
+        "The first application server"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The TGS handles service ticket requests using the existing ticket-granting context.",
+        "DNS can help locate infrastructure without granting service tickets.",
+        "A service accepting its own ticket does not thereby issue tickets for other applications."
+      ],
+      "kind": "application",
+      "explanation": "The TGS handles service ticket requests using the existing ticket-granting context."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "c8LBjmFPjM4",
+      "title": "ConfigMaps and Secrets in Kubernetes",
+      "channel": "Pavan Elthepu",
+      "why": "Sort the application settings into public configuration and credentials before choosing objects."
+    },
+    "connections": {
+      "cloud-k8s-config": "Separate configuration and credentials when their readers differ.",
+      "cloud-v07-kubernetes-configmap": "A ConfigMap can supply a language setting without rebuilding the image.",
+      "cloud-v07-kubernetes-secret": "A Secret still requires restricted access and appropriate storage protection."
+    },
+    "problem": "A workload needs a display language and a database password. A support analyst needs to view the language. Should both settings share one ConfigMap?",
+    "solution": "Put the language in a ConfigMap and the password in a Secret. Give the analyst access only to the configuration. The workload can receive each setting separately.",
+    "pitfall": "Base64 represents bytes. It supplies no confidentiality by itself.",
+    "check": {
+      "q": "An application’s container image must remain identical across environments. Only a non-sensitive display banner varies. Which Kubernetes resource fits that setting?",
+      "options": [
+        "PersistentVolumeClaim",
+        "ConfigMap",
+        "RoleBinding"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A storage claim requests capacity rather than supplying a named setting.",
+        "A ConfigMap supplies environment-specific data independently of the image.",
+        "A binding grants permissions but does not contain application configuration."
+      ],
+      "kind": "application",
+      "explanation": "A ConfigMap supplies environment-specific data independently of the image."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rDCWxkvPlAw",
+      "title": "How the Kubernetes scheduler works",
+      "channel": "Microsoft Azure",
+      "why": "Track which nodes the scheduler filters out before ranking the rest."
+    },
+    "connections": {
+      "cloud-k8s-scheduling": "Filtering for feasibility comes before ranking possible placements.",
+      "cloud-v06-lab-schedule-a-kubernetes-pod": "Compare the entire resource request against each individual node.",
+      "cloud-v07-troubleshooting-pod-pending-for-resources": "A pending Pod can be blocked by one exhausted resource even with several idle nodes."
+    },
+    "problem": "A Pod requests 2 CPU and 3 GiB of memory. After existing requests, node A has 1 CPU and 6 GiB available and B has 3 CPU and 2 GiB. Which fits?",
+    "solution": "Neither. A lacks one CPU and B lacks one GiB. The Pod stays pending until a single eligible node can cover both requests or the workload changes.",
+    "pitfall": "Adding free capacity across nodes gives an impossible placement for a single Pod.",
+    "check": {
+      "q": "A Pod requests 1 CPU and 2 GiB. Node A has 2 CPU and 1 GiB left, while B has 1 CPU and 2 GiB left. Ignoring other constraints, where can it fit?",
+      "options": [
+        "A only",
+        "B only",
+        "Both nodes"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A has CPU to spare but lacks one GiB of memory.",
+        "B meets both requirements exactly.",
+        "A candidate must simultaneously meet every resource request."
+      ],
+      "kind": "application",
+      "explanation": "B meets both requirements exactly."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "DKe86LnaVc4",
+      "title": "Kubernetes Requests & Limits Deep Dive 🔥 CPU Throttling, OOMKilled, Memory Pressure & cGroups",
+      "channel": "DevOpsIn",
+      "why": "Keep separate columns for requested capacity and runtime limits."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-cpu-requests": "A 500m CPU request accounts for half a CPU in placement calculations.",
+      "cloud-v07-kubernetes-memory-requests": "Convert GiB to MiB before dividing available memory by the per-Pod request.",
+      "cloud-k8s-resources": "A container can use CPU above its request when spare capacity and its limit permit it."
+    },
+    "problem": "A node has 1500 millicores and 2 GiB left in its scheduling budget. Each candidate requests 500 millicores and 768 MiB, with a CPU limit of 1 core. How many fit on requests alone?",
+    "solution": "CPU permits three, but 2048 MiB holds only two lots of 768 MiB. The smaller count wins, so two fit.",
+    "pitfall": "Using the CPU limit as the explicit request would misstate the scheduling cost.",
+    "check": {
+      "q": "A node has 1800m of unallocated CPU and 6 GiB of unallocated memory. Each new Pod requests 600m and 1 GiB. How many fit by requests?",
+      "options": [
+        "3",
+        "2",
+        "6"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The CPU budget permits three Pods while memory could fit six.",
+        "The third request reaches the CPU budget exactly, which is permitted.",
+        "Counting only memory would require twice the available CPU."
+      ],
+      "kind": "application",
+      "explanation": "The CPU budget permits three Pods while memory could fit six."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "DLmdiQXGc34",
+      "title": "Kubernetes Jobs and CronJobs explained | What are kubernetes jobs | Jobs & Cronjobs in Kubernetes",
+      "channel": "DevOps Topics",
+      "why": "Identify which controller schedules the run and which tracks successful completion."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-cronjob": "A CronJob supplies the schedule for creating Jobs.",
+      "cloud-v05-kubernetes-cronjobs": "An overlap policy governs concurrent Jobs from the same CronJob.",
+      "cloud-v07-kubernetes-job": "A Job counts successful completions rather than every Pod it starts.",
+      "cloud-v05-kubernetes-jobs": "A retryable import needs a way to recognize work already committed."
+    },
+    "problem": "A nightly import needs one successful completion. Its first Pod fails and its replacement succeeds. How many scheduled imports and Pod attempts does this represent?",
+    "solution": "One CronJob schedule produced one Job. With retries allowed, that Job used two Pod attempts to reach one successful completion.",
+    "pitfall": "A second attempt can encounter partial work left by the first.",
+    "check": {
+      "q": "A nightly Kubernetes task must avoid starting a second scheduled run while the previous run of the same CronJob remains active. Which concurrency policy fits?",
+      "options": [
+        "Allow",
+        "Replace",
+        "Forbid"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Allow permits concurrent Jobs.",
+        "Replace stops the existing run in favor of the newly scheduled one.",
+        "Forbid skips overlapping launches for this CronJob."
+      ],
+      "kind": "application",
+      "explanation": "Forbid skips overlapping launches for this CronJob."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "RGSeeN-o-kQ",
+      "title": "Kubernetes Daemonsets explained | Tutorial | Kubernetes Guide",
+      "channel": "That DevOps Guy",
+      "why": "Identify whether replica count or node eligibility determines placement."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-daemonset": "DaemonSet placement follows eligible nodes as cluster membership changes.",
+      "cloud-v05-kubernetes-daemonsets": "A node selector can deliberately leave some machines without this particular agent."
+    },
+    "problem": "A logging agent runs as a DaemonSet on six eligible nodes. Two new nodes join, but only one matches the agent’s node selector. How many agents should settle into service?",
+    "solution": "Seven. Each of the original six nodes keeps one agent, and only the matching newcomer should receive another.",
+    "pitfall": "Counting every joined node ignores placement rules.",
+    "check": {
+      "q": "A cluster has 12 nodes. Only eight carry the label required by a DaemonSet. One matching node is removed. How many DaemonSet Pods should remain after convergence?",
+      "options": [
+        "11",
+        "8",
+        "7"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This counts all remaining nodes, including four ineligible ones.",
+        "A DaemonSet follows eligible nodes rather than maintaining a fixed replica count.",
+        "The eligible population drops from eight to seven."
+      ],
+      "kind": "application",
+      "explanation": "The eligible population drops from eight to seven."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "78s-fW-zv6E",
+      "title": "Kubernetes Rolling Updates Explained | Zero-Downtime Deployments Tutorial",
+      "channel": "CodeLucky",
+      "why": "Count old and new Pods together at each rollout step."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-deployment": "A Deployment coordinates the transition between old and new ReplicaSets.",
+      "cloud-v07-kubernetes-maxsurge": "Surge capacity provides temporary space for replacements during an update.",
+      "cloud-v07-kubernetes-maxunavailable": "The unavailability budget establishes a floor for available replicas.",
+      "cloud-v07-kubernetes-rollingupdate-strategy": "Rolling updates overlap versions while replacements prove they can serve.",
+      "cloud-v07-lab-simulate-a-kubernetes-rolling-update": "Track total and available Pod counts separately during a rollout.",
+      "cloud-v07-troubleshooting-deployment-rollout-stalls": "Failing readiness can exhaust the availability budget even when new containers start."
+    },
+    "problem": "A Deployment wants eight replicas, permits two surge replicas and allows one unavailable replica. Nine Pods exist, seven available, and both new Pods are failing readiness. Is it safe for the controller to delete another available old Pod?",
+    "solution": "No. Eight minus one sets a floor of seven available. Although the normal rollout ceiling is ten nonterminating Pods, another deletion would breach the floor. Investigate the readiness failures.",
+    "pitfall": "A running replacement does not count as available until the availability conditions hold.",
+    "check": {
+      "q": "A Deployment wants ten replicas with maxUnavailable of 20% and maxSurge of 30%. What is the normal availability floor during a controlled rollout?",
+      "options": [
+        "7 available replicas",
+        "8 available replicas",
+        "13 available replicas"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Thirty percent is the surge allowance, not the unavailability budget.",
+        "Twenty percent of ten permits two unavailable replicas.",
+        "Thirteen is the usual upper bound for nonterminating Pods, not the availability floor."
+      ],
+      "kind": "application",
+      "explanation": "Twenty percent of ten permits two unavailable replicas."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "eKLfqAwMMGM",
+      "title": "DNS in Kubernetes: Service Discovery with CoreDNS Explained",
+      "channel": "CodeLucky",
+      "why": "Compare the same short Service name from two different namespaces."
+    },
+    "connections": {
+      "cloud-v06-kubernetes-dns-discovery": "A Pod’s DNS search list helps resolve names relative to its namespace.",
+      "cloud-v05-kubernetes-dns-for-services": "An ordinary ClusterIP Service normally resolves to its virtual IP.",
+      "cloud-v07-kubernetes-service-dns-name": "Qualifying a Service name removes ambiguity between namespaces."
+    },
+    "problem": "Two namespaces, west and east, each contain a Service called reports. A Pod in west should reach the east Service. What should it look up with standard cluster DNS?",
+    "solution": "Use reports.east.svc.cluster.local if the cluster domain is cluster.local. The short name reports normally searches west first and can resolve to the wrong Service.",
+    "pitfall": "A successful lookup can still identify the wrong destination.",
+    "check": {
+      "q": "A Kubernetes client in namespace east must contact the inventory Service in west. The cluster domain is cluster.local. Which fully qualified name is correct?",
+      "options": [
+        "inventory.east.svc.cluster.local",
+        "west.inventory.svc.cluster.local",
+        "inventory.west.svc.cluster.local"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This names a Service in the client’s own namespace.",
+        "This reverses the Service and namespace components.",
+        "The Service name comes before its namespace and the service suffix."
+      ],
+      "kind": "application",
+      "explanation": "The Service name comes before its namespace and the service suffix."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "VLqjrlxp6Bk",
+      "title": "Kubernetes Horizontal Pod Autoscaler (HPA) 🚀 Auto-Scaling Pods with Live Demo",
+      "channel": "TechOps Tutorials",
+      "why": "Compare a utilization target with the observed average before rounding."
+    },
+    "connections": {
+      "cloud-v05-kubernetes-horizontal-autoscaling": "Horizontal scaling changes replica count while keeping the Pod template intact.",
+      "cloud-v07-kubernetes-horizontalpodautoscaler": "CPU utilization for this HPA signal is measured relative to requested CPU.",
+      "cloud-v07-kubernetes-hpa-replica-formula": "The basic replica formula rounds fractional recommendations upward."
+    },
+    "problem": "Four identical Pods average 75% CPU utilization against a 50% target. All metrics are present. What replica recommendation does the basic HPA formula give?",
+    "solution": "Multiply four by 75 divided by 50 to get six. The controller can then apply its configured bounds and scaling policies.",
+    "pitfall": "Adding 25% to the replica count confuses a percentage-point gap with a utilization ratio.",
+    "check": {
+      "q": "An HPA observes three replicas at 70% average CPU utilization with a 50% target. Assuming complete metrics and no scaling restrictions, what is the raw recommendation?",
+      "options": [
+        "5 replicas",
+        "4 replicas",
+        "6 replicas"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Three times 70 divided by 50 gives 4.2, which rounds up to five.",
+        "Rounding to the nearest whole number understates the HPA recommendation.",
+        "Doubling requires a utilization ratio of two rather than 1.4."
+      ],
+      "kind": "application",
+      "explanation": "Three times 70 divided by 50 gives 4.2, which rounds up to five."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "NPFbYpb0I7w",
+      "title": "Kubernetes Ingress in 5 mins",
+      "channel": "IBM Technology",
+      "why": "Follow an incoming request from the host and path rule to its Service."
+    },
+    "connections": {
+      "cloud-v05-kubernetes-ingress": "The selected backend is a Service whose own configuration determines Pod delivery."
+    },
+    "problem": "An Ingress routes the Prefix /store to shop and the longer Prefix /store/help to support on the same host. Where does /store/help/orders go?",
+    "solution": "It matches both prefixes. The longest matching path wins, so the controller routes it to support.",
+    "pitfall": "An Ingress object needs a compatible controller to implement its rules.",
+    "check": {
+      "q": "An Ingress has an Exact path /shop and a Prefix path / for the same host. Which rule matches /shop/cart?",
+      "options": [
+        "Neither rule",
+        "The Exact /shop rule",
+        "The root Prefix rule"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A root prefix can serve requests outside more specific matches.",
+        "Exact matching does not include additional path segments.",
+        "The root prefix covers the longer path while the exact rule does not."
+      ],
+      "kind": "application",
+      "explanation": "The root prefix covers the longer path while the exact rule does not."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "dNC3DRi8iwc",
+      "title": "Day 17 | Kubernetes ResourceQuota & LimitRange Explained | Manage Resources in K8s Namespace",
+      "channel": "vijay giduthuri",
+      "why": "Separate defaults applied to one container from the budget shared by a namespace."
+    },
+    "connections": {
+      "cloud-v05-kubernetes-limitranges": "LimitRange defaults change the resource values evaluated during admission.",
+      "cloud-v05-kubernetes-resource-quotas": "ResourceQuota accounts for aggregate namespace usage across admitted objects."
+    },
+    "problem": "A namespace has 900m of CPU request quota remaining. A LimitRange defaults each omitted CPU request to 400m. Three new single-container Pods omit CPU requests. How many can be admitted on that quota?",
+    "solution": "Two consume 800m and leave 100m. The third would need 400m, so it cannot pass admission under the stated quota.",
+    "pitfall": "An omitted field can acquire a real cost during admission.",
+    "check": {
+      "q": "A namespace has 1 GiB of memory request quota left. Each new Pod requests 384 MiB. With no other limits, how many more can be admitted?",
+      "options": [
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The third request exceeds the remaining budget by 128 MiB.",
+        "Two requests need 768 MiB, while three require 1152 MiB and exceed 1024 MiB.",
+        "A second request remains within the available quota."
+      ],
+      "kind": "application",
+      "explanation": "Two requests need 768 MiB, while three require 1152 MiB and exceed 1024 MiB."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "kYXiS7rIWzg",
+      "title": "Kubernetes Health Checks for Application Stability: Start-Up, Liveness & Readiness Probes Explained",
+      "channel": "Mirantis",
+      "why": "Identify the failure that should stop traffic and the one that should restart a container."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-liveness-probe": "Liveness tests should detect a local failure that restarting can address.",
+      "cloud-k8s-probes": "Startup, readiness and liveness tests control different actions.",
+      "cloud-v07-kubernetes-readiness-probe": "A failed readiness check normally removes a Pod from regular Service traffic.",
+      "cloud-v07-kubernetes-startup-probe": "A successful startup probe allows normal liveness and readiness checks to begin.",
+      "cloud-v07-lab-diagnose-a-failing-readiness-probe": "Investigate dependencies when a healthy process becomes temporarily unready."
+    },
+    "problem": "A service needs 70 seconds to initialize. Later it loses its database connection for 15 seconds but can recover without restarting. Which probes should cover these events?",
+    "solution": "Give the startup probe enough time for initialization. During the outage let readiness fail if requests cannot be served. Reserve liveness failure for a condition that needs a restart.",
+    "pitfall": "Restarting every replica during a shared dependency outage can slow recovery.",
+    "check": {
+      "q": "A container’s main loop is permanently stuck. Its readiness check already fails. Which failed probe can trigger a kubelet restart once its threshold is reached?",
+      "options": [
+        "Liveness",
+        "Readiness",
+        "A Service endpoint health check"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Repeated liveness failures signal the need for a container restart.",
+        "Readiness affects service eligibility without directly restarting the container.",
+        "The Service can change traffic eligibility, but the kubelet uses its configured probes to decide container restarts."
+      ],
+      "kind": "application",
+      "explanation": "Repeated liveness failures signal the need for a container restart."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "K3jNo4z5Jx8",
+      "title": "Kubernetes Namespaces Explained in 15 mins | Kubernetes Tutorial 21",
+      "channel": "TechWorld with Nana",
+      "why": "Look for a resource name whose meaning depends on its namespace."
+    },
+    "connections": {
+      "cloud-v06-kubernetes-namespace-scope": "Namespaced object identity includes the namespace as well as the resource name.",
+      "cloud-v05-kubernetes-namespaces": "Some resources, such as Nodes, have cluster-wide scope."
+    },
+    "problem": "Teams red and blue each want a ConfigMap called settings. Can both exist, and which one does a Pod in blue reference by that name?",
+    "solution": "Yes. Each object has a different namespace. A normal ConfigMap reference in a blue Pod resolves to the object in blue.",
+    "pitfall": "A namespace separates names but does not by itself block network traffic.",
+    "check": {
+      "q": "A team creates a Kubernetes Namespace called lab. Which resource can it create inside that namespace?",
+      "options": [
+        "A PersistentVolume",
+        "A Node",
+        "A ConfigMap"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The volume itself is cluster-scoped, even though a claim is namespaced.",
+        "A Node is registered at cluster scope.",
+        "A ConfigMap belongs to a particular namespace."
+      ],
+      "kind": "application",
+      "explanation": "A ConfigMap belongs to a particular namespace."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "18FEA5xXBGY",
+      "title": "Kubernetes Network Policies Explained",
+      "channel": "DevOps & AI Toolkit",
+      "why": "Distinguish selecting protected Pods from selecting permitted traffic."
+    },
+    "connections": {
+      "cloud-v05-kubernetes-networkpolicy": "NetworkPolicy permissions are additive within a direction when a supporting network implementation enforces them."
+    },
+    "problem": "Two enforced ingress policies select the same API Pod. One permits callers labeled frontend and the other permits monitoring, both on TCP port 8080. Does the second policy remove the first permission?",
+    "solution": "No. Kubernetes combines the allowed ingress traffic of matching NetworkPolicies. Both groups can pass this ingress check, subject to any source egress restrictions.",
+    "pitfall": "Treating the policies as an ordered firewall list gives the wrong result.",
+    "check": {
+      "q": "A Kubernetes source Pod is isolated for egress and its destination is isolated for ingress. Only the destination’s ingress rules permit the connection. What happens with policy enforcement active?",
+      "options": [
+        "The connection is blocked.",
+        "The most recently created policy wins.",
+        "The destination’s permission wins."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The selected source must also have egress permission.",
+        "NetworkPolicy does not resolve these directions by creation order.",
+        "Ingress permission cannot override an egress restriction."
+      ],
+      "kind": "application",
+      "explanation": "The selected source must also have egress permission."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "L_mLCT8FW6c",
+      "title": "Kubernetes Node Affinity Explained: Required vs Preferred, In & NotIn (Hands-On)",
+      "channel": "Shubham gour",
+      "why": "Separate hard placement requirements from preferences used for scoring."
+    },
+    "connections": {
+      "cloud-v05-kubernetes-node-affinity": "Node affinity expresses placement criteria using node labels.",
+      "cloud-v07-kubernetes-node-affinity-preferred-rules": "A preference contributes to scoring without guaranteeing a match.",
+      "cloud-v07-kubernetes-node-affinity-required-rules": "A required rule can leave a workload pending if no node qualifies.",
+      "cloud-v06-required-vs-preferred-node-affinity": "Apply mandatory conditions before comparing the quality of remaining options."
+    },
+    "problem": "A Pod requires zone east and prefers SSD storage. Node A is east with a hard disk and B is west with an SSD. Both have enough resources. Which is eligible?",
+    "solution": "Only A. The required zone removes B before storage preference is scored. A remains a valid choice despite its disk type.",
+    "pitfall": "Even a heavily weighted preference cannot rescue a node excluded by a hard rule.",
+    "check": {
+      "q": "All available nodes lack a Pod’s preferred region. One node meets all mandatory requirements. What can the scheduler do?",
+      "options": [
+        "Ignore the required conditions to satisfy the preference.",
+        "Wait until the preferred region appears even if everything else fits.",
+        "Use the eligible node despite the preference."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Scoring cannot make an ineligible node eligible.",
+        "That behavior would require a mandatory condition.",
+        "A preferred rule contributes to scoring without excluding an otherwise suitable node."
+      ],
+      "kind": "application",
+      "explanation": "A preferred rule contributes to scoring without excluding an otherwise suitable node."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "0swOh5C3OVM",
+      "title": "Kubernetes Volumes explained | Persistent Volume, Persistent Volume Claim & Storage Class",
+      "channel": "TechWorld with Nana",
+      "why": "Trace how a storage request becomes a mounted volume."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-persistentvolume": "A PersistentVolume describes storage capacity available to the cluster.",
+      "cloud-v07-kubernetes-persistentvolumeclaim": "A claim specifies what storage the workload needs.",
+      "cloud-v07-kubernetes-storageclass": "Storage class selection can exclude a volume even when its capacity is sufficient.",
+      "cloud-k8s-storage": "The Pod references the claim while Kubernetes manages the binding to storage."
+    },
+    "problem": "An unbound claim asks for 20 GiB in the fast storage class. Available volumes are 10 GiB fast, 30 GiB standard and 25 GiB fast. Assume compatible modes and no dynamic provisioning. Which one can bind?",
+    "solution": "The 25 GiB fast volume. The smaller fast volume lacks capacity and the 30 GiB volume belongs to the wrong class.",
+    "pitfall": "A claim ordinarily binds to one volume rather than combining several small ones.",
+    "check": {
+      "q": "A 15 GiB claim requests class gold. Available compatible volumes include a 12 GiB gold volume and a 20 GiB silver volume. With dynamic provisioning disabled, what happens?",
+      "options": [
+        "It binds to the 20 GiB silver volume.",
+        "The claim remains pending.",
+        "It binds to the 12 GiB gold volume."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Capacity alone cannot override a requested class.",
+        "Neither volume satisfies both class and capacity.",
+        "The matching class does not compensate for insufficient space."
+      ],
+      "kind": "application",
+      "explanation": "Neither volume satisfies both class and capacity."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "x51DTa8_sY4",
+      "title": "Kubernetes Pods - 01 | Restart Policy | Lifecycle | Commands: kubectl run, get, logs, exec, describe",
+      "channel": "DevOps Made Easy",
+      "why": "Separate a container restart from replacement of the entire Pod."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-pod": "A Pod can contain cooperating containers that share one network namespace.",
+      "cloud-v07-kubernetes-pod-restart-policy": "Restart policy governs what happens after a container exits.",
+      "cloud-k8s-pods": "Scheduling places the entire Pod on one node even when it contains several containers."
+    },
+    "problem": "A Pod contains an app and a log collector. Its restart policy is Always. The app exits, its restart count rises, and the Pod UID stays the same. Was the entire Pod replaced?",
+    "solution": "No. The kubelet restarted the app container inside the original Pod. The collector can continue, and both containers still share the Pod network identity.",
+    "pitfall": "An unchanged Pod name alone cannot distinguish a restart from a newly created object with the same name.",
+    "check": {
+      "q": "A single-container Pod has restartPolicy OnFailure. The container completes successfully with status 0. What does that policy instruct the kubelet to do?",
+      "options": [
+        "Create a replacement Pod on a different node.",
+        "Leave the completed container stopped.",
+        "Restart it immediately."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Container restart policy does not assign replacement Pods to nodes.",
+        "A successful exit does not meet the failure condition.",
+        "Always would request a restart after success."
+      ],
+      "kind": "application",
+      "explanation": "A successful exit does not meet the failure condition."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "QTP5aFEiKoc",
+      "title": "Pod Disruption Budget in Kubernetes: What You Need to Know | AKS tutorials",
+      "channel": "Nirav Gandhi",
+      "why": "Calculate the current eviction allowance before a maintenance request."
+    },
+    "connections": {
+      "cloud-v05-kubernetes-pod-disruption-budgets": "Voluntary maintenance must account for replicas already out of service.",
+      "cloud-v07-kubernetes-poddisruptionbudget": "An eviction request can be delayed while the controller restores health.",
+      "cloud-v07-kubernetes-poddisruptionbudget-maxunavailable": "With five desired replicas, an integer maxUnavailable of one generally allows only one unavailable replica in total.",
+      "cloud-v07-kubernetes-poddisruptionbudget-minavailable": "An integer minAvailable sets a healthy count that a voluntary eviction must preserve."
+    },
+    "problem": "Five replicas are desired and four are healthy. A PodDisruptionBudget sets minAvailable to four. Can maintenance evict a healthy Pod now, and what changes when the fifth becomes healthy?",
+    "solution": "No healthy eviction is allowed at first. When all five are healthy, one can be evicted through the eviction API before health falls to the floor of four.",
+    "pitfall": "A disruption budget cannot prevent a node failure or guarantee immediate replacements.",
+    "check": {
+      "q": "A six-replica application uses a disruption budget with minAvailable set to four. Five replicas are healthy and no disruptions are in progress. How many additional healthy evictions fit before any recovery?",
+      "options": [
+        "0",
+        "2",
+        "1"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The existing failure consumes part of the budget but leaves one healthy replica above the minimum.",
+        "Two would fit only if all six were initially healthy.",
+        "Five healthy replicas minus the required four leaves one voluntary eviction."
+      ],
+      "kind": "application",
+      "explanation": "Five healthy replicas minus the required four leaves one voluntary eviction."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ka-HItczp2I",
+      "title": "Kubernetes Quality of Service (QoS) Classes for Pods (Guaranteed, Burstable, BestEffort)",
+      "channel": "Anton Putra",
+      "why": "List each container’s requests and limits before assigning a Pod class."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-qos-burstable": "A partially specified sidecar can put a resource-managed Pod in Burstable.",
+      "cloud-v07-kubernetes-qos-guaranteed": "Guaranteed requires matching nonzero CPU and memory requests and limits for every container under the standard container-level rules."
+    },
+    "problem": "A Pod has one app container with equal CPU and memory requests and limits. Its sidecar requests CPU but specifies no memory request or limits. No defaults are injected. What is the Pod’s QoS class?",
+    "solution": "Burstable. Some requests exist, but the sidecar lacks the matching CPU and memory requests and limits needed for Guaranteed under container-level settings.",
+    "pitfall": "Inspecting only the largest container can yield the wrong class for the whole Pod.",
+    "check": {
+      "q": "A Pod has one ordinary container with matching positive CPU requests and limits and matching positive memory requests and limits. What QoS class follows under container-level resource rules?",
+      "options": [
+        "Burstable",
+        "BestEffort",
+        "Guaranteed"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That category would fit a partially specified or unequal resource pair.",
+        "This class requires the absence of CPU and memory requests and limits in this model.",
+        "Every required resource pair is present and equal."
+      ],
+      "kind": "application",
+      "explanation": "Every required resource pair is present and equal."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "bhVMSSWJL6s",
+      "title": "Kubernetes RBAC Explained Visually (Service Accounts, Roles & RoleBindings)",
+      "channel": "arconsis",
+      "why": "Identify the subject, permitted action and namespace of each grant."
+    },
+    "connections": {
+      "cloud-k8s-rbac": "A RoleBinding connects a subject with permissions in the binding’s namespace.",
+      "cloud-v05-kubernetes-service-accounts": "A Pod can use a ServiceAccount to identify itself to the Kubernetes API.",
+      "cloud-v06-kubernetes-serviceaccount-namespace-scope": "The namespace forms part of the ServiceAccount identity."
+    },
+    "problem": "The reports ServiceAccount in namespace east has a RoleBinding in east granting list on Pods. An identically named account exists in west. With no other grants, can either account list Pods in west?",
+    "solution": "Neither can. The binding grants an action only in east to the named east subject. The west account is a distinct subject and receives no rights from sharing its name.",
+    "pitfall": "A shared account name does not make two namespaced identities interchangeable.",
+    "check": {
+      "q": "A RoleBinding in namespace reports references a ClusterRole that allows reading ConfigMaps. Where does this binding grant that namespaced permission?",
+      "options": [
+        "In every namespace",
+        "Only in the subject’s home namespace",
+        "Only in reports"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A cluster-wide grant would require an appropriate ClusterRoleBinding.",
+        "The binding’s scope need not match the subject’s namespace.",
+        "The binding’s namespace scopes the grant even when the rules come from a ClusterRole."
+      ],
+      "kind": "application",
+      "explanation": "The binding’s namespace scopes the grant even when the rules come from a ClusterRole."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "kss081c8EqY",
+      "title": "Kubernetes Controllers Deep Dive: How They Really Work",
+      "channel": "DevOps & AI Toolkit",
+      "why": "Identify the desired state, the observed state and one controller action."
+    },
+    "connections": {
+      "cloud-k8s-reconciliation": "A reconciliation loop repeatedly compares the current objects with the declared target.",
+      "cloud-k8s-overview": "A declarative workload specification lets controllers respond to future drift."
+    },
+    "problem": "An operator wants a worker pool to stay at six. Only four matching Pods remain after a node outage. The controller observes the loss and capacity is available. What should it attempt?",
+    "solution": "It should create two replacements and observe again. Keeping the desired count at six gives the controller a continuing target for later reconciliation.",
+    "pitfall": "Requesting two new Pods is different from observing two healthy replacements.",
+    "check": {
+      "q": "A controller manages three healthy replicas. The declared target changes to five. Which observation demonstrates convergence?",
+      "options": [
+        "Two Pod creation requests were sent.",
+        "Five matching active replicas exist.",
+        "The update request was accepted."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The attempts may still fail, so the resulting objects must be observed.",
+        "The observed count now satisfies the requested state.",
+        "An accepted declaration establishes intent without proving placement."
+      ],
+      "kind": "application",
+      "explanation": "The observed count now satisfies the requested state."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "T4Z7visMM4E",
+      "title": "Kubernetes Services explained | ClusterIP vs NodePort vs LoadBalancer vs Headless Service",
+      "channel": "TechWorld with Nana",
+      "why": "Follow the same backend set through three different Service exposure choices."
+    },
+    "connections": {
+      "cloud-v06-kubernetes-service-abstraction": "A Service gives clients a consistent point of contact for changing backends.",
+      "cloud-v07-kubernetes-service-clusterip": "ClusterIP supplies a virtual address for access inside the cluster.",
+      "cloud-v07-kubernetes-service-loadbalancer": "LoadBalancer asks an available provider to provision a balancing endpoint.",
+      "cloud-v07-kubernetes-service-nodeport": "NodePort reserves a port for access through eligible node addresses.",
+      "cloud-k8s-services": "Stable Service discovery can outlast several generations of Pods."
+    },
+    "problem": "A reporting service needs a stable internal endpoint. A second service needs a managed external entry point in a cluster with load balancer integration. Which Service types fit?",
+    "solution": "Choose ClusterIP for ordinary internal access and LoadBalancer for the managed entry point. A NodePort can expose a port on nodes but does not by itself provision that external balancer.",
+    "pitfall": "A client that caches individual Pod addresses must cope with replacements itself.",
+    "check": {
+      "q": "A team wants an internal virtual IP that remains usable when backend Pods change. External access is unnecessary. Which Kubernetes Service type is sufficient?",
+      "options": [
+        "ExternalName",
+        "A headless Service",
+        "ClusterIP"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This type returns a DNS alias rather than a cluster virtual IP.",
+        "Headless discovery deliberately omits the Service virtual IP.",
+        "The virtual internal address separates clients from changing Pod IPs."
+      ],
+      "kind": "application",
+      "explanation": "The virtual internal address separates clients from changing Pod IPs."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "zj6r_EEhv6s",
+      "title": "Understanding StatefulSets in Kubernetes",
+      "channel": "That DevOps Guy",
+      "why": "Track the ordinal and storage claim when one replica is recreated."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-statefulset": "A StatefulSet gives each replica a distinct ordinal in the set.",
+      "cloud-v07-kubernetes-statefulset-stable-identity": "A recreated replica can keep its logical name while acquiring a new UID.",
+      "cloud-v07-kubernetes-statefulset-volumeclaimtemplates": "A volume claim template normally produces a dedicated claim for each ordinal.",
+      "cloud-v05-kubernetes-statefulsets": "Retained claims can preserve data across replacement of individual replicas."
+    },
+    "problem": "A three-replica StatefulSet uses a claim template named data. The Pod ledger-1 is deleted but its claim is retained. Which identity and volume claim should its replacement use?",
+    "solution": "The new Pod takes the name ledger-1 and reuses data-ledger-1. Its Pod UID changes, while its ordinal and retained storage association persist.",
+    "pitfall": "Persistent identity alone does not keep application data consistent across replicas.",
+    "check": {
+      "q": "A StatefulSet called cache has three replicas and the default starting ordinal. A fourth is added. What is the new Pod’s usual name?",
+      "options": [
+        "cache-3",
+        "cache-new",
+        "cache-4"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Existing zero-based ordinals are 0, 1 and 2.",
+        "StatefulSet identity uses a numeric ordinal rather than this suffix.",
+        "The fourth replica has ordinal 3 because numbering starts at zero."
+      ],
+      "kind": "application",
+      "explanation": "Existing zero-based ordinals are 0, 1 and 2."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "yFmgW3qoaFY",
+      "title": "Taints and Tolerations in Kubernetes",
+      "channel": "Lukonde Mwila",
+      "why": "Look for the difference between permission to use a node and a reason to prefer it."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-taints": "A NoSchedule taint excludes new Pods that lack a matching toleration.",
+      "cloud-v05-kubernetes-taints-and-tolerations": "Apply taint checks alongside resource and placement constraints.",
+      "cloud-v07-kubernetes-tolerations": "Tolerations remove a matching barrier but add no scoring preference."
+    },
+    "problem": "Node A has a dedicated=render NoSchedule taint. Node B is untainted. A Pod tolerates A’s taint and both nodes meet its resource needs. Must it land on A?",
+    "solution": "No. Matching the taint allows consideration of A. B also remains eligible. A separate required node selection rule would be needed to confine the Pod to render nodes.",
+    "pitfall": "A toleration alone does not reserve a node for one workload.",
+    "check": {
+      "q": "An existing Pod has no matching toleration when a NoSchedule taint is added to its node. What happens from this taint alone?",
+      "options": [
+        "The Pod automatically receives a toleration.",
+        "The Pod is immediately removed.",
+        "The existing Pod can remain."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A node taint does not rewrite the Pod’s declared tolerations.",
+        "Eviction behavior is associated with NoExecute.",
+        "NoSchedule restricts new placements without evicting existing Pods."
+      ],
+      "kind": "application",
+      "explanation": "NoSchedule restricts new placements without evicting existing Pods."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "PscmYeDZhlY",
+      "title": "Finally Understand NAT and PAT, Wireshark shows every translation",
+      "channel": "David Bombal",
+      "why": "Draw one row per flow and keep both the address and port in each row."
+    },
+    "connections": {
+      "cloud-v07-lab-build-a-nat-translation-table": "A translation table must preserve enough information to reverse each active mapping.",
+      "cloud-v05-network-address-translation": "Address translation changes the address seen by the remote endpoint.",
+      "cloud-v07-traditional-nat-address-translation": "Port translation lets several internal clients share one external IPv4 address."
+    },
+    "problem": "Two laptops choose source port 51000 for TCP connections to the same server. A gateway shares one public IPv4 address. How can replies be delivered to the correct laptop?",
+    "solution": "The gateway can keep one public source port at 51000 and allocate another, such as 51001. Its translation table maps each returning flow to the correct internal address and port.",
+    "pitfall": "The public address alone cannot distinguish both simultaneous connections.",
+    "check": {
+      "q": "A gateway maps an internal TCP flow to a shared external address and port 62001. A matching reply reaches port 62001. What tells the gateway the intended internal destination?",
+      "options": [
+        "The internal subnet mask alone",
+        "The active translation mapping",
+        "The external address by itself"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A mask describes a range without identifying this individual flow.",
+        "The flow record links the translated endpoint to the original address and port.",
+        "Many internal clients can share that same address."
+      ],
+      "kind": "application",
+      "explanation": "The flow record links the translated endpoint to the original address and port."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "9x_u839WDcs",
+      "title": "Think Like a Router: Mastering Longest Prefix Match Logic",
+      "channel": "Wendell Odom's Network Upskill",
+      "why": "Cross out routes that do not match the destination before comparing prefix lengths."
+    },
+    "connections": {
+      "cloud-v07-lab-compare-route-specificity": "Compare the bits covered by each candidate mask against the destination.",
+      "cloud-longest-prefix": "The longest matching prefix represents the narrowest applicable destination range.",
+      "cloud-routing-table": "A selected route identifies the next hop or an attached interface for delivery."
+    },
+    "problem": "A router has routes for 10.0.0.0/8 via A, 10.4.0.0/16 via B and 10.4.8.0/24 via C. Which routes serve 10.4.8.9 and 10.4.9.9?",
+    "solution": "The first address matches all three, so C wins with /24. The second falls outside that /24 but still matches /16, so B wins.",
+    "pitfall": "The first row of a printed routing table need not be the selected route.",
+    "check": {
+      "q": "A router has 10.5.0.0/16 via A and 10.5.16.0/20 via B. Which handles 10.5.31.7?",
+      "options": [
+        "B",
+        "The default route",
+        "A"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The /20 covers third octets 16 through 31 and is more specific.",
+        "At least one explicit destination network matches.",
+        "The /16 matches but loses to the longer matching prefix."
+      ],
+      "kind": "application",
+      "explanation": "The /20 covers third octets 16 through 31 and is more specific."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "0EQ3o3RECyA",
+      "title": "How a Firewall Evaluates Rules: Order, First Match & Shadowed Rules",
+      "channel": "Praveenkumar Ponnam",
+      "why": "Stop at the first applicable rule in an ordered policy."
+    },
+    "connections": {
+      "cloud-v07-lab-evaluate-ordered-firewall-rules": "Rule order can make a carefully written exception unreachable."
+    },
+    "problem": "A first-match policy permits printing from all staff computers, then denies printing from a subset in training. What outcome does the training group receive?",
+    "solution": "The broad permit wins first. To enforce the stated exception, place the narrow denial before the broad permit and verify both training and ordinary staff cases.",
+    "pitfall": "A more specific rule does not automatically outrank an earlier match in this policy model.",
+    "check": {
+      "q": "A first-match policy denies guest access to archives, then allows everyone access to archives. A non-guest employee requests an archive. What is the decision?",
+      "options": [
+        "Denied by an implicit final rule",
+        "Denied by the first rule",
+        "Allowed by the second rule"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The explicit matching permission stops evaluation before any default.",
+        "The request lacks the required guest classification.",
+        "The guest condition fails, so evaluation continues to the broader permission."
+      ],
+      "kind": "application",
+      "explanation": "The guest condition fails, so evaluation continues to the broader permission."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "q4fr0p-6JO0",
+      "title": "How Prometheus Works - How to Collect Metrics",
+      "channel": "That DevOps Guy",
+      "why": "Count distinct label combinations separately from repeated samples over time."
+    },
+    "connections": {
+      "cloud-v07-lab-explore-prometheus-labels": "Each changing label value can multiply the number of series a metric creates.",
+      "cloud-v07-prometheus-time-series": "A metric name and its full label set identify a Prometheus time series.",
+      "cloud-v05-prometheus-time-series-data": "A sample associates a value with a time within an existing series."
+    },
+    "problem": "An application reports one request counter per region and outcome. It runs in three regions and reports two outcomes per region. With all combinations present, how many series and how many samples per successful scrape?",
+    "solution": "Three times two gives six series. Each scrape contributes six samples. Ten scrapes supply sixty samples across the same six series if the labels do not change.",
+    "pitfall": "Adding a unique request identifier as a label would create a growing set of series.",
+    "check": {
+      "q": "A metric has two regions and four operations. Adding a status label with three possible values produces how many distinct series if all combinations occur?",
+      "options": [
+        "9",
+        "8",
+        "24"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Adding the label counts ignores the combinations.",
+        "This counts the series before the status label was introduced.",
+        "Multiply the three independent dimensions, giving 2 × 4 × 3."
+      ],
+      "kind": "application",
+      "explanation": "Multiply the three independent dimensions, giving 2 × 4 × 3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "jA1IoEHcrIU",
+      "title": "SSH | SSH Protocol Stack | SSH Protocols explain with animation | Why SSH? | Secure Shell (SSH)",
+      "channel": "Chirag Bhalodia",
+      "why": "Notice where server identity, user identity and application traffic enter an SSH session."
+    },
+    "connections": {
+      "cloud-v07-lab-inspect-an-ssh-session-stack": "Diagnose a connection by identifying the last stage that completed successfully.",
+      "cloud-v05-ssh-channels": "SSH can multiplex distinct logical channels over one protected connection.",
+      "cloud-linux-ssh": "Host verification and user authentication answer separate identity questions.",
+      "cloud-v06-ssh-protocol-architecture": "SSH separates its transport, user authentication and connection responsibilities.",
+      "cloud-v07-ssh-transport-security": "The transport can be protected before the server has accepted a user."
+    },
+    "problem": "A client accepts a known server identity and establishes a protected transport, but the service rejects the requested user. Can the client open an ordinary shell at this point?",
+    "solution": "No. The server check and protected transport succeeded, but user authentication did not. A normal shell channel requires the connection to reach the authorized session stage.",
+    "pitfall": "Recognizing the server supplies no evidence that a particular user has been accepted.",
+    "check": {
+      "q": "An SSH server accepts the user but declines a requested application channel. Which stage should be investigated next?",
+      "options": [
+        "Connection-layer channel permissions",
+        "Initial server host verification",
+        "TCP connection establishment"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The transport and user checks succeeded before the channel request.",
+        "The session already progressed beyond server identity checks.",
+        "A user-authentication success requires an established transport."
+      ],
+      "kind": "application",
+      "explanation": "The transport and user checks succeeded before the channel request."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "GxRu35fy-oY",
+      "title": "Getting Started with OpenSSH Key Management",
+      "channel": "Learn Linux TV",
+      "why": "Identify which key material stays with the user and what the service needs to recognize."
+    },
+    "connections": {
+      "cloud-ssh-keys": "Public-key login proves control of a private credential without sending that credential to the service."
+    },
+    "problem": "A team wants a new laptop to use a staff member’s account without copying the former laptop’s private credential. Which part of a new key pair belongs in the account’s approved records?",
+    "solution": "The new public key. The private key stays protected with the user. After approval and a successful access check, remove the old authorization according to the device retirement policy.",
+    "pitfall": "Copying a private credential to a shared support ticket exposes it to everyone who can read the ticket.",
+    "check": {
+      "q": "An employee uses a distinct SSH key pair on each of two managed laptops. One laptop is retired. Which account change removes only that laptop’s authorization?",
+      "options": [
+        "Remove the retired laptop’s authorized public key.",
+        "Remove both public keys.",
+        "Change the server’s host key."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Distinct keys permit selective removal while preserving the second device’s grant.",
+        "That also withdraws the retained laptop’s authorization.",
+        "Host keys identify the server and do not select which user credentials remain authorized."
+      ],
+      "kind": "application",
+      "explanation": "Distinct keys permit selective removal while preserving the second device’s grant."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ikUv_IX8ZQc",
+      "title": "The MAC Address Table Explained | How Ethernet Switches Work",
+      "channel": "telecomTech",
+      "why": "Update the forwarding table from the source before deciding where to send the frame."
+    },
+    "connections": {
+      "cloud-v06-lab-learn-a-switch-mac-table": "A switch can learn a sender’s port before it has seen the recipient transmit.",
+      "cloud-v07-linux-bridge-forwarding-database": "A Linux bridge consults its forwarding database to avoid unnecessary flooding."
+    },
+    "problem": "A three-port bridge in one VLAN starts empty. A sends to B from port 1. B replies from port 3. Which ports receive the first frame and the reply?",
+    "solution": "The bridge learns A on 1. With B unknown, it floods to ports 2 and 3. It then learns B on 3 and forwards the reply only to port 1.",
+    "pitfall": "A destination address tells the bridge where to look, while the incoming source teaches it a location.",
+    "check": {
+      "q": "An Ethernet bridge previously learned host A on port 2. It now receives a valid frame from A on port 5 in the same VLAN. Where should future known unicast traffic to A go under ordinary dynamic learning?",
+      "options": [
+        "Port 5",
+        "Port 2",
+        "Both ports 2 and 5"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The latest valid source observation updates the learned location.",
+        "The old location is superseded when the bridge learns the move.",
+        "A normal forwarding entry maps this unicast address to one current location."
+      ],
+      "kind": "application",
+      "explanation": "The latest valid source observation updates the learned location."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Ib9p6pYgfc4",
+      "title": "Terraform - Using the terraform plan Command (Lightboard)",
+      "channel": "Bryan Krausen",
+      "why": "Distinguish creation, in-place updates and replacement in a plan summary."
+    },
+    "connections": {
+      "cloud-v05-lab-preview-infrastructure-changes": "Read each replacement before interpreting a plan’s headline totals.",
+      "cloud-v05-terraform-plan": "A Terraform plan can count one logical replacement under both additions and destructions."
+    },
+    "problem": "A plan reports three additions, one in-place change and one destruction. Exactly one resource will be replaced. How many wholly new resources are proposed?",
+    "solution": "The replacement accounts for one addition and one destruction. Two additions remain for new resources. The in-place change affects an existing resource without replacing it.",
+    "pitfall": "A plan previews a proposed change and does not establish that it has been applied.",
+    "check": {
+      "q": "A Terraform plan shows two additions, three in-place changes and two destructions. Both destructions are replacements. How many independent new resources are added beyond those replacements?",
+      "options": [
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Both apparent additions are the new sides of replacements.",
+        "The three changes modify existing resources without adding new ones.",
+        "Each replacement accounts for one destruction and one addition, consuming both additions."
+      ],
+      "kind": "application",
+      "explanation": "Each replacement accounts for one destruction and one addition, consuming both additions."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "fMJhu2CMKrY",
+      "title": "What is LDAP? Lightweight Directory Access Protocol Explained #Security #SSO #Authentication #Okta",
+      "channel": "Darcy DeClute",
+      "why": "Separate establishing directory identity from selecting entries."
+    },
+    "connections": {
+      "cloud-v07-ldap-bind-operation": "Bind establishes the authentication state used for subsequent directory operations.",
+      "cloud-v05-ldap-directory-operations": "Directory operations act on entries identified within a naming tree.",
+      "cloud-v06-ldap-operations": "The result of one LDAP operation does not determine the result of the next.",
+      "cloud-v07-ldap-search-operation": "A filter can match an entry only if its location also lies within the search scope."
+    },
+    "problem": "An application binds successfully to a directory, then searches only the Sales branch for an employee listed under Finance. It receives zero matches. Does the result establish that the employee has no account?",
+    "solution": "No. The search base excludes Finance. Check that the intended base, scope, filter and permitted entries include the expected account before interpreting an empty result.",
+    "pitfall": "A successful bind does not grant permission to read every entry.",
+    "check": {
+      "q": "An LDAP search uses a single-level scope at the engineering OU. An employee is inside a child OU called testing. Why might the employee be absent from the results?",
+      "options": [
+        "All employee entries are invisible to LDAP searches.",
+        "A successful bind forces subtree scope.",
+        "The entry lies two levels below the search base."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Account entries can appear when the search location, filters and permissions match.",
+        "Authentication does not choose the depth of a subsequent search.",
+        "Single-level scope includes immediate children only."
+      ],
+      "kind": "application",
+      "explanation": "Single-level scope includes immediate children only."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "FDmb28nyfsI",
+      "title": "How to mount/unmount Local and Network Filesystem in Linux",
+      "channel": "LinuxHelp",
+      "why": "Identify which filesystem supplies the visible contents at a mount point."
+    },
+    "connections": {
+      "cloud-v05-linux-mount-points": "A mount point connects a filesystem to a path in the active directory tree."
+    },
+    "problem": "A directory contains a local file called note.txt. After a separate filesystem is mounted at the directory, the file is no longer visible there. Was it erased?",
+    "solution": "Mounting changes which filesystem answers lookups at that path. The underlying file remains in its original directory and becomes visible again after a safe unmount.",
+    "pitfall": "Writing the same filename while the mount is active creates or changes a file on the mounted filesystem.",
+    "check": {
+      "q": "A Linux export job should write to a separate disk at /archive. The disk was never mounted, but the directory exists and is writable. Where can the new file end up?",
+      "options": [
+        "On the absent disk automatically",
+        "On the filesystem containing the unmounted directory",
+        "In an automatic temporary mount"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A directory name alone does not establish a mount.",
+        "Normal path resolution reaches that directory on its existing filesystem.",
+        "Linux does not create a temporary mount solely because a directory is writable."
+      ],
+      "kind": "application",
+      "explanation": "Normal path resolution reaches that directory on its existing filesystem."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "vNajVby4qrM",
+      "title": "Kill Signals! (Linux+ Objective 1.4.3)",
+      "channel": "Shawn Powers",
+      "why": "Identify the signal that permits cleanup and the one a process cannot catch."
+    },
+    "connections": {
+      "cloud-v05-linux-signals": "A process can handle SIGTERM but cannot run a cleanup handler for SIGKILL."
+    },
+    "problem": "A worker needs five seconds to flush a batch after receiving SIGTERM. Its supervisor sends SIGKILL after three seconds. Why does the batch sometimes end incomplete?",
+    "solution": "The supervisor permits only three of the five seconds needed. Allow a measured grace period longer than the flush time and keep a recovery strategy for forced termination.",
+    "pitfall": "A SIGTERM request alone does not prove the worker finished cleanup.",
+    "check": {
+      "q": "A supervisor should let a cooperative worker save its state before stopping. Which signal is the usual graceful request?",
+      "options": [
+        "SIGSTOP",
+        "SIGKILL",
+        "SIGTERM"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Suspending execution prevents the worker from performing its cleanup until resumed.",
+        "The worker cannot intercept SIGKILL to run cleanup.",
+        "The application can handle this signal and finish cleanup."
+      ],
+      "kind": "application",
+      "explanation": "The application can handle this signal and finish cleanup."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MeltFN-bXrQ",
+      "title": "Linux Logical Volume Manager (LVM) Deep Dive Tutorial",
+      "channel": "Learn Linux TV",
+      "why": "Sketch the storage layers and distinguish snapshot space from ordinary volume capacity."
+    },
+    "connections": {
+      "cloud-linux-lvm": "Physical volumes provide capacity to a volume group from which logical volumes receive allocations."
+    },
+    "problem": "A volume group holds 200 GiB. Ordinary logical volumes occupy 140 GiB. An administrator allocates a classic 20 GiB copy-on-write snapshot. How much unallocated capacity remains, ignoring metadata?",
+    "solution": "Subtract 140 and 20 from 200 to leave 40 GiB. The snapshot’s allocated space stores changed blocks and its own bookkeeping. It need not equal the full origin volume size.",
+    "pitfall": "An exhausted classic snapshot can become invalid even if the original filesystem still has free space.",
+    "check": {
+      "q": "An LVM volume group has 48 GiB unallocated. A logical volume grows by 20 GiB and a separate 12 GiB classic snapshot is allocated. Ignoring metadata, what remains?",
+      "options": [
+        "16 GiB",
+        "36 GiB",
+        "28 GiB"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The two allocations consume 32 of the available 48 GiB.",
+        "This accounts only for snapshot capacity.",
+        "This accounts only for the volume expansion."
+      ],
+      "kind": "application",
+      "explanation": "The two allocations consume 32 of the available 48 GiB."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "0qZzcK1mHwA",
+      "title": "Microsoft Entra ID Beginner's Tutorial (Azure Active Directory)",
+      "channel": "Microsoft Mechanics",
+      "why": "Identify who authenticates the employee and who grants access to an application."
+    },
+    "connections": {
+      "cloud-entra-id": "Cloud identity and application permissions can be administered at different layers."
+    },
+    "problem": "A new hire can sign in through Microsoft Entra ID but cannot open a project dashboard that requires a team assignment. Which fact should the application owner check next?",
+    "solution": "Check whether the signed-in identity belongs to the assigned group or has the required application role. Successful authentication identifies the employee without guaranteeing that specific entitlement.",
+    "pitfall": "Resetting a working password does not resolve a missing application assignment.",
+    "check": {
+      "q": "An Entra application grants access through a specific group. A user can sign in but is absent from that group. Which change most directly addresses the stated requirement after approval?",
+      "options": [
+        "Assign the user to the designated group.",
+        "Register another sign-in method.",
+        "Create an unrelated application registration."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Group membership provides the intended application entitlement.",
+        "A new authentication method does not confer the missing group role.",
+        "That does not change the existing application’s assignment policy."
+      ],
+      "kind": "application",
+      "explanation": "Group membership provides the intended application entitlement."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "oCtkwEjhyD4",
+      "title": "NTP Explained | Network Time Protocol | Cisco CCNA 200-301",
+      "channel": "CertBros",
+      "why": "Separate the quality of a clock reading from the number of reference hops."
+    },
+    "connections": {
+      "cloud-v07-ntp-clock-synchronization": "NTP uses timing exchanges to estimate clock offset in the presence of network delay.",
+      "cloud-v07-ntp-stratum": "Stratum reports distance from a reference clock in the synchronization hierarchy."
+    },
+    "problem": "A synchronized stratum 2 server supplies time to a local server. A workstation uses that local server. Assuming each uses only its named upstream, what strata should the last two report?",
+    "solution": "The local server is stratum 3 and the workstation is stratum 4. Each adds one to the selected source’s stratum. Offset and delay measurements are still needed to assess timing quality.",
+    "pitfall": "A lower stratum alone does not guarantee a smaller clock error.",
+    "check": {
+      "q": "Server A reports stratum 2 with a measured absolute offset of 18 ms. B reports stratum 3 with an absolute offset of 2 ms against the same reference. Which is closer at this instant?",
+      "options": [
+        "Both are equally close.",
+        "A",
+        "B"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The observed offsets differ by 16 ms.",
+        "The smaller stratum does not override the measured clock difference.",
+        "Its measured offset is smaller despite an additional reference hop."
+      ],
+      "kind": "application",
+      "explanation": "Its measured offset is smaller despite an additional reference hop."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "_mpi85QC7jE",
+      "title": "Metrics, Logs, Traces: The 3 Pillars That Save Production",
+      "channel": "Gheware DevOps AI",
+      "why": "Choose one operational question for each telemetry signal."
+    },
+    "connections": {
+      "cloud-v07-observability-logs": "A log can identify a specific event associated with an individual request.",
+      "cloud-v07-observability-metrics": "A latency distribution tracks whether a slowdown affects the wider workload.",
+      "cloud-v07-observability-traces": "A trace connects spans across services and locates time spent within one request."
+    },
+    "problem": "A checkout dashboard shows elevated latency. A trace places 850 ms of a 1,000 ms request in a payment span. A correlated log records a retry. What can the team conclude?",
+    "solution": "Payment occupied 85% of that request’s elapsed time. The log provides a possible explanation. Check more traces and aggregate latency before attributing the whole incident to retries.",
+    "pitfall": "A single slow trace does not establish the behavior of all checkouts.",
+    "check": {
+      "q": "An engineer needs to locate which downstream call took most of one checkout request’s elapsed time. Which signal is the best starting point?",
+      "options": [
+        "A distributed trace for that request",
+        "An hourly count of all checkouts",
+        "A list of host restart dates"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Related spans show where time was spent across the call chain.",
+        "The count summarizes volume without identifying a particular slow call.",
+        "Restart history lacks the request-level timing relationships."
+      ],
+      "kind": "application",
+      "explanation": "Related spans show where time was spent across the call chain."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nayaSlYkQp0",
+      "title": "MicroNugget: Cisco OSPF Areas & LSA Types Explained | CBT Nuggets",
+      "channel": "CBT Nuggets",
+      "why": "Follow how link costs contribute to an intra-area route."
+    },
+    "connections": {
+      "cloud-v07-ospf-areas": "Area boundaries limit how far detailed link-state information is flooded.",
+      "cloud-v07-ospf-link-state-routing": "Each router calculates paths using its link-state database and advertised costs."
+    },
+    "problem": "Within one OSPF area, a direct path costs 25. An alternative crosses two links with costs 8 and 12. If other route properties match, which path is preferred?",
+    "solution": "The two-link path costs 20, which is less than 25. The shortest-path calculation selects it even though it uses more links.",
+    "pitfall": "A raw hop count can disagree with configured OSPF cost.",
+    "check": {
+      "q": "Two intra-area OSPF paths have costs 5 + 12 + 3 and 9 + 9. Which wins with otherwise equivalent route properties?",
+      "options": [
+        "Both as equal-cost routes",
+        "The three-link path",
+        "The two-link path"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Their accumulated costs differ by two.",
+        "Its first link is cheaper but the full path is more expensive.",
+        "Its total of 18 is lower than 20."
+      ],
+      "kind": "application",
+      "explanation": "Its total of 18 is lower than 20."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Mi3tx4wOfm8",
+      "title": "Linux Package Management explained for beginners",
+      "channel": "That DevOps Guy",
+      "why": "Identify where package metadata comes from before installation begins."
+    },
+    "connections": {
+      "cloud-linux-packages": "A package manager resolves available versions and dependencies from configured sources."
+    },
+    "problem": "An approved repository publishes version 4 today, but the local package manager still lists version 3 from yesterday’s catalog. What should be checked before replacing software manually?",
+    "solution": "Refresh the repository metadata and confirm the selected repository, distribution release, architecture and version policy. If version 4 is eligible, the refreshed candidate should reflect it.",
+    "pitfall": "Refreshing a catalog is a different action from upgrading an installed package.",
+    "check": {
+      "q": "A package manager reports that an application requires library version 3, while the enabled repositories provide only version 2. What should the administrator verify first?",
+      "options": [
+        "Whether existing logs have been compressed",
+        "Whether approved repositories and release versions satisfy the dependency",
+        "Whether the package filename can be shortened"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Log compression could free disk space but does not change repository contents.",
+        "The requested package and available libraries must be compatible.",
+        "Renaming a file cannot supply a missing dependency version."
+      ],
+      "kind": "application",
+      "explanation": "The requested package and available libraries must be compatible."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "QKmyf6c83Rs",
+      "title": "Working with the PowerShell Pipeline",
+      "channel": "TechThoughts",
+      "why": "Track the object type and retained properties at every stage."
+    },
+    "connections": {
+      "cloud-v06-powershell-object-pipeline": "Choose numeric properties directly while the pipeline still carries file objects.",
+      "cloud-v05-powershell-objects": "PowerShell objects expose properties beyond what the default display shows.",
+      "cloud-v05-powershell-pipeline": "A pipeline can filter and rank objects before producing readable output."
+    },
+    "problem": "A pipeline receives objects with SizeMB values 9, 100 and 24. It needs the two largest files. When should size be formatted as text?",
+    "solution": "Sort the numeric property descending, select 100 and 24, then format for display. Converting to strings early can put 9 ahead of 100 in lexical order.",
+    "pitfall": "A formatted table is intended for display and may no longer contain the original objects.",
+    "check": {
+      "q": "A PowerShell object includes Name, State and Owner, but the default table shows only Name and State. How should a report retrieve Owner?",
+      "options": [
+        "Parse the displayed State column.",
+        "Select the Owner property from the original objects.",
+        "Sort the visible table by Name."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "That column represents another property and need not contain owner data.",
+        "The default display need not show all available properties.",
+        "Sorting does not expose an omitted property."
+      ],
+      "kind": "application",
+      "explanation": "The default display need not show all available properties."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "PMRkM9jlMMw",
+      "title": "PowerShell Master Class - PowerShell Remoting",
+      "channel": "John Savill's Technical Training",
+      "why": "Notice where a command runs and what crosses the remoting boundary."
+    },
+    "connections": {
+      "cloud-v05-powershell-remoting": "Remote execution can reduce transfer volume by selecting data before serialization."
+    },
+    "problem": "An authorized inventory task asks four hosts for service status. Each host has 500 services, but only two per host are relevant. Where should filtering happen to reduce returned records?",
+    "solution": "Filter on each remote host and return two records per host. That transfers eight relevant records instead of 2,000 unfiltered records, excluding protocol overhead.",
+    "pitfall": "Remote results are commonly deserialized representations and may lack live object methods.",
+    "check": {
+      "q": "An approved remote query returns a process record to an administrator’s workstation. The returned record has properties but lacks the original process methods. Why?",
+      "options": [
+        "The remote operating system cannot support process methods.",
+        "The process must have stopped during the query.",
+        "Remoting often returns a deserialized representation."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The loss can occur during transfer even when the source object supports those methods.",
+        "The representation alone gives no evidence of termination.",
+        "A transferred snapshot can retain values without preserving a live object’s methods."
+      ],
+      "kind": "application",
+      "explanation": "A transferred snapshot can retain values without preserving a live object’s methods."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2Fp1N6dof0Y",
+      "title": "Python Tutorial: Calling External Commands Using the Subprocess Module",
+      "channel": "Corey Schafer",
+      "why": "Track the subprocess return code independently of its text output."
+    },
+    "connections": {
+      "cloud-v05-python-subprocess": "A caller can inspect CompletedProcess.returncode or use check=True to turn a nonzero status into an exception."
+    },
+    "problem": "A Python report generator starts a local formatter with subprocess.run and captures its output. The formatter prints a header, reports an error and returns 2. Its contract says only 0 means success. Should the report be published?",
+    "solution": "No. The return code indicates failure even though stdout is nonempty. Inspect captured stderr and handle the failed result before publishing anything.",
+    "pitfall": "Partial output can look valid at the beginning of an unsuccessful run.",
+    "check": {
+      "q": "A local program invoked with Python subprocess.run returns status 7 with check=True. What normally happens?",
+      "options": [
+        "The process is automatically retried seven times.",
+        "Python treats any printed text as proof of success.",
+        "Python raises CalledProcessError."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The code describes the child’s exit status and sets no retry count.",
+        "Status checking uses the exit code independently of captured output.",
+        "The requested status check turns a nonzero exit into an exception."
+      ],
+      "kind": "application",
+      "explanation": "The requested status check turns a nonzero exit into an exception."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "sDanRMtlnZo",
+      "title": "SELinux Explained: Troubleshoot It, Don't Disable It | Joshua Moses | Cybertrace Foundation",
+      "channel": "Joshua Moses | Cybertrace Foundation",
+      "why": "Separate a file’s ordinary permission bits from its SELinux label."
+    },
+    "connections": {
+      "cloud-v05-selinux-enforcing-mode": "Enforcing mode can block access even when traditional Unix permissions allow it.",
+      "cloud-v05-selinux-permissive-mode": "Permissive mode records policy denials while allowing the operations SELinux would have blocked.",
+      "cloud-linux-selinux": "Type enforcement considers the process domain, object type, object class and requested permission."
+    },
+    "problem": "A service can read a file during a permissive test but receives an access denial in enforcing mode with the same Unix permissions. What evidence would explain the difference?",
+    "solution": "Compare the recorded denial’s process domain, target type and requested action with the intended policy. A mislabeled file could make a previously permitted read fail.",
+    "pitfall": "Leaving a host in permissive mode removes enforcement and does not repair the label or policy.",
+    "check": {
+      "q": "A valid SELinux policy denies a process read access to an object type. Ordinary Unix permissions allow it. What should happen under enforcing mode?",
+      "options": [
+        "The access succeeds because the Unix mode permits it.",
+        "The access is blocked.",
+        "The denial is logged but access proceeds."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Mode bits cannot override an enforced SELinux denial.",
+        "Both the ordinary permission check and the enforced SELinux policy must allow access.",
+        "That behavior corresponds to a permissive decision for this policy check."
+      ],
+      "kind": "application",
+      "explanation": "Both the ordinary permission check and the enforced SELinux policy must allow access."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "v3KJnp98HkU",
+      "title": "Understanding SMB/CIFS: File Sharing and Windows Dominance",
+      "channel": "Computer Engineering life",
+      "why": "Identify both permission checks involved in remote Windows file sharing."
+    },
+    "connections": {
+      "cloud-v07-smb-file-sharing": "An SMB share exposes a network path whose effective access can depend on both share and filesystem permissions."
+    },
+    "problem": "An employee receives Read access on a Windows SMB share and Modify access on its NTFS folder. Assume no other permissions or restrictions. Can the employee edit a file through the share?",
+    "solution": "No. The remote operation must satisfy both the share and filesystem checks. Read permits viewing through the share but excludes writing, despite Modify on the folder.",
+    "pitfall": "A successful local edit cannot prove that the same operation is permitted remotely.",
+    "check": {
+      "q": "A Windows SMB share allows Change while the underlying NTFS folder grants Read only. No other grants apply. Can a remote user create a file there?",
+      "options": [
+        "Yes, because the folder can be listed.",
+        "No, the filesystem check lacks write permission.",
+        "Yes, the share’s Change right is sufficient."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Directory visibility does not imply permission to create files.",
+        "The operation must pass both permission layers.",
+        "Share permissions cannot supply an absent filesystem grant."
+      ],
+      "kind": "application",
+      "explanation": "The operation must pass both permission layers."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nh7r9w4ACNU",
+      "title": "systemd Dependencies & Ordering | systemd on Linux 4",
+      "channel": "tutoriaLinux",
+      "why": "Distinguish starting another unit from ordering two units that are already scheduled."
+    },
+    "connections": {
+      "cloud-v07-systemd-ordering-dependencies": "An ordering directive constrains sequencing without adding a start request.",
+      "cloud-v05-systemd-service-dependencies": "A dependency can request another service without defining the order in which both start.",
+      "cloud-v07-systemd-service-units": "A service unit can describe how systemd determines when startup is complete.",
+      "cloud-v06-systemd-unit-model": "The unit model represents services and other managed resources with distinct types.",
+      "cloud-linux-systemd-units": "Combine a relationship directive with an ordering directive when both behaviors matter.",
+      "cloud-systemd": "The active system state depends on the units requested and their dependency graph."
+    },
+    "problem": "An application service lists After=cache.service. Only the app is requested at boot and nothing else pulls in the cache. Does this guarantee a running cache?",
+    "solution": "No. After sets an ordering constraint when both units participate. A dependency such as Wants or Requires can bring the cache into the transaction. Use an appropriate readiness signal if the app needs a responsive cache.",
+    "pitfall": "A started process can still be initializing when the next unit begins.",
+    "check": {
+      "q": "A systemd service lists Wants=metrics.service without any ordering relationship. Both units are eligible. Must metrics finish starting before the first service begins?",
+      "options": [
+        "Yes, Wants always implies After.",
+        "No, the start jobs may run in parallel.",
+        "No, metrics is never requested."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Dependency and ordering settings are independent.",
+        "Wants can pull in another unit without ordering its startup.",
+        "Wants does request activation when the dependent service starts."
+      ],
+      "kind": "application",
+      "explanation": "Wants can pull in another unit without ordering its startup."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "mRhmJIbxDI4",
+      "title": "Systemd Mastery Lesson 10: Socket + Path Activation | Dargslan Linux Series",
+      "channel": "Dargslan",
+      "why": "Identify the component that owns the listener before the service starts."
+    },
+    "connections": {
+      "cloud-v07-systemd-socket-activation": "A socket unit can outlive the worker process that serves its requests."
+    },
+    "problem": "A rarely used reporting service takes eight seconds to start. Its socket unit is already listening. A user connects before the service process exists. Which component can accept the initial demand?",
+    "solution": "Systemd maintains the listening socket and activates the configured service when traffic arrives. A compatible service receives the socket and handles queued work within the listener’s capacity.",
+    "pitfall": "Socket activation can preserve an incoming connection but cannot remove initialization latency.",
+    "check": {
+      "q": "A socket-activated worker is currently stopped while its socket unit is active. Which component can keep the listening endpoint available?",
+      "options": [
+        "The stopped worker’s main loop",
+        "The journal service",
+        "The socket unit managed by systemd"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A stopped process cannot execute a loop to receive connections.",
+        "Journal collection handles log records rather than the application’s listening socket.",
+        "Systemd can maintain the listener and activate the worker on demand."
+      ],
+      "kind": "application",
+      "explanation": "Systemd can maintain the listener and activate the worker on demand."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "4xO-_cQaEfA",
+      "title": "systemd on Linux 3: Targets",
+      "channel": "tutoriaLinux",
+      "why": "Distinguish a boot milestone from a long-running application."
+    },
+    "connections": {
+      "cloud-v07-systemd-target-units": "A target unit coordinates dependencies without needing a persistent application process.",
+      "cloud-v05-systemd-targets": "A boot target can represent a broad system state while individual services report distinct outcomes."
+    },
+    "problem": "A machine reaches multi-user.target but an optional monitoring agent failed to start. Is the target necessarily broken?",
+    "solution": "No. A target groups related units. A weakly wanted service can fail while the target still becomes active. Check the agent’s own unit and logs before assessing monitoring coverage.",
+    "pitfall": "A reached target does not guarantee that every optional process is healthy.",
+    "check": {
+      "q": "A system should normally boot into a non-graphical multiuser environment. Which systemd target expresses that intent?",
+      "options": [
+        "poweroff.target",
+        "graphical.target",
+        "multi-user.target"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That target organizes shutdown rather than a running user environment.",
+        "This adds graphical-session infrastructure to the normal multiuser environment.",
+        "It represents the ordinary multiuser state without requiring a graphical login."
+      ],
+      "kind": "application",
+      "explanation": "It represents the ordinary multiuser state without requiring a graphical login."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "n6BuUgkZ5T0",
+      "title": "Automate Your Tasks with systemd Timers: A Step-by-Step Guide",
+      "channel": "Learn Linux TV",
+      "why": "Identify the unit that schedules the work and the unit that runs it."
+    },
+    "connections": {
+      "cloud-v07-systemd-timer-units": "The timer decides when to activate a unit while the service defines what work occurs."
+    },
+    "problem": "A calendar timer is set for 02:00 daily with Persistent=true. The timer was previously active, but the server was off for two scheduled runs. How many catch-up activations should be expected when it comes back?",
+    "solution": "One catch-up activation for the missed interval, subject to configured delay. The service itself must process both dates if the business requires a report for each.",
+    "pitfall": "Persistent timers do not normally replay every missed calendar occurrence as a separate run.",
+    "check": {
+      "q": "A weekly systemd calendar timer should trigger its service after a previously active machine missed the scheduled run while powered off. Which timer setting supports catch-up?",
+      "options": [
+        "RemainAfterExit=yes on the service",
+        "OnBootSec=5min alone",
+        "Persistent=true"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This controls the service state after execution, not the timer’s missed-run accounting.",
+        "That schedules a boot-relative event without checking whether the weekly run was missed.",
+        "The calendar timer can account for an elapsed scheduled event while it was inactive."
+      ],
+      "kind": "application",
+      "explanation": "The calendar timer can account for an elapsed scheduled event while it was inactive."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "0dG3vUYt7Uk",
+      "title": "journalctl Basics: How to Easily Check Your Linux Logs",
+      "channel": "Learn Linux TV",
+      "why": "Select a service and boot interval before drawing conclusions from log order."
+    },
+    "connections": {
+      "cloud-linux-journal": "A boot identifier can distinguish journal entries even if clock adjustments make timestamps confusing."
+    },
+    "problem": "A service failed before a reboot and started normally afterward. A report includes only messages from the current boot. Can it explain the earlier failure?",
+    "solution": "No. If retained, inspect the previous boot’s journal for the same unit and the time just before the restart. Correlate the failure with preceding events.",
+    "pitfall": "A clean current boot cannot rule out errors recorded in an earlier one.",
+    "check": {
+      "q": "A Linux support report must include events from one service during the previous boot. Which filters together best isolate those events in a retained journal?",
+      "options": [
+        "Service unit and previous boot identifier",
+        "Current process ID alone",
+        "Today’s date alone"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The unit limits the source and the boot identifier selects the relevant system lifetime.",
+        "A process number may be recycled across boots and may identify a different process today.",
+        "A calendar day can contain multiple boots and unrelated services."
+      ],
+      "kind": "application",
+      "explanation": "The unit limits the source and the boot identifier selects the relevant system lifetime."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "7rlI1iHgWss",
+      "title": "UDP and Internet Checksums - Internet Transport Layer | Computer Networks Ep. 3.3 | Kurose & Ross",
+      "channel": "Epic Networks Lab",
+      "why": "Separate segment error detection from transport recovery."
+    },
+    "connections": {
+      "cloud-v07-tcp-checksum": "TCP combines segment validation with a separate reliability mechanism.",
+      "cloud-v05-udp-checksums": "An enabled UDP checksum can detect accidental corruption without adding delivery guarantees."
+    },
+    "problem": "A damaged TCP segment and a damaged UDP datagram both fail their enabled transport checksum checks. Can either application rely on receiving the damaged payload as valid data?",
+    "solution": "No. The receiver discards both failed units. TCP can recover missing data through retransmission. UDP itself provides no retransmission guarantee, so the application must decide how to handle missing data.",
+    "pitfall": "An error-detection checksum is not proof of who sent the data.",
+    "check": {
+      "q": "A UDP application receives a datagram with a valid enabled checksum. What can it conclude from that check alone?",
+      "options": [
+        "Every earlier datagram also arrived.",
+        "The sender’s personal identity was verified.",
+        "No corruption was detected by the checksum."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A checksum says nothing about missing messages.",
+        "Ordinary transport checksums do not authenticate people.",
+        "The check provides limited error detection for this datagram."
+      ],
+      "kind": "application",
+      "explanation": "The check provides limited error detection for this datagram."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rmFX1V49K8U",
+      "title": "How TCP really works // Three-way handshake // TCP/IP Deep Dive",
+      "channel": "David Bombal",
+      "why": "Write the next expected number beside each synchronization message."
+    },
+    "connections": {
+      "cloud-v07-tcp-connection-establishment": "Connection setup establishes initial sequence state in both directions.",
+      "cloud-tcp-handshake": "The final handshake acknowledgment confirms receipt of the server’s SYN."
+    },
+    "problem": "A TCP client starts at sequence 100 and the server starts at 700. No payload travels during the handshake. What numbers should the client use for its final acknowledgment?",
+    "solution": "The client sends sequence 101 and acknowledgment 701. Each SYN consumes one position in its sender’s sequence space.",
+    "pitfall": "The two directions start independently and have separate sequence numbers.",
+    "check": {
+      "q": "A TCP server receives a SYN with sequence 320 and no data. Which acknowledgment number should its SYN-ACK carry?",
+      "options": [
+        "322",
+        "321",
+        "320"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Only one sequence position has been consumed in the client’s direction.",
+        "The SYN consumes one position, so the next expected position is 321.",
+        "This repeats the received position without accounting for the SYN."
+      ],
+      "kind": "application",
+      "explanation": "The SYN consumes one position, so the next expected position is 321."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Aup1nqMT3_w",
+      "title": "Flow Control in TCP",
+      "channel": "Animated Study",
+      "why": "Compare the receive window with the data already outstanding."
+    },
+    "connections": {
+      "cloud-tcp-flow-control": "Receiver flow control limits how much unacknowledged data can occupy the advertised range.",
+      "cloud-v07-tcp-receive-window": "The usable portion of a receive window depends on the current send position."
+    },
+    "problem": "A sender has 18 KiB outstanding within a current receive window of 32 KiB. Assuming congestion control allows more, how much new data fits before the window advances?",
+    "solution": "Subtract 18 from 32 to get 14 KiB. Acknowledgments and updated advertisements can later move or change the permitted window.",
+    "pitfall": "The advertised window is not a fresh allowance on top of outstanding bytes.",
+    "check": {
+      "q": "A TCP receiver advertises 24 KiB and 10 KiB are outstanding. After 6 KiB are acknowledged, the advertised window remains 24 KiB. Ignoring congestion limits, what new data fits?",
+      "options": [
+        "24 KiB",
+        "14 KiB",
+        "20 KiB"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Four KiB are still outstanding and consume part of the window.",
+        "That was available before the acknowledgment arrived.",
+        "Four KiB remain outstanding, leaving 24 minus 4 available."
+      ],
+      "kind": "application",
+      "explanation": "Four KiB remain outstanding, leaving 24 minus 4 available."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "VFEYDvpXAvs",
+      "title": "TCP - Sequence Numbers and Acknowledgments",
+      "channel": "Anand Seetharam",
+      "why": "Label each data range by byte number and identify the first missing byte."
+    },
+    "connections": {
+      "cloud-v07-tcp-retransmission-timer": "A retransmission timer can trigger recovery when expected acknowledgments fail to arrive.",
+      "cloud-v07-tcp-sequence-numbers": "TCP sequence numbers identify positions in a byte stream.",
+      "cloud-tcp-retransmission": "A cumulative ACK points to the next missing byte even when later bytes have arrived."
+    },
+    "problem": "A receiver expects byte 1000. It receives bytes 1000 through 1499 and then 2000 through 2499, keeping the later bytes buffered. What cumulative acknowledgment can it send before and after the gap is filled?",
+    "solution": "It can acknowledge 1500 while the middle range is missing. Once bytes 1500 through 1999 arrive, contiguous data extends through 2499 and the acknowledgment advances to 2500.",
+    "pitfall": "A later segment does not by itself prove receipt of all earlier bytes.",
+    "check": {
+      "q": "A TCP receiver expects byte 6000 and accepts 250 consecutive payload bytes starting there. No SYN or FIN is present. What cumulative acknowledgment follows?",
+      "options": [
+        "6250",
+        "6251",
+        "6249"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The accepted range ends at 6249, so the next byte is 6250.",
+        "No control flag consumes an extra position in this example.",
+        "That is the last received byte rather than the next expected one."
+      ],
+      "kind": "application",
+      "explanation": "The accepted range ends at 6249, so the next byte is 6250."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "OQG3WKxmKlc",
+      "title": "Terraform Basics: Configuration Blocks",
+      "channel": "Ned in the Cloud",
+      "why": "Distinguish a literal value from a reference to another resource."
+    },
+    "connections": {
+      "cloud-v07-terraform-configuration-language": "A reference between configuration blocks can communicate both a value and a dependency."
+    },
+    "problem": "An infrastructure configuration creates a network and an application subnet. The network ID is assigned at creation. How should the subnet obtain the correct ID without a second manual edit?",
+    "solution": "Set its network argument to an expression referencing the managed network’s ID attribute. Terraform can infer the dependency and resolve the value as resources are created.",
+    "pitfall": "Copying a generated ID into a string can leave an obsolete value after replacement.",
+    "check": {
+      "q": "A Terraform module must expose a computed network ID to its caller. Which configuration block publishes that value?",
+      "options": [
+        "A required_providers block",
+        "A variable block",
+        "An output block"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Provider requirements describe dependencies rather than the module’s computed results.",
+        "An input variable lets the caller supply a value to the module.",
+        "The caller can reference the named output of the module."
+      ],
+      "kind": "application",
+      "explanation": "The caller can reference the named output of the module."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "QVad6_hCWNI",
+      "title": "What Really Happens During the HTTPS/TLS Handshake? | TLS 1.3 Explained",
+      "channel": "Lexorithm",
+      "why": "Separate negotiating a protected connection from handling the first application request."
+    },
+    "connections": {
+      "cloud-v07-tls-1-3-handshake-keys": "Handshake and application traffic use distinct protection contexts during a TLS 1.3 connection.",
+      "cloud-v05-tls-1-3-handshake-purpose": "A successful handshake establishes channel properties without granting application permissions."
+    },
+    "problem": "A browser establishes a TLS 1.3 connection to the expected host and receives an HTTP 403 response through it. Which stage has already succeeded?",
+    "solution": "The browser exchanged protected application data with the responding endpoint. The handshake established the connection’s traffic protection. Investigate the responding application or proxy’s access decision.",
+    "pitfall": "A protected transport can carry a completely valid denial of access.",
+    "check": {
+      "q": "An HTTPS client cannot verify the certificate for its expected hostname. Which question should be resolved before trusting application responses?",
+      "options": [
+        "Does the user have permission to edit a document?",
+        "Has the page’s image cache expired?",
+        "Does the endpoint present a valid identity for the requested name?"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That is an application authorization decision after the trusted connection is established.",
+        "Cache freshness cannot establish the endpoint’s identity.",
+        "Server identity verification is part of establishing trust in the channel."
+      ],
+      "kind": "application",
+      "explanation": "Server identity verification is part of establishing trust in the channel."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "TuQN1lMA73g",
+      "title": "What Happens When You Type a URL? DNS, IP, TCP, TLS & HTTP Explained 🌐",
+      "channel": "AW Dev Rethought",
+      "why": "Draw the dependency chain from a hostname to a visible web response."
+    },
+    "connections": {
+      "cloud-troubleshoot-dns": "Direct address access and name-based access can differ at both resolution and virtual hosting stages.",
+      "cloud-v07-troubleshooting-dns-works-but-https-fails": "Check the TLS identity of the responding endpoint when name resolution succeeds but HTTPS fails.",
+      "cloud-url-journey": "Breaking a page load into stages helps locate the first missing success signal."
+    },
+    "problem": "An internal status page returns the expected IP address from DNS. A browser then reports a certificate name mismatch. Which part of the path should the team examine first?",
+    "solution": "Check whether the service endpoint or proxy presents a certificate valid for the requested hostname. DNS produced an address and the browser reached a TLS endpoint, but host verification failed.",
+    "pitfall": "Reaching an address alone cannot establish that the named HTTPS application is correctly configured.",
+    "check": {
+      "q": "A browser resolves the intended hostname and establishes TCP, but the TLS handshake fails before any HTTP request. Which evidence is most relevant next?",
+      "options": [
+        "The DNS address TTL alone",
+        "The client’s TLS error and the endpoint’s handshake logs",
+        "The page’s response-body length"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The address was obtained successfully and a transport connection opened.",
+        "Those records address the first stage known to have failed.",
+        "The browser never reached the stage that returns an HTTP body."
+      ],
+      "kind": "application",
+      "explanation": "Those records address the first stage known to have failed."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "COojCgbqJWI",
+      "title": "UDP (User Datagram Protocol) Header | Example of UDP Checksum | Realtime application of UDP Protocol",
+      "channel": "Chirag Bhalodia",
+      "why": "Identify whether a length field counts the header as well as the payload."
+    },
+    "connections": {
+      "cloud-v07-udp-header-fields": "The four fixed UDP header fields together occupy eight bytes.",
+      "cloud-udp": "A small transport header does not add automatic retransmission or ordering.",
+      "cloud-v06-udp-datagram-transport": "Separate UDP sends preserve datagram boundaries at the receiver when delivered."
+    },
+    "problem": "An application sends a 120-byte message in one ordinary UDP datagram. What value should appear in the UDP length field, and how much application data will the peer receive if it arrives intact with a sufficiently large buffer?",
+    "solution": "The eight-byte UDP header brings the length to 128 bytes. The receiving application gets the 120-byte payload as one message, excluding the transport header.",
+    "pitfall": "The UDP length excludes the surrounding IP header.",
+    "check": {
+      "q": "A normal UDP length field says 64 bytes. How many of those bytes belong to the application payload?",
+      "options": [
+        "64",
+        "36",
+        "56"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The length includes the transport header.",
+        "The IP header lies outside the UDP length and must not be subtracted.",
+        "Subtract the fixed eight-byte UDP header from 64."
+      ],
+      "kind": "application",
+      "explanation": "Subtract the fixed eight-byte UDP header from 64."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "vE5gvbmR8jg",
+      "title": "IEEE 802 1Q:  Tagging and Trunking 101",
+      "channel": "Sunny Classroom",
+      "why": "Follow the tag as a frame crosses a link carrying several VLANs."
+    },
+    "connections": {
+      "cloud-vlan-tagging": "A trunk can carry several Layer 2 segments by labeling frames with their VLAN identity."
+    },
+    "problem": "An untagged frame enters an access port assigned to VLAN 30. It crosses a trunk that tags VLAN 30 and exits a VLAN 30 access port. Where does the VLAN tag appear?",
+    "solution": "The first switch associates the frame with VLAN 30 and includes an 802.1Q tag on the trunk. The outgoing access port delivers the frame without that tag.",
+    "pitfall": "An endpoint can belong to a VLAN without handling tags on its own access link.",
+    "check": {
+      "q": "Two VLANs cross a shared trunk and both are configured for tagging. What allows the next switch to distinguish their Ethernet frames?",
+      "options": [
+        "The VLAN identifier in the 802.1Q tag",
+        "The frame’s payload length",
+        "The application’s TCP port"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The tag associates a frame with a Layer 2 segment across the shared link.",
+        "Different VLANs can carry identical-sized payloads.",
+        "Frames in different VLANs can carry the same application traffic, including non-TCP protocols."
+      ],
+      "kind": "application",
+      "explanation": "The tag associates a frame with a Layer 2 segment across the shared link."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "YNqKDI_bnPM",
+      "title": "VxLAN | Part 1 - How VxLAN Works",
+      "channel": "Network Direction",
+      "why": "Separate the outer transport addresses from the identifier of the inner network."
+    },
+    "connections": {
+      "cloud-v06-vxlan-network-identifier": "A VNI labels the overlay segment associated with an encapsulated frame.",
+      "cloud-v05-vxlan-overlay-networks": "VXLAN transports Layer 2 frames across a routed underlay.",
+      "cloud-v07-vxlan-vni-scale": "A 24-bit VNI field has roughly 16.8 million possible bit patterns before implementation constraints."
+    },
+    "problem": "Two tenants reuse the same private subnet on a shared routed fabric. Their VXLAN segments use VNIs 4001 and 4002. How can the receiving tunnel endpoint distinguish the segments?",
+    "solution": "It uses the VNI and its local mapping to select the appropriate overlay forwarding context. The outer IP header delivered the encapsulated frame to the tunnel endpoint.",
+    "pitfall": "A large identifier space does not guarantee that a particular device supports every possible segment.",
+    "check": {
+      "q": "A VXLAN fabric carries separate tenant segments between the same two tunnel endpoints. What can distinguish the segments when the outer addresses are identical?",
+      "options": [
+        "The VXLAN network identifier",
+        "The outer destination address alone",
+        "The number of physical links traversed"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "A VNI identifies the overlay segment independently of the shared tunnel endpoints.",
+        "Both segments are sent to the same destination in this scenario.",
+        "A path’s hop count does not assign tenant membership."
+      ],
+      "kind": "application",
+      "explanation": "A VNI identifies the overlay segment independently of the shared tunnel endpoints."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "cn8Zxh9bPio",
+      "title": "ARP Explained - Address Resolution Protocol",
+      "channel": "PowerCert Animated Videos",
+      "why": "Identify whose local address the sender needs before sending the first frame."
+    },
+    "connections": {
+      "cloud-v07-arp-request-and-reply": "An ARP request asks which local interface owns the target IPv4 address.",
+      "cloud-arp": "The route determines which next-hop address needs a hardware mapping."
+    },
+    "problem": "An IPv4 host wants to reach a server outside its subnet. The routing table selects its local gateway. With no cached mapping, whose hardware address should the host resolve?",
+    "solution": "Resolve the gateway’s local IPv4 address with ARP. Address the Ethernet frame to the gateway while keeping the server as the IP destination.",
+    "pitfall": "Asking the local broadcast domain for a distant server’s MAC address ordinarily targets the wrong device.",
+    "check": {
+      "q": "An IPv4 host needs to contact a directly connected neighbor and has no cached hardware address for it. Which IPv4 address belongs in the ARP request as its target?",
+      "options": [
+        "The host’s DNS resolver address",
+        "The neighbor’s IPv4 address",
+        "The default router’s IPv4 address"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A resolver handles name queries, while the desired IP address is already known.",
+        "Direct delivery needs the link-layer address of that on-link peer.",
+        "The route does not require a router for this local destination."
+      ],
+      "kind": "application",
+      "explanation": "Direct delivery needs the link-layer address of that on-link peer."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "f3SQ9qnsL3s",
+      "title": "Sysfs Interface Explained | Device Attributes, Groups & sysfs_notify | LDD with Raspberry Pi #27",
+      "channel": "MP Coding",
+      "why": "Distinguish a device property exported by the kernel from a file on the device."
+    },
+    "connections": {
+      "cloud-v07-sysfs-device-and-kernel-objects": "A device attribute in sysfs describes a currently represented kernel object."
+    },
+    "problem": "An inventory program reads a storage device’s model from a sysfs attribute. The device is unplugged and the attribute path disappears. Should the inventory infer that the model file on the disk was deleted?",
+    "solution": "No. The attribute was a kernel view of a registered device. When the kernel removes that object, its sysfs entries can disappear even though the disk retains its data.",
+    "pitfall": "Treating sysfs as a persistent inventory database leads to stale or missing records.",
+    "check": {
+      "q": "A program needs the kernel’s current view of a network interface’s operating state. Which source is most directly relevant on Linux?",
+      "options": [
+        "A saved installation manifest",
+        "The interface’s sysfs attributes",
+        "The previous boot’s inventory report"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The manifest records installed software rather than live link state.",
+        "Sysfs exposes current kernel device information through files associated with the interface.",
+        "Historical inventory can predate current device changes."
+      ],
+      "kind": "application",
+      "explanation": "Sysfs exposes current kernel device information through files associated with the interface."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "t48aVpw6kkI",
+      "title": "What is Amazon EC2? | Amazon Web Services",
+      "channel": "Amazon Web Services",
+      "why": "Separate the number of virtual machines from the amount of work each can perform."
+    },
+    "connections": {
+      "cloud-v05-amazon-ec2": "Sizing an EC2 fleet for a failure scenario requires reserving enough usable capacity after a loss."
+    },
+    "problem": "Three identical EC2 instances each process 40 jobs per minute. Demand is 90 jobs per minute and the team wants enough capacity after any one instance stops. Is three enough?",
+    "solution": "No. Losing one leaves capacity for 80 jobs per minute. Four instances would leave three operating at a combined 120 jobs per minute, assuming work is evenly distributed.",
+    "pitfall": "Aggregate capacity during normal operation hides how much service remains after a failure.",
+    "check": {
+      "q": "Identical EC2 workers each complete 25 tasks per minute. How many are needed to handle 110 tasks per minute after one worker fails, assuming ideal distribution?",
+      "options": [
+        "5 workers",
+        "6 workers",
+        "4 workers"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Losing one leaves only four workers, which cannot keep up.",
+        "Five survivors are needed because four can handle only 100. Add one for the failure.",
+        "Even before failure this fleet handles only 100 tasks per minute."
+      ],
+      "kind": "application",
+      "explanation": "Five survivors are needed because four can handle only 100. Add one for the failure."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "EiBuTzXZ2KM",
+      "start": 504,
+      "title": "Computer Networking Crash Course for Beginners: Cables to Cloud",
+      "channel": "My CS",
+      "why": "Find the example network in the subnetting exercise. Which of the three IPv4 documentation blocks contains it? Explain why the author chose that range."
+    },
+    "connections": {
+      "cloud-v06-documentation-ipv4-networks": "Selecting distinct example prefixes makes a diagram’s routing boundaries explicit.",
+      "cloud-v05-documentation-only-ipv4-ranges": "Documentation-only addresses help readers distinguish fictional examples from operational endpoints."
+    },
+    "problem": "A technical writer needs two example IPv4 networks for a public routing diagram. Which addresses could illustrate one host on each network without naming a real customer?",
+    "solution": "Use 192.0.2.10 and 198.51.100.20 with /24 prefixes. They lie in the separate TEST-NET-1 and TEST-NET-2 documentation blocks from RFC 5737.",
+    "pitfall": "Documentation ranges are for examples. Real private deployments need an appropriate addressing plan of their own.",
+    "check": {
+      "q": "Which IPv4 address is specifically reserved for use in published network examples under RFC 5737?",
+      "options": [
+        "10.0.113.25",
+        "127.0.113.25",
+        "203.0.113.25"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This is RFC 1918 private-use space for real internal networks.",
+        "This belongs to the loopback range used by the local host.",
+        "It belongs to the TEST-NET-3 documentation block."
+      ],
+      "kind": "application",
+      "explanation": "It belongs to the TEST-NET-3 documentation block."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "imK4tVRQZyA",
+      "title": "How TCP Connection Terminates | FIN, ACK & 4-Way Handshake Explained",
+      "channel": "Network Bulls",
+      "why": "Trace the two directions of data flow independently when a connection closes."
+    },
+    "connections": {
+      "cloud-v05-tcp-connection-termination": "TCP can close one direction of a full-duplex stream before the other."
+    },
+    "problem": "A client finishes sending and transmits a FIN. The server acknowledges it but still has a final report to send. Must the server abandon that report?",
+    "solution": "No. The FIN closes the client’s sending direction. The server can still send the remaining report before it finishes its own direction with a FIN.",
+    "pitfall": "Acknowledging the peer’s FIN does not require the local application to stop sending at once.",
+    "check": {
+      "q": "A TCP sender transmits a FIN at sequence 9000 with no accompanying data and no earlier gap. Which acknowledgment covers that FIN?",
+      "options": [
+        "9000",
+        "9002",
+        "9001"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That value would still indicate the receiver expects the FIN’s position.",
+        "There is no payload byte to consume a second sequence position.",
+        "The FIN consumes one sequence position even without application data."
+      ],
+      "kind": "application",
+      "explanation": "The FIN consumes one sequence position even without application data."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "fpQamzq_EWA",
+      "title": "DNS Can Cache That Your Record Does Not Exist",
+      "channel": "Swetank Srivastava",
+      "why": "Consider how long a previous answer saying a name does not exist can remain useful."
+    },
+    "connections": {
+      "cloud-v05-dns-negative-caching": "Negative caching can temporarily preserve a missing-name result after a record is created."
+    },
+    "problem": "A resolver receives an NXDOMAIN result at noon with an effective negative cache lifetime of 300 seconds. A valid record appears at 12:01. When might that resolver query again under normal caching?",
+    "solution": "The cached result can remain until 12:05, four minutes after record creation. A subsequent lookup after expiry can obtain the new answer.",
+    "pitfall": "Creating the record at the authoritative server does not automatically flush cached negative results elsewhere.",
+    "check": {
+      "q": "A resolver caches a missing-name result at 09:00 with an effective negative TTL of 120 seconds. A record is created at 09:01:30. How much longer may the cached absence remain, assuming no early refresh?",
+      "options": [
+        "30 seconds",
+        "90 seconds",
+        "120 seconds"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The cached result expires at 09:02, thirty seconds after creation.",
+        "That is the elapsed interval before the name was created.",
+        "Creating the record does not reset the resolver’s existing negative TTL."
+      ],
+      "kind": "application",
+      "explanation": "The cached result expires at 09:02, thirty seconds after creation."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-m76ghPBeAc",
+      "title": "7. Kubernetes Services - Endpoints",
+      "channel": "Kube-ops Academy",
+      "why": "Compare the Service selector with the labels on each available Pod."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-service-selector": "Every key-value pair in a Service selector must match the Pod.",
+      "cloud-v07-lab-read-a-kubernetes-service-path": "Trace a request from the Service to its published endpoints before diagnosing an application fault."
+    },
+    "problem": "Three ready Pods have labels shop and blue, shop and green, and billing and blue for the app and version fields. A Service requires app=shop and version=blue. Which Pod is selected?",
+    "solution": "Only the first. A matching app alone or version alone is insufficient. The selected ready Pod can appear as a usable endpoint for this Service.",
+    "pitfall": "A healthy process can remain outside a Service because its labels do not match.",
+    "check": {
+      "q": "A Service selects app=web and track=green. Pod A is web/green, B is web/blue and C is worker/green. All are ready. Which Pods match?",
+      "options": [
+        "A alone",
+        "A and B",
+        "A and C"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Only A satisfies both label requirements.",
+        "B has the requested app but a different track.",
+        "C matches the track but has a different app."
+      ],
+      "kind": "application",
+      "explanation": "Only A satisfies both label requirements."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "uANkpYy8tjM",
+      "title": "Kubernetes Headless Service|What is a headless service in kubernetes| Headless service in Kubernetes",
+      "channel": "DevOps Topics",
+      "why": "Watch how discovery changes when a Service has no virtual IP."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-headless-service": "Headless discovery exposes eligible endpoint addresses directly to the client."
+    },
+    "problem": "A headless Service has three selected ready Pods, each with one IPv4 address. Standard DNS publishing is enabled. What can a client learn from an A-record lookup?",
+    "solution": "It can receive the three Pod addresses rather than a single Service virtual IP. The client then chooses how to connect to an endpoint and must handle future membership changes.",
+    "pitfall": "A list of addresses does not guarantee that clients spread requests evenly.",
+    "check": {
+      "q": "A client must discover individual ready database replicas through Kubernetes DNS instead of connecting to a virtual Service IP. Which design fits?",
+      "options": [
+        "A headless Service selecting the replicas",
+        "A standard ClusterIP Service",
+        "An ExternalName pointing to a fixed external hostname"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "DNS can publish the selected endpoint addresses directly.",
+        "Its ordinary DNS answer identifies the Service’s virtual address.",
+        "This creates a DNS alias and does not discover the selected Pods."
+      ],
+      "kind": "application",
+      "explanation": "DNS can publish the selected endpoint addresses directly."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "_kkGJkCwvfY",
+      "title": "cgroups v2 Explained: CPU, Memory & I/O Limits, Hands-On | #8",
+      "channel": "Techno Bytes Unlocked",
+      "why": "Distinguish a recurring CPU-time budget from a ceiling on memory consumption."
+    },
+    "connections": {
+      "cloud-v07-cgroup-v2-cpu-controller": "The CPU controller can limit aggregate running time across the tasks in a group.",
+      "cloud-v07-cgroup-v2-memory-controller": "The memory controller accounts for memory consumption separately from processor time."
+    },
+    "problem": "A cgroup has a CPU quota of 50,000 microseconds per 100,000-microsecond period and a memory ceiling of 512 MiB. It uses 50,000 microseconds of CPU early in a period while holding 300 MiB. Which limit matters first?",
+    "solution": "The CPU budget is exhausted, equivalent to half a CPU on average. With no burst allowance the group can be throttled until replenishment, even though its memory use is below 512 MiB.",
+    "pitfall": "Remaining memory capacity cannot replenish CPU time.",
+    "check": {
+      "q": "A cgroup has a 20,000-microsecond CPU quota in each 100,000-microsecond period with no burst allowance. What average share of one CPU does this represent?",
+      "options": [
+        "80%",
+        "50%",
+        "20%"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That is the unused portion of a full CPU period at the stated quota.",
+        "Half a CPU would require a 50,000-microsecond quota in this period.",
+        "Divide quota by period to obtain 0.2 of one CPU."
+      ],
+      "kind": "application",
+      "explanation": "Divide quota by period to obtain 0.2 of one CPU."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xRVaPGs39ko",
+      "title": "What is TTL? How Time to Live Works in Networking | CCNA Explained",
+      "channel": "Networking with Israr",
+      "why": "Decrease the forwarding lifetime once at each router in the example."
+    },
+    "connections": {
+      "cloud-v07-icmp-time-exceeded": "Time Exceeded can identify the point where a packet exhausted its forwarding lifetime.",
+      "cloud-v05-the-ipv4-time-to-live-field": "IPv4 TTL bounds the number of ordinary forwarding hops a packet can survive."
+    },
+    "problem": "An IPv4 packet starts with TTL 3 and must cross four routers. Each forwarding step consumes one unit. At which router does the packet expire?",
+    "solution": "The first router forwards with 2 and the second forwards with 1. The third discards the packet and normally returns an ICMP Time Exceeded message.",
+    "pitfall": "A missing ICMP response does not prove that the packet reached the destination.",
+    "check": {
+      "q": "An IPv4 packet arrives at an intermediate forwarding router with TTL 1. The router is not the destination. What normally happens?",
+      "options": [
+        "The router forwards it with TTL 0.",
+        "The router resets the TTL to its default.",
+        "The router discards it and may report Time Exceeded."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "An exhausted lifetime prevents forwarding to the next router.",
+        "Resetting lifetime at every hop would defeat the forwarding bound.",
+        "Ordinary forwarding would reduce the lifetime to zero."
+      ],
+      "kind": "application",
+      "explanation": "Ordinary forwarding would reduce the lifetime to zero."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "z60Jh6e2mRM",
+      "title": "ReplicaSet in Kubernetes Explained | Maintain Desired Pod Replicas Automatically #kubernetes #k8s",
+      "channel": "IT Achiever YT",
+      "why": "Count matching managed Pods before deciding whether a replacement is needed."
+    },
+    "connections": {
+      "cloud-v07-kubernetes-replicaset": "ReplicaSet reconciliation compares the desired count with the relevant managed Pod population."
+    },
+    "problem": "A ReplicaSet targets four Pods. Three of its Pods remain, and a separate running Pod has labels that do not match. How many additional Pods should the controller create?",
+    "solution": "One. Only three count toward the desired set. The unrelated Pod does not satisfy the controller’s selector.",
+    "pitfall": "A namespace-wide count of running Pods can conceal a shortfall in one ReplicaSet.",
+    "check": {
+      "q": "A ReplicaSet owns six active matching Pods. Its desired count is reduced to four. In a stable cluster, what should the controller do?",
+      "options": [
+        "Keep all six until a node fails.",
+        "Remove two managed replicas.",
+        "Start four additional replicas."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The controller reconciles a changed target without waiting for a failure.",
+        "Reducing six to four closes the surplus of two.",
+        "The target is an absolute count, not an increment."
+      ],
+      "kind": "application",
+      "explanation": "Reducing six to four closes the surplus of two."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xIAEEQwUBXQ",
+      "title": "PromQL Data Selection Explained | Selectors, Lookback Delta, Offsets, and Absolute \"@\" Timestamps",
+      "channel": "Prometheus Monitoring with Julius | PromLabs",
+      "why": "Identify whether the query asks for one value per series or a sequence of samples."
+    },
+    "connections": {
+      "cloud-v07-promql-instant-vector": "An instant vector retains series identity alongside each selected sample."
+    },
+    "problem": "At a single evaluation time, three instances each have a current queue_depth sample. What shape should a plain queue_depth selector return, compared with queue_depth[5m]?",
+    "solution": "The plain selector returns an instant vector containing one selected sample per matching series, here three samples. The range selector returns each matching series with its samples in the preceding five-minute interval.",
+    "pitfall": "One evaluation time does not imply that the result is a single number.",
+    "check": {
+      "q": "A PromQL instant selector matches four series, each with a current sample. How many samples appear in the instant vector before aggregation?",
+      "options": [
+        "The number of samples stored over the last hour",
+        "4",
+        "1"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A plain instant selector does not return all historical samples.",
+        "The selector returns one current sample per eligible series.",
+        "One evaluation time can still produce several labeled samples."
+      ],
+      "kind": "application",
+      "explanation": "The selector returns one current sample per eligible series."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "vj7L-RoIFT8",
+      "title": "SSH Explained: Keys, Tunnels and Secure Logins | Beginner Friendly",
+      "channel": "Breakeven",
+      "why": "Identify which identity a saved server fingerprint represents."
+    },
+    "connections": {
+      "cloud-v05-ssh-host-authentication": "Host authentication checks the remote endpoint before trusting it with a session."
+    },
+    "problem": "A maintenance team replaces a server and expects its SSH host key to change. The client warns that the saved identity differs. What evidence would justify accepting the replacement?",
+    "solution": "Compare the presented fingerprint with the replacement’s approved fingerprint from an independent trusted management channel. Update the saved association only after the identity has been verified.",
+    "pitfall": "A scheduled maintenance window alone does not verify which server answered.",
+    "check": {
+      "q": "A team has approved a replacement SSH server. Which evidence most directly verifies that a new connection reached that replacement?",
+      "options": [
+        "The connection used the usual port.",
+        "The presented host fingerprint matches the independently approved value.",
+        "The server displays the usual welcome message."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A port number identifies a transport endpoint, not its trusted identity.",
+        "The independent fingerprint ties the presented host identity to the expected replacement.",
+        "A banner is ordinary text and can be copied."
+      ],
+      "kind": "application",
+      "explanation": "The independent fingerprint ties the presented host identity to the expected replacement."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "56Ihv5MF4_U",
+      "title": "Microsoft Intune From Zero to Hero",
+      "channel": "Andy Malone MVP",
+      "why": "Distinguish a management assignment from evidence that the device has received it."
+    },
+    "connections": {
+      "cloud-v07-microsoft-intune-device-management": "An enrolled device can remain in scope while its latest policy application is still unconfirmed."
+    },
+    "problem": "A team assigns an Intune configuration to 40 enrolled laptops. The dashboard reports 32 successful applications, 5 pending and 3 errors. How many devices have confirmed the change?",
+    "solution": "Only 32, or 80%. Check the five pending devices for recent check-ins and review the three reported failures separately.",
+    "pitfall": "Assignment counts measure intended scope and can overstate actual deployment.",
+    "check": {
+      "q": "Intune reports 42 successful installations, five pending and three failed across 50 assigned devices. What share of devices still lacks confirmed success?",
+      "options": [
+        "84%",
+        "16%",
+        "6%"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This is the success rate, the complement of the requested share.",
+        "Eight devices are pending or failed. Eight divided by 50 gives 16%.",
+        "This counts failures alone and excludes pending devices."
+      ],
+      "kind": "application",
+      "explanation": "Eight devices are pending or failed. Eight divided by 50 gives 16%."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "FPHinnbo80g",
+      "title": "Memory Alignment and Locality: Why Data Layout Matters",
+      "channel": "TomJNET",
+      "why": "Mark the boundaries of consecutive aligned words."
+    },
+    "connections": {
+      "advanced-v07-aligned-memory-access": "For an eight-byte boundary, compare the block containing the first byte with the block containing the last."
+    },
+    "problem": "A device uses eight-byte blocks. How many blocks contain a four-byte word starting at byte 6? What if it starts at 8?",
+    "solution": "Bytes 6 through 9 span blocks 0 and 1. Bytes 8 through 11 all fit in block 1. That is two blocks versus one.",
+    "pitfall": "A four-byte value can cross a boundary even when the block is twice as large.",
+    "check": {
+      "q": "Which four-byte read stays within a single aligned 8-byte block?",
+      "options": [
+        "Start at 12",
+        "Start at 7",
+        "Start at 14"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Bytes 12 through 15 fit in the block starting at 8.",
+        "Byte 8 begins the next block.",
+        "The last two bytes start at 16, in the next block."
+      ],
+      "kind": "application",
+      "explanation": "Bytes 12 through 15 fit in the block starting at 8."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "RMR75VzYoos",
+      "title": "Race Conditions in Java Multithreading",
+      "channel": "Jakob Jenkov",
+      "why": "Trace a read, an increment and a write as separate steps."
+    },
+    "connections": {
+      "advanced-v07-atomic-read-modify-write": "The indivisible part must include the read, the arithmetic and the write if every increment is to count.",
+      "advanced-v05-thread-synchronization": "Giving each worker its own partial sum removes contention during counting, but the final combination still needs coordination.",
+      "advanced-v05-critical-sections": "A critical section must enclose every step that relies on an unchanged shared value.",
+      "advanced-v05-data-races": "Accesses to one memory location can conflict when at least one worker writes without the required synchronization.",
+      "advanced-v05-locks": "All writers must follow the same locking discipline for a shared counter to be protected.",
+      "advanced-race-condition": "Two individually valid updates can combine incorrectly if both use a stale value of the same counter."
+    },
+    "problem": "Two workers each increment a counter once. Both read 12 before either writes. What final values do these ordinary steps and atomic increments produce in a simple interleaving model?",
+    "solution": "Both ordinary updates compute 13 and store 13. Two atomic increments act as two distinct updates and leave 14.",
+    "pitfall": "A thread-safe individual read does not make the whole update atomic.",
+    "check": {
+      "q": "Three concurrent workers add one each to 20. Which design guarantees 23 in this simple counter model?",
+      "options": [
+        "Atomic reads followed by separate stores",
+        "One lock per worker",
+        "Three atomic increments"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Several reads may see the same old value.",
+        "Different locks fail to exclude other writers.",
+        "Each operation updates the current count indivisibly."
+      ],
+      "kind": "application",
+      "explanation": "Each operation updates the current count indivisibly."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "XrSgsJ-28Do",
+      "title": "Binary Number System: Counting in Binary Number System | Binary to Decimal Conversion",
+      "channel": "ALL ABOUT ELECTRONICS",
+      "why": "Follow the place value as each bit moves left."
+    },
+    "connections": {
+      "advanced-binary": "Moving a set bit one place left doubles its contribution to an unsigned number."
+    },
+    "problem": "A five-bit unsigned meter displays 10110. What value is shown, and what if the last bit is turned on?",
+    "solution": "The weights are 16, 8, 4, 2 and 1. The lit positions total 16 + 4 + 2 = 22. Setting the last bit adds 1 to give 23.",
+    "pitfall": "Count the rightmost place as 1, even when it currently contains a zero.",
+    "check": {
+      "q": "An unsigned value 0101 is shifted left once within four bits. What decimal value results?",
+      "options": [
+        "5",
+        "10",
+        "6"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The set bits now occupy higher positions.",
+        "1010 uses weights eight and two.",
+        "Adding one would give six. A shift changes place value."
+      ],
+      "kind": "application",
+      "explanation": "1010 uses weights eight and two."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "qAlDXN_DbC0",
+      "title": "Introduction to Logic Gates | Truth tables | Boolean Algebra  | NOT Gate | OR Gate |  AND Gate",
+      "channel": "Prof MAD",
+      "why": "Translate a truth table into a decision about two inputs."
+    },
+    "connections": {
+      "advanced-boolean-logic": "The input combination 11 separates OR from XOR even when every other row agrees.",
+      "advanced-v05-combinational-logic": "A circuit that depends only on current button positions needs no remembered state."
+    },
+    "problem": "An indicator lights when exactly one of two buttons is down. Which of 00, 01, 10 and 11 light it? Which gate matches?",
+    "solution": "Only 01 and 10 have one asserted input. Those are the two true rows of exclusive OR.",
+    "pitfall": "Ordinary OR also accepts 11, which violates the requirement.",
+    "check": {
+      "q": "A light should turn on when at least one switch is on, including when both are on. Choose the gate.",
+      "options": [
+        "OR",
+        "XOR",
+        "AND"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "All input pairs except 00 qualify.",
+        "This leaves the light off when both switches are on.",
+        "This misses the two cases with only one switch on."
+      ],
+      "kind": "application",
+      "explanation": "All input pairs except 00 qualify."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nczJ58WvtYo",
+      "title": "How Branch Prediction Works in CPUs - Computerphile",
+      "channel": "Computerphile",
+      "why": "Compare what the predictor guessed with the actual path."
+    },
+    "connections": {
+      "advanced-v07-branch-misprediction": "The cost of a bad guess depends on how much younger work must be discarded.",
+      "advanced-v07-branch-prediction": "A table of predictions is easier to audit if each row records the state before the branch executes.",
+      "advanced-v06-branch-prediction-purpose": "Fetch can run ahead while the actual branch condition is still being computed.",
+      "advanced-branch-prediction": "An alternating branch can defeat a predictor that simply repeats its last observed outcome.",
+      "advanced-v05-branch-target-prediction": "A taken prediction also needs a destination address before fetching can continue on that path.",
+      "advanced-v07-lab-train-a-one-bit-branch-predictor": "Record the outcome after each prediction so a single reversal can explain the next wrong guess."
+    },
+    "problem": "A one-bit predictor starts at taken and copies each actual outcome. For taken, taken, fall through, taken, how many guesses fail? Each miss costs four cycles.",
+    "solution": "It guesses taken three times, then fall through. The last two guesses are wrong. Two misses add eight cycles under the stated penalty.",
+    "pitfall": "The final taken branch misses because the previous outcome changed the state.",
+    "check": {
+      "q": "A one-bit predictor starts at not taken. It sees taken, taken, taken. How many misses occur?",
+      "options": [
+        "0",
+        "3",
+        "1"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The initial guess is opposite to the first outcome.",
+        "The state updates after the first branch.",
+        "Only the first prediction uses the initial state."
+      ],
+      "kind": "application",
+      "explanation": "Only the first prediction uses the initial state."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "KhAh6thw_TI",
+      "title": "Set Associative Mapping",
+      "channel": "Neso Academy",
+      "why": "Identify the set index before choosing a cache victim."
+    },
+    "connections": {
+      "advanced-v07-cache-associativity": "Count the places available within one set before comparing the working set with total cache space.",
+      "advanced-v07-cache-conflict-miss": "Two frequently used blocks can evict each other while unrelated cache sets sit empty.",
+      "advanced-cache-associativity": "The number of ways sets how many competing blocks can coexist at one index.",
+      "advanced-v05-lab-map-addresses-to-cache-sets": "Taking the block number modulo the set count identifies which addresses compete in this simple cache."
+    },
+    "problem": "Block numbers map to four sets by remainder. Starting empty, read 1, 5, 1. Compare a one-way and a two-way cache.",
+    "solution": "Both blocks map to set 1. With one way they evict each other for three misses. With two ways the final read hits, for two misses and one hit.",
+    "pitfall": "Empty slots in other sets cannot hold a block assigned to set 1.",
+    "check": {
+      "q": "Four sets use block number modulo four. Which pair must compete in one direct-mapped slot?",
+      "options": [
+        "4 and 6",
+        "2 and 10",
+        "2 and 5"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "These select sets zero and two.",
+        "Both leave remainder two.",
+        "Their indices are two and one."
+      ],
+      "kind": "application",
+      "explanation": "Both leave remainder two."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "zF4VMombo7U",
+      "title": "How Cache Works Inside a CPU",
+      "channel": "BitLemon",
+      "why": "Count how many useful bytes arrive on each fill."
+    },
+    "connections": {
+      "advanced-v07-cache-capacity-miss": "A workload larger than the whole cache can still miss even if every block can use any slot.",
+      "advanced-v07-cache-hit": "A read at a new byte offset can hit if a recent fill already brought in that line.",
+      "advanced-v07-cache-line": "The offset of a byte within its line tells you how far the current fill extends.",
+      "advanced-v07-cache-miss": "A miss can fetch much more data than the few bytes requested by one instruction.",
+      "advanced-v05-cache-lines": "A second request within an already resident line may need no additional line fill."
+    },
+    "problem": "A cold cache fetches aligned 64-byte lines. Read four bytes at each of offsets 0, 4, 60 and 64 from an aligned base. Assume no evictions or prefetch. How many fills occur?",
+    "solution": "The first read fills bytes 0 to 63. The next two hit. Byte 64 begins another line, so two fills deliver 128 bytes for 16 bytes read.",
+    "pitfall": "A first visit to a line causes a compulsory miss. To demonstrate a capacity miss, revisit a line after a working set larger than the cache has displaced it, even with full associativity.",
+    "check": {
+      "q": "A cold aligned 32-byte cache line is filled for byte 33. Which later access hits that line without eviction?",
+      "options": [
+        "Byte 63",
+        "Byte 31",
+        "Byte 64"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The line extends from 32 through 63.",
+        "This byte ends the preceding line.",
+        "This byte starts the following line."
+      ],
+      "kind": "application",
+      "explanation": "The line extends from 32 through 63."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "S3kg_zCz_PA",
+      "title": "Multicore Memory Caching Issues - Cache Coherency",
+      "channel": "cscsch",
+      "why": "Watch the unit on which cores exchange ownership."
+    },
+    "connections": {
+      "advanced-cache-coherence": "Moving a writable line between cores can cost time even when both processors have ample cache space.",
+      "advanced-v06-false-sharing": "A shared line containing two independent counters can bounce between writers even without a shared variable."
+    },
+    "problem": "Two cores write different eight-byte counters at offsets 0 and 8 of one aligned 64-byte line. What layout change would test whether coherence traffic is slowing them down?",
+    "solution": "Move the second counter to byte 64 so the writes touch separate lines. Repeat the same workload on the same cores and compare time and coherence events.",
+    "pitfall": "Distinct variables can share a coherence line. Padding also changes the footprint, so inspect the counters before drawing a conclusion.",
+    "check": {
+      "q": "Two separately written counters share a cache line. Which comparison best isolates false sharing?",
+      "options": [
+        "One worker and half as many updates",
+        "Larger counters at the same offsets",
+        "Same work, different lines"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Both parallelism and work changed.",
+        "Growing the type need not separate the writes into different lines.",
+        "Separating the counters tests the coherence effect directly."
+      ],
+      "kind": "application",
+      "explanation": "Separating the counters tests the coherence effect directly."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3ypEVCYmmDw",
+      "title": "Episode 4.1 - SIMD Parallelism and Intrinsics",
+      "channel": "Vadim Karpusenko",
+      "why": "Count the elements in one instruction and identify the tail."
+    },
+    "connections": {
+      "advanced-v07-data-level-parallelism": "Repeating the same arithmetic on independent pixels creates an opportunity to process several at once.",
+      "advanced-v06-simd-data-parallelism": "Packing eight independent samples into one vector reduces instruction count for the regular part of a loop.",
+      "advanced-v05-simd-instruction-sets": "Check both supported vector width and element type before choosing a vector implementation.",
+      "advanced-v07-simd-instructions": "A masked final instruction can leave lanes unused while avoiding an out-of-range access.",
+      "advanced-v07-vector-register": "A 256-bit register holds twice as many 32-bit elements as 64-bit elements.",
+      "advanced-vectorization": "The tail of a loop can require separate treatment when the iteration count is not divisible by the vector width."
+    },
+    "problem": "A 256-bit operation handles 32-bit elements. How many full operations and leftover elements does a 19-element input require?",
+    "solution": "Each vector has 256 ÷ 32 = 8 lanes. Two full groups cover 16 elements. The last three require a masked group or scalar cleanup.",
+    "pitfall": "An eight-lane operation does not promise an eightfold speedup.",
+    "check": {
+      "q": "A 128-bit vector holds 16-bit elements. How many complete vectors fit into 25 elements?",
+      "options": [
+        "8",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Eight is the lane count for one group.",
+        "Eight per vector gives three full groups plus one element.",
+        "Four groups cover the input only if the last group is partial."
+      ],
+      "kind": "application",
+      "explanation": "Eight per vector gives three full groups plus one element."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rnGVincwk30",
+      "title": "Operating System #14 What is an Interrupt? Types of Interrupts",
+      "channel": "Xoviabcs",
+      "why": "Identify whether control changes because of the current instruction or an external event."
+    },
+    "connections": {
+      "advanced-v05-exceptions-and-interrupts": "A timer event can arrive between instructions, while a synchronous fault points back to a particular operation.",
+      "advanced-v06-processor-privilege-and-traps": "Trap entry transfers control to a specific handler with state that explains why execution stopped.",
+      "advanced-v07-trap-and-exception": "A synchronous exception can be attributed to the instruction that triggered it, which guides recovery."
+    },
+    "problem": "The next two kernel entries are a timer notification and a fault on a load from an unmapped page. Which entry needs the specific instruction address to explain its cause?",
+    "solution": "The fault is tied to the load, so inspect the saved instruction and faulting address. The timer can arrive between unrelated instructions.",
+    "pitfall": "Seeing the interrupted instruction near the timer event does not mean it caused that event.",
+    "check": {
+      "q": "Which event is synchronous with executing a specific instruction?",
+      "options": [
+        "An incoming device notification",
+        "A fault during a memory load",
+        "An external timer tick"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The device can signal between unrelated operations.",
+        "The instruction and its operand cause the fault.",
+        "The timer runs independently of the instruction."
+      ],
+      "kind": "application",
+      "explanation": "The instruction and its operand cause the fault."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "BeCK3sFBx_E",
+      "title": "Fetch-Decode-Execute Cycle | LearnLearn",
+      "channel": "Learn Learn Scratch Tutorials",
+      "why": "Track where the next instruction comes from and where its result goes."
+    },
+    "connections": {
+      "advanced-v07-general-purpose-registers": "A register holding a running total changes only when an instruction writes a new value there.",
+      "advanced-v07-program-counter": "A taken jump changes the next address independently of the arithmetic result held in a register.",
+      "advanced-registers": "The width of a register affects how a narrower loaded value is represented in it.",
+      "advanced-cpu-cycle": "Track the current instruction address separately from the next address selected after execution."
+    },
+    "problem": "A toy CPU starts with PC 100 and register R = 7. Fixed four-byte instructions add 2 to R, then jump unconditionally to 200. What state follows the jump?",
+    "solution": "After addition R is 9 and PC is 104. The jump sets PC to 200. R remains 9.",
+    "pitfall": "A jump replaces the sequential next address of 108.",
+    "check": {
+      "q": "A toy CPU with four-byte instructions executes two ordinary instructions from PC 48. Where is the next fetch?",
+      "options": [
+        "56",
+        "50",
+        "52"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The PC advances by eight bytes.",
+        "This counts instructions as single bytes.",
+        "Only one instruction has been accounted for."
+      ],
+      "kind": "application",
+      "explanation": "The PC advances by eight bytes."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Y6sZtk0EQKo",
+      "title": "Threads, Multithreading & Parallelism in Operating Systems Explained | OS Basics Ep. 4",
+      "channel": "KnowledgeCatch",
+      "why": "Notice which resources threads share and which state each one keeps."
+    },
+    "connections": {
+      "advanced-v07-hardware-multithreading": "Hardware can keep more than one thread context ready to use a core’s execution resources.",
+      "advanced-v07-thread-level-parallelism": "Two independent threads can make progress together even when each thread has its own serial dependency chain.",
+      "advanced-process-thread": "Threads share process resources but retain separate execution state, including their register values."
+    },
+    "problem": "Two threads in a process use one heap buffer and each has its own local sum. Which values need coordination if both threads write the same buffer slot?",
+    "solution": "The slot is shared, so assign a single writer or synchronize the update. Independent local sums can stay private until the results are combined.",
+    "pitfall": "Separate stacks do not give threads separate copies of an object they both reference.",
+    "check": {
+      "q": "Two threads share a process. Which change usually affects both?",
+      "options": [
+        "Changing one thread’s local register",
+        "Advancing one thread’s stack pointer",
+        "A write to their shared heap object"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Register state is saved per thread.",
+        "Each thread normally uses its own stack.",
+        "Both can refer to the same object in the shared address space."
+      ],
+      "kind": "application",
+      "explanation": "Both can refer to the same object in the shared address space."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Udxg3YqXvLU",
+      "title": "Instruction Set Architecture | x86 Instruction Set Architecture | ISA vs. Microarchitecture",
+      "channel": "Tech Instance",
+      "why": "Separate behavior required by the program from choices made by the chip designer."
+    },
+    "connections": {
+      "advanced-isa-microarchitecture": "One implementation may pipeline an operation that another executes in a single long stage.",
+      "advanced-v07-instruction-set-architecture": "A compiler can target a defined instruction repertoire without knowing every detail of the eventual processor."
+    },
+    "problem": "Two CPUs implement the same required ISA features. One has a deeper pipeline. Must a defined integer addition give a different answer or finish in the same number of cycles?",
+    "solution": "Both must produce the specified architectural result for the same inputs. Internal stages and latency can differ, so timing requires a measurement.",
+    "pitfall": "An instruction set specifies behavior without fixing a single hardware implementation.",
+    "check": {
+      "q": "Which property can change between CPUs implementing the same ISA without recompiling a supported program?",
+      "options": [
+        "The encoding of an instruction used by the binary",
+        "Pipeline depth",
+        "The meaning of a defined add instruction"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The same instruction bytes must still decode correctly.",
+        "Pipeline organization is an implementation choice.",
+        "Changing its specified effect would change the contract."
+      ],
+      "kind": "application",
+      "explanation": "Pipeline organization is an implementation choice."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "EzEKGlO9w4Y",
+      "title": "Out-of-Order Execution (Tomasulo's Algorithm)",
+      "channel": "BitLemon",
+      "why": "Compare the point a result is computed with the point it becomes architectural state."
+    },
+    "connections": {
+      "advanced-v06-in-order-retirement": "An older unfinished instruction can delay retirement even when younger instructions have their results ready.",
+      "advanced-out-of-order": "A ready second instruction can use an idle execution unit while the first waits for memory.",
+      "advanced-v05-register-renaming": "Giving successive writes separate physical destinations can remove a false dependency without changing register names in the program.",
+      "advanced-v07-retirement": "Retirement establishes which results the program may observe as completed.",
+      "advanced-v05-retirement-and-precise-state": "At a precise exception, younger computations must not appear as completed updates in the architectural state."
+    },
+    "problem": "In program order A, B, C, instruction B finishes first, C second and A last. A faults. Can the younger register writes retire on a machine with precise exceptions?",
+    "solution": "No. Retirement waits for A, the oldest instruction. The fault is reported with older state intact and the younger speculative writes discarded.",
+    "pitfall": "A result available for internal forwarding may still be absent from the committed state.",
+    "check": {
+      "q": "A long-latency load is oldest in a precise, in-order-retiring core. A younger independent add finishes first. What happens?",
+      "options": [
+        "The add can wait to retire",
+        "The add must retire first",
+        "The load must be discarded"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "It can complete internally before architectural commitment.",
+        "Retirement follows program order here.",
+        "The add finishing early is no reason to cancel the load."
+      ],
+      "kind": "application",
+      "explanation": "It can complete internally before architectural commitment."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "QqHS2cElToU",
+      "title": "[CS61C FA20] Lecture 11.4 - RISC-V Instruction Formats I: Loads",
+      "channel": "CS 61C Departmental",
+      "why": "Look for the operands that form an effective address."
+    },
+    "connections": {
+      "advanced-v07-instruction-decode": "The decoder interprets which bits name registers and which represent the offset for a load.",
+      "advanced-v05-instruction-encoding": "An immediate can be split across instruction fields, so use the specified encoding when extracting it.",
+      "advanced-v07-load-store-architecture": "A load brings a value into a register before a separate arithmetic instruction operates on it."
+    },
+    "problem": "A RISC-V load reads a word using a base register containing 4096 and an offset of 12 bytes. What address is accessed? What does the destination receive?",
+    "solution": "The effective address is 4108. A successful word load gets the four bytes starting there and applies the instruction’s extension rule to the result.",
+    "pitfall": "The destination receives the loaded value. The address merely selects the bytes.",
+    "check": {
+      "q": "A load uses base 1000 and a signed byte offset of −8. What is its effective address?",
+      "options": [
+        "1008",
+        "968",
+        "992"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This treats the offset as positive.",
+        "The given byte offset needs no extra word scaling.",
+        "Adding negative eight subtracts eight bytes."
+      ],
+      "kind": "application",
+      "explanation": "Adding negative eight subtracts eight bytes."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "IK9OVbj_Ir0",
+      "title": "21.2.1 Instruction-level Parallelism",
+      "channel": "MIT OpenCourseWare",
+      "why": "Draw arrows only between instructions that actually depend on one another."
+    },
+    "connections": {
+      "advanced-v05-instruction-level-parallelism": "Two calculations with no shared dependency can overlap even within a single thread.",
+      "advanced-superscalar": "Multiple execution slots help only when enough independent instructions are ready at the same time."
+    },
+    "problem": "A and B take one cycle each and are independent. C uses both results and takes another cycle. What is the best possible time on a two-issue machine with sufficient resources?",
+    "solution": "A and B can issue together in cycle 1. C follows in cycle 2. A one-issue version needs at least three cycles.",
+    "pitfall": "Two available issue slots cannot eliminate a true data dependency.",
+    "check": {
+      "q": "One-cycle A feeds B, which feeds C. How soon can all three finish with unlimited issue width and no overlap across dependencies?",
+      "options": [
+        "2 cycles",
+        "3 cycles",
+        "1 cycle"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "C still needs the result of B.",
+        "The three dependent stages form a serial chain.",
+        "Only independent operations could all start together."
+      ],
+      "kind": "application",
+      "explanation": "The three dependent stages form a serial chain."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "RxjWvf1Gbqs",
+      "title": "Pipelining in Computer Architecture: Instruction Pipelines & Hazards Explained!",
+      "channel": "CodeLucky",
+      "why": "See which stage needs the value and when the producer delivers it."
+    },
+    "connections": {
+      "advanced-v05-lab-step-through-a-pipeline-hazard": "Mark the cycle when a dependent instruction first needs its input, then compare it with the producing stage.",
+      "advanced-v07-pipeline-control-hazard": "Fetching from an unresolved path can add empty cycles if the chosen direction proves wrong.",
+      "advanced-v07-pipeline-data-hazard": "A consumer can stall even with unused execution units if its operand is unavailable.",
+      "advanced-v07-pipeline-stall": "In a timing diagram, count each extra issue delay once before computing the new average.",
+      "advanced-v07-processor-pipeline": "Distinguish the delay to complete the first instruction from the spacing between later completions."
+    },
+    "problem": "A five-stage pipeline starts empty. Six instructions finish without stalls in ten cycles. One dependency adds two stall cycles. What is the new average cycles per instruction for this batch?",
+    "solution": "Ten plus two gives 12 cycles. Divide by six instructions to get 2 cycles per instruction including fill and drain.",
+    "pitfall": "A steady-state throughput of one instruction per cycle excludes startup and stalls.",
+    "check": {
+      "q": "A four-stage pipeline runs five instructions from empty with ideal overlap and one stall cycle. How many cycles are needed?",
+      "options": [
+        "9",
+        "6",
+        "21"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Four for the first, four for the rest and one stall.",
+        "This excludes filling the pipeline.",
+        "This treats all the stages as non-overlapping."
+      ],
+      "kind": "application",
+      "explanation": "Four for the first, four for the rest and one stall."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "qIQNh1WGXLo",
+      "title": "Little Endian vs Big Endian | Byte Ordering | Endianness",
+      "channel": "Engineering Funda",
+      "why": "Map significance onto increasing byte addresses."
+    },
+    "connections": {
+      "advanced-v07-little-endian-byte-order": "The byte at the lowest address tells you which end of the word is stored there."
+    },
+    "problem": "The 32-bit value 0x12345678 is stored at address 100 on a little-endian machine. Which bytes occupy addresses 100 and 103?",
+    "solution": "The low byte 0x78 is first. Increasing addresses hold 78, 56, 34, 12 in hexadecimal, so address 103 contains 0x12.",
+    "pitfall": "Endianness changes byte order, while the bits within each byte keep their significance.",
+    "check": {
+      "q": "Two adjacent bytes at increasing addresses are 0x34 then 0x12. What unsigned little-endian word do they form?",
+      "options": [
+        "0x3412",
+        "0x0034",
+        "0x1234"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This assigns the first byte the high position.",
+        "This ignores the second byte.",
+        "The lower address holds the low byte."
+      ],
+      "kind": "application",
+      "explanation": "The lower address holds the low byte."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "fWXFOhldhPs",
+      "title": "Memory Bandwidth vs Latency: What Matters More? ⚡🌊",
+      "channel": "CodeLucky",
+      "why": "Distinguish waiting for the first byte from moving a long stream."
+    },
+    "connections": {
+      "advanced-v07-memory-bandwidth": "Doubling the number of useful bytes per second cuts the streaming term of transfer time in half.",
+      "advanced-v07-memory-latency": "A sequence of dependent reads pays for waiting on each previous result.",
+      "advanced-v05-memory-bandwidth-saturation": "Once a memory channel is saturated, adding workers can divide the available bandwidth among more requesters."
+    },
+    "problem": "Assume 100 ns startup and 20 bytes/ns thereafter. Compare one 2,000-byte transfer with two sequential 1,000-byte transfers, each paying startup.",
+    "solution": "The large transfer takes 100 + 100 = 200 ns. Each smaller transfer takes 100 + 50 = 150 ns, or 300 ns together.",
+    "pitfall": "Dividing total bytes by bandwidth misses repeated startup costs.",
+    "check": {
+      "q": "A link has 50 ns startup and moves 10 bytes/ns. What is the total for one 500-byte request?",
+      "options": [
+        "50 ns",
+        "550 ns",
+        "100 ns"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This counts just one of the two time components.",
+        "The payload is in bytes and must first be divided by the rate.",
+        "Startup takes 50 ns and transfer takes another 50."
+      ],
+      "kind": "application",
+      "explanation": "Startup takes 50 ns and transfer takes another 50."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "emYmQQZXRT8",
+      "title": "Advanced Topics: Software Memory Barriers",
+      "channel": "Nick",
+      "why": "Find the ordering relationship between publishing a flag and reading the data."
+    },
+    "connections": {
+      "advanced-v07-memory-fence": "A fence constrains the order of particular memory operations under the chosen memory model.",
+      "advanced-v05-memory-fences": "Ordering the publication of a ready flag matters when another worker depends on earlier writes.",
+      "advanced-v06-memory-ordering-fences": "A fence must participate in the synchronization pattern required by the language and hardware model.",
+      "advanced-memory-ordering": "A newly observed flag must carry the correct synchronization relationship before dependent data can be trusted."
+    },
+    "problem": "A producer fills a buffer, then publishes a ready flag. A consumer sees ready. Under a release/acquire model, which events must pair before the consumer can rely on the data?",
+    "solution": "The producer publishes with a release store. An acquire load reading that publication orders the earlier buffer writes before the consumer’s later reads, assuming no competing modification.",
+    "pitfall": "A delay or an ordinary flag check alone provides no such synchronization guarantee.",
+    "check": {
+      "q": "Which event pair establishes the intended publication order for a buffer in the stated release/acquire model?",
+      "options": [
+        "A fixed wait before reading",
+        "An acquire load that observes the release store",
+        "Two unrelated ordinary reads"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Elapsed time alone cannot supply the synchronization guarantee.",
+        "The reader can rely on the writes sequenced before that publication.",
+        "These do not establish a publication relationship."
+      ],
+      "kind": "application",
+      "explanation": "The reader can rely on the writes sequenced before that publication."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "o_WXTRS2qTY",
+      "title": "Architecture All Access: Modern CPU Architecture 2 - Microarchitecture Deep Dive | Intel Technology",
+      "channel": "Intel Technology",
+      "why": "Count front-end instructions separately from internal operations."
+    },
+    "connections": {
+      "advanced-v07-micro-operations": "An instruction combining an address calculation and a data operation may require several internal steps.",
+      "advanced-v05-micro-ops": "The micro-operation count for a code fragment can change when the processor generation changes."
+    },
+    "problem": "In a toy decoder, two instructions each produce one micro-operation and a third produces three. How many instructions and micro-operations enter the two counts?",
+    "solution": "There are three architectural instructions and 1 + 1 + 3 = 5 internal operations. This decomposition belongs to the stated decoder.",
+    "pitfall": "The same instruction can decode differently on a different processor.",
+    "check": {
+      "q": "A decoder emits 2, 1 and 4 internal operations for three instructions. Which pair of totals is correct?",
+      "options": [
+        "3 instructions and 7 internal operations",
+        "7 instructions and 3 internal operations",
+        "3 instructions and 4 internal operations"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Count original instructions separately from their expansion.",
+        "The two layers have been reversed.",
+        "The largest single expansion is not the total."
+      ],
+      "kind": "application",
+      "explanation": "Count original instructions separately from their expansion."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "65IjjsBKCx8",
+      "title": "Perf Explained: Linux Performance Profiling, Hardware Counters & Flame Graphs",
+      "channel": "NovatronIT",
+      "why": "Look at what a performance counter counts and its measurement interval."
+    },
+    "connections": {
+      "advanced-v05-performance-monitoring-counters": "A useful comparison records both the event count and the work accomplished in that interval."
+    },
+    "problem": "A run records 600 million retired instructions and 300 million cycles. A second uses 540 million instructions and 360 million cycles. Which has higher IPC?",
+    "solution": "The first achieves 600 ÷ 300 = 2 instructions per cycle. The second achieves 540 ÷ 360 = 1.5. Compare wall time as well before choosing the faster run.",
+    "pitfall": "Instruction counts alone omit the number of cycles and their duration.",
+    "check": {
+      "q": "A job retires 800 million instructions in 400 million cycles. Which measurement is 0.5?",
+      "options": [
+        "Instructions per cycle",
+        "Elapsed time in seconds",
+        "Cycles per instruction"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The reciprocal is 2.",
+        "This requires timing information such as the effective clock rate.",
+        "400 divided by 800 is 0.5."
+      ],
+      "kind": "application",
+      "explanation": "400 divided by 800 is 0.5."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "FkIWDAtVIUM",
+      "title": "Linux Tutorial: How a Linux System Call Works",
+      "channel": "The Linux Foundation",
+      "why": "Identify the point at which execution crosses into the operating system."
+    },
+    "connections": {
+      "advanced-v05-privilege-levels": "Writing a file requires privileges the application requests through an operating-system interface.",
+      "advanced-v07-kernel-privilege": "A privileged kernel operation can run on behalf of an unprivileged application without granting the application kernel privileges.",
+      "advanced-v07-privilege-level": "A processor’s current mode determines which instructions and resources are available directly.",
+      "advanced-v05-system-calls": "A system call provides a defined entry point where the kernel can check a requested operation.",
+      "advanced-v05-user-mode-and-kernel-mode": "Ordinary arithmetic remains in user mode even when a later service request must enter the kernel."
+    },
+    "problem": "A program adds two local numbers and then asks the OS to write a file. Which operation normally crosses a privilege boundary?",
+    "solution": "The addition executes in user mode. A write system call transfers control to the kernel to validate the request and perform or queue the operation.",
+    "pitfall": "A library call may buffer output, so one application print does not necessarily mean one system call.",
+    "check": {
+      "q": "Which operation normally requires an operating-system service?",
+      "options": [
+        "Comparing two local numbers",
+        "Creating a new file on disk",
+        "Adding two register values"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A comparison typically uses ordinary CPU instructions.",
+        "The kernel manages access to the filesystem.",
+        "Ordinary integer arithmetic runs directly in user mode."
+      ],
+      "kind": "application",
+      "explanation": "The kernel manages access to the filesystem."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "CRl7pMgIRps",
+      "title": "M2: RISC-V ISA Layers | Microcontroller, Processor & SoC Architecture Explained",
+      "channel": "Maven Silicon",
+      "why": "Identify the base ISA and the extra capability being requested."
+    },
+    "connections": {
+      "advanced-v05-risc-v-base-isa": "Check the base instruction set before adding requirements for optional arithmetic extensions.",
+      "advanced-v06-risc-v-standard-extensions": "A binary using hardware multiplication can impose a requirement beyond the base integer instruction set.",
+      "advanced-riscv-isa": "Two RISC-V machines can support different sets of instructions while agreeing on their common base."
+    },
+    "problem": "A binary requires RV32IM. The target implements only RV32I. Can every required instruction run natively?",
+    "solution": "The I base alone omits the M extension for integer multiplication and division. Rebuild for the available target or use an implementation that provides the required extension.",
+    "pitfall": "The shared RV32 prefix only establishes part of the compatibility requirement.",
+    "check": {
+      "q": "A target has RV32IM and a program uses only RV32I instructions. Assuming compatible execution environments, is the instruction requirement met?",
+      "options": [
+        "Yes, the base is present",
+        "No, M replaces the integer base",
+        "Only if the program uses multiplication"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The extra M capability leaves the base instructions available.",
+        "M extends the base.",
+        "Programs need not use every available extension."
+      ],
+      "kind": "application",
+      "explanation": "The extra M capability leaves the base instructions available."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "AWJmD1ojYNc",
+      "title": "A Chip Designer’s Perspective of RISC-V Traps | #mavensilicon  | #riscv",
+      "channel": "Maven Silicon",
+      "why": "Follow a delegated RISC-V exception from the user instruction to the supervisor’s saved state."
+    },
+    "connections": {
+      "advanced-v05-risc-v-privileged-architecture": "The destination of a trap depends on the current mode, cause and configured delegation."
+    },
+    "problem": "A RISC-V user program executes a 4-byte ECALL at address 0x1200. The exception is delegated to supervisor mode. The service completes successfully and must resume at the next instruction. What value does the handler put in sepc before returning?",
+    "solution": "On trap entry, sepc records the address of the ECALL itself, 0x1200. After completing the request the supervisor advances that saved address by 4 bytes, setting sepc to 0x1204.",
+    "pitfall": "Returning to the unmodified saved address would execute the same ECALL again. Other exceptions may require retrying the original instruction.",
+    "check": {
+      "q": "A trap has already entered supervisor mode. The handler knows the saved instruction address but needs to distinguish the type of exception. Which RISC-V register supplies that information?",
+      "options": [
+        "sepc",
+        "scause",
+        "stvec"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "sepc identifies the saved instruction address, which the handler already has.",
+        "scause records the reason for the supervisor trap, including the exception code.",
+        "stvec provides the supervisor trap vector configuration that directs execution to a handler."
+      ],
+      "kind": "application",
+      "explanation": "scause records the reason for the supervisor trap, including the exception code."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-ox8iJmbp0c",
+      "title": "2023 LLVM Dev Mtg - Vector codegen in the RISC-V backend",
+      "channel": "LLVM",
+      "why": "Track the active vector length across the final iteration."
+    },
+    "connections": {
+      "advanced-v05-risc-v-vector-extension": "A vector loop can use its actual processed length to advance the pointer safely on the final pass."
+    },
+    "problem": "A vector loop has 19 elements. Each pass takes the smaller of 8 and the remaining count. Which active lengths are used?",
+    "solution": "The loop processes 8, then 8, then 3 elements. It advances by each actual length, reaching 19 exactly.",
+    "pitfall": "Hard-coding the widest possible length for the tail can touch data beyond the input.",
+    "check": {
+      "q": "With at most six elements processed per pass, a loop takes as many as possible from 17. What is its final active length?",
+      "options": [
+        "2",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Two is the number of complete six-element passes.",
+        "Two full passes leave five elements.",
+        "A full last pass would process one extra position."
+      ],
+      "kind": "application",
+      "explanation": "Two full passes leave five elements."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2l5HIEslcnc",
+      "title": "Digital Electronics - Flip-flops - Registers and Latches",
+      "channel": "Penguin Tutor",
+      "why": "Notice the difference between a signal changing and state being captured."
+    },
+    "connections": {
+      "advanced-v05-sequential-logic": "A stored bit lets a circuit’s output depend on an earlier input as well as the current signals."
+    },
+    "problem": "A rising-edge D flip-flop starts at 0. D is stable at 1 for the first rising edge and changes to 0 halfway to the next edge. What is Q just before the second edge?",
+    "solution": "The first edge captures 1. Q holds that value between edges, so it is still 1 just before the next edge. The next edge captures 0.",
+    "pitfall": "A flip-flop does not continuously copy its input.",
+    "check": {
+      "q": "A rising-edge flip-flop holds 1. Its input falls well before the next rising edge. When does its output capture 0?",
+      "options": [
+        "At the next rising edge",
+        "Immediately on the input change",
+        "Only when the clock falls"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The input is stable at the sampling event.",
+        "That describes a transparent data path.",
+        "The specified trigger is a rising edge."
+      ],
+      "kind": "application",
+      "explanation": "The input is stable at the sampling event."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "UbDIoNY9E0w",
+      "title": "How CPU Branch Prediction Works",
+      "channel": "BitLemon",
+      "why": "Find the point where a prediction is checked against the branch result."
+    },
+    "connections": {
+      "advanced-v07-speculative-execution": "A processor can do useful early work without committing the result until the prediction is resolved."
+    },
+    "problem": "A CPU speculates down path A and computes a register result. The branch resolves to path B. Which register result may commit?",
+    "solution": "The wrong-path result is discarded. Only the instructions on the correct path can update committed architectural state in this example.",
+    "pitfall": "Computation and retirement are separate events. Counting speculative work as useful overstates throughput.",
+    "check": {
+      "q": "A speculative result is computed on a path later found incorrect. What must the machine prevent?",
+      "options": [
+        "Retirement of that wrong-path result",
+        "Any computation before branch resolution",
+        "A correct-path instruction from running again"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The visible state must follow the correct program path.",
+        "Early computation is the basis of speculation.",
+        "Recovery may need to fetch and execute the correct instructions."
+      ],
+      "kind": "application",
+      "explanation": "The visible state must follow the correct program path."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "wfVy85Dqiyc",
+      "title": "CPU Cache Write Policies (Write Through, Write Back, Write Allocate, No Write Allocate)",
+      "channel": "BitLemon",
+      "why": "Track when modified bytes actually leave a cache."
+    },
+    "connections": {
+      "advanced-v07-write-back-cache": "A dirty line represents newer data than the lower level until it is written back."
+    },
+    "problem": "A clean resident line receives three stores before eviction. Compare a write-back cache and a simple write-through cache without merging. Count lower-level writes.",
+    "solution": "Write-back marks the line dirty and writes it once on eviction. Write-through forwards each store, giving three writes. The transferred byte counts can differ.",
+    "pitfall": "A lower write count alone cannot establish lower traffic because one write may contain a whole line.",
+    "check": {
+      "q": "A clean line in a write-back cache is read repeatedly and then evicted unchanged. How many data writebacks does it require?",
+      "options": [
+        "One",
+        "One per read",
+        "Zero"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "An unchanged clean line can be discarded.",
+        "Reads do not dirty the line.",
+        "The lower-level copy is still current."
+      ],
+      "kind": "application",
+      "explanation": "The lower-level copy is still current."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "NukfoOfkGB0",
+      "title": "Raft Consensus Algorithm Explained: How Kubernetes and MongoDB Stay Consistent",
+      "channel": "Arpit Vaish",
+      "why": "Track the term number and count distinct votes."
+    },
+    "connections": {
+      "advanced-consensus": "Count votes only within the applicable term and voter configuration when judging an election.",
+      "advanced-leader-election": "A candidate can collect more votes than any rival and still fall short of a majority.",
+      "advanced-v05-raft-leaders": "A leader needs cooperation from other servers to commit new entries in a multi-server cluster.",
+      "advanced-v05-raft-terms": "Advancing the term separates a new election from votes already cast in an earlier one."
+    },
+    "problem": "A candidate in a five-server Raft cluster has its own vote and one other vote. How many more votes does it need in this term?",
+    "solution": "A majority is three, so one additional vote suffices. Votes from a previous term do not count toward this election.",
+    "pitfall": "The threshold uses the configured voters, even if a server is temporarily unreachable.",
+    "check": {
+      "q": "How many votes form a majority among six configured Raft voters?",
+      "options": [
+        "6",
+        "4",
+        "3"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Unanimity exceeds the required threshold.",
+        "A majority is strictly more than three.",
+        "Half could leave two disjoint groups."
+      ],
+      "kind": "application",
+      "explanation": "A majority is strictly more than three."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Fm8iUFM2iWU",
+      "title": "L17: Consistency Models in Distributed Systems",
+      "channel": "Distributed Systems Course",
+      "why": "Follow when a write is acknowledged and when another replica can return it."
+    },
+    "connections": {
+      "advanced-consistency-models": "A read shortly after an acknowledged write is a useful test of the promised consistency model.",
+      "advanced-v05-replication-tradeoffs": "Waiting for additional replicas can reduce the window of stale reads but add write latency.",
+      "advanced-replication": "A second copy becomes useful for current reads only after the relevant update reaches it."
+    },
+    "problem": "A primary confirms an update at noon. An asynchronous replica applies it five seconds later. A read goes to that replica two seconds after noon. What might the user see?",
+    "solution": "The replica can still return the previous value. For read-your-writes behavior, wait for the required version or route this read to a sufficiently current replica.",
+    "pitfall": "An acknowledgment on one server does not prove all replicas have caught up.",
+    "check": {
+      "q": "A replica is behind an acknowledged write. Which read choice directly addresses the user’s need to see that write?",
+      "options": [
+        "Wait for the replica to reach the required version",
+        "Pick the geographically closest replica",
+        "Retry immediately on the same lagging replica"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The version establishes that the update has been applied.",
+        "Distance gives no guarantee of freshness.",
+        "It may still have the earlier version."
+      ],
+      "kind": "application",
+      "explanation": "The version establishes that the update has been applied."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3J9lqpMjA2I",
+      "title": "CSE138 (Distributed Systems) L2: time and clocks, causality and happens-before, network models",
+      "channel": "Lindsey Kuper",
+      "why": "Draw arrows for local order and message delivery."
+    },
+    "connections": {
+      "advanced-v05-happens-before": "Sending a message precedes receiving it even if the machines disagree about wall-clock time.",
+      "advanced-v05-logical-clocks": "Advancing past both the local and incoming timestamps preserves message order across processes."
+    },
+    "problem": "A sender timestamps a message 7. The receiver’s logical clock is 4 just before receipt. With the Lamport rule max(local, message) + 1, what time does the receiver assign?",
+    "solution": "The maximum is 7. Incrementing it gives 8, which puts the receipt after the send.",
+    "pitfall": "A larger timestamp alone does not prove that two arbitrary events are causally related.",
+    "check": {
+      "q": "A Lamport clock reads 11 when a message stamped 6 arrives. What is the next clock value for that receive?",
+      "options": [
+        "7",
+        "17",
+        "12"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This would move the local clock backward.",
+        "Logical clocks use a maximum followed by an increment.",
+        "Advance one beyond the greater of 11 and 6."
+      ],
+      "kind": "application",
+      "explanation": "Advance one beyond the greater of 11 and 6."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "jQ1Y4SSQZss",
+      "title": "Let's Understand Quorum Properly in Distributed Systems: Explained with Real-World Examples",
+      "channel": "Better Dev with Anubhav",
+      "why": "Draw two smallest majorities and look at their shared members."
+    },
+    "connections": {
+      "advanced-quorum": "With an even number of voters, exactly half of the votes leaves room for a disjoint group of equal size.",
+      "advanced-v06-lab-explore-quorum-size": "Increasing a voter set from three to four raises the majority threshold from two to three."
+    },
+    "problem": "In a set of seven voters, what is the minimum overlap between any two groups of four?",
+    "solution": "The groups contain eight memberships but at most seven distinct voters. At least one voter belongs to both. Groups 1–4 and 4–7 attain that bound.",
+    "pitfall": "Overlap supplies a common participant. The voting protocol still has to prevent conflicting decisions.",
+    "check": {
+      "q": "In a group of nine, how many members must two six-member subsets have in common at minimum?",
+      "options": [
+        "6",
+        "3",
+        "1"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Full overlap is possible but not required.",
+        "The minimum overlap is 6 + 6 − 9.",
+        "That bound applies to two five-member majorities here."
+      ],
+      "kind": "application",
+      "explanation": "The minimum overlap is 6 + 6 − 9."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Ry2fIFIThP8",
+      "title": "The hardest problem in databases: consensus",
+      "channel": "Ben Dicken",
+      "why": "Distinguish a replicated entry from an entry that the leader can commit by counting replicas."
+    },
+    "connections": {
+      "advanced-v05-raft-commit-rule": "An older Raft entry can become committed indirectly when a qualifying newer entry commits.",
+      "advanced-v07-raft-log-matching-property": "Matching entries at the same index and term imply matching preceding log histories under Raft’s log rules.",
+      "advanced-v06-raft-log-replication": "A follower may append an entry before learning that the leader has committed it."
+    },
+    "problem": "A term-4 Raft leader sees a term-3 entry on three of five servers. Is that count alone enough to commit the old entry?",
+    "solution": "No. The leader uses the majority rule directly for a current-term entry. Committing such an entry also commits its preceding log prefix, including the older entry.",
+    "pitfall": "Applying the direct counting rule to an older term skips a crucial Raft condition.",
+    "check": {
+      "q": "In a stable five-voter Raft cluster, which entry can a leader commit directly by counting replicas?",
+      "options": [
+        "A current-term entry replicated on three voters",
+        "A current-term entry on two voters",
+        "An older uncommitted entry on three voters solely by its own count"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The entry is from the leader’s term and has majority support.",
+        "Two votes fall short of a majority.",
+        "Raft’s direct counting rule requires a current-term entry."
+      ],
+      "kind": "application",
+      "explanation": "The entry is from the leader’s term and has majority support."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "PRtg7KqVs4A",
+      "title": "CUDA Memory Coalescing Explained: Access Pattern Optimization for GPUs | Uplatz",
+      "channel": "Uplatz",
+      "why": "Mark the byte ranges touched by neighboring lanes."
+    },
+    "connections": {
+      "advanced-v06-cuda-memory-coalescing": "Group the addresses issued by a warp into memory sectors to estimate how much traffic a layout creates.",
+      "advanced-v07-cuda-coalesced-global-loads": "Contiguous lane addresses let one group of memory requests use fewer sectors.",
+      "advanced-v07-cuda-memory-transaction": "A single unaligned access pattern can require an extra transaction even if the payload is unchanged.",
+      "advanced-gpu-coalescing": "Compare the first and last byte requested by neighboring lanes with the sector boundaries.",
+      "advanced-v05-gpu-memory-coalescing": "Reordering a data layout can reduce transferred sectors without changing the requested values."
+    },
+    "problem": "Assume aligned 32-byte sectors. Eight adjacent lanes read four bytes each from consecutive words starting at byte 0. Compare reading one word every 32 bytes.",
+    "solution": "Consecutive words occupy bytes 0–31 in one sector. The strided reads touch eight sectors, although the requested payload is still 32 bytes.",
+    "pitfall": "Requested bytes and bytes moved by the memory system can differ.",
+    "check": {
+      "q": "Sixteen lanes each read a distinct four-byte word, spaced 32 bytes apart from an aligned base. How many 32-byte sectors are touched?",
+      "options": [
+        "2",
+        "64",
+        "16"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Two sectors would suffice for packed words.",
+        "This counts bytes requested, not sectors.",
+        "Each stride advances to another sector."
+      ],
+      "kind": "application",
+      "explanation": "Each stride advances to another sector."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "QQceTDjA4f4",
+      "title": "GTC 2022 - How CUDA Programming Works - Stephen Jones, CUDA Architect, NVIDIA",
+      "channel": "Coding Workflows",
+      "why": "Separate the host launch from the work done by GPU threads."
+    },
+    "connections": {
+      "advanced-cpu-vs-gpu": "A CPU can organize a launch while the GPU applies the same operation to thousands of elements.",
+      "advanced-cuda": "CUDA separates the code launching work from the device function executed by the participating threads.",
+      "advanced-v05-cuda-streaming-multiprocessors": "Each streaming multiprocessor schedules resident warps subject to its available registers and shared memory.",
+      "advanced-gpu-kernel": "A kernel is one device function instantiated across the launch, with each thread responsible for its own valid work."
+    },
+    "problem": "A vector of 10,000 elements is split into blocks of 256 threads, one element per thread. How many blocks are needed and what happens at the end?",
+    "solution": "Thirty-nine blocks cover 9,984 elements. A fortieth supplies the remaining 16 workers. Guard the 240 extra threads against accessing past the end.",
+    "pitfall": "A launch grid describes logical work. It does not guarantee that all blocks run simultaneously.",
+    "check": {
+      "q": "How many 64-thread blocks cover 513 pixels with one thread per pixel and a bounds check?",
+      "options": [
+        "64",
+        "9",
+        "8"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This is the block width, not the block count.",
+        "Eight blocks cover 512 pixels and the ninth handles the last one.",
+        "Truncation leaves pixel 512 unprocessed."
+      ],
+      "kind": "application",
+      "explanation": "Eight blocks cover 512 pixels and the ninth handles the last one."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "pyW9St8uM8w",
+      "title": "Asynchrony and CUDA Streams | CUDA C++ Class Part 2",
+      "channel": "NVIDIA Developer",
+      "why": "Find the dependencies that prevent transfers and computation from overlapping."
+    },
+    "connections": {
+      "advanced-v07-cuda-asynchronous-copy": "An asynchronous copy can overlap useful work only if that work does not immediately need the copied data.",
+      "advanced-v07-cuda-event": "An event recorded after a transfer can identify when another stream may safely use the data.",
+      "advanced-v07-cuda-pinned-host-memory": "Page-locked host buffers can enable asynchronous transfers on supported systems, but available pinned memory is limited.",
+      "advanced-v05-cuda-streams": "Operations in one stream remain ordered, while independent streams can offer opportunities for overlap.",
+      "advanced-cpu-gpu-transfer": "Staging the next input while processing the current input can remove transfer time from the critical path."
+    },
+    "problem": "Two independent chunks each need a 3 ms copy followed by 5 ms of computation. One copy can overlap one computation. Copies run one at a time, as do computations. What is the shortest time, ignoring other costs?",
+    "solution": "Copy A from 0–3 and compute A from 3–8. Copy B during 3–6 and compute B during 8–13. That is 13 ms versus 16 ms if fully serial.",
+    "pitfall": "Putting operations into different streams permits overlap only when dependencies and hardware allow it.",
+    "check": {
+      "q": "A pipeline has independent copy and compute engines. Each tile takes 6 ms to copy and 2 ms to compute. What is the best steady-state interval per tile?",
+      "options": [
+        "2 ms",
+        "6 ms",
+        "8 ms"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Compute must wait for enough input.",
+        "The slower stage limits the steady rate even with perfect overlap.",
+        "This gives one tile’s latency without a previous tile in flight."
+      ],
+      "kind": "application",
+      "explanation": "The slower stage limits the steady rate even with perfect overlap."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "RY2_8wB2QY4",
+      "title": "NVIDIA CUDA Tutorial 5: Memory Overview",
+      "channel": "Creel",
+      "why": "Identify who reads a value and how long it must live."
+    },
+    "connections": {
+      "advanced-v07-cuda-constant-memory": "Small tables read at the same address by many lanes are candidates for constant memory.",
+      "advanced-v05-cuda-global-memory": "A global array can outlive a single block and serve threads across the grid.",
+      "advanced-cuda-memory-spaces": "Decide who must see a value before choosing private, block-local or device-wide storage.",
+      "advanced-v07-cuda-registers": "A private running sum is a natural register candidate when the compiler can keep it live on chip."
+    },
+    "problem": "Each thread has a running total. A block also reuses a small tile and all blocks read the input. Match these three items to storage.",
+    "solution": "A private total is a register candidate. The tile can use block-local shared memory when space permits. Global memory is accessible across blocks. A small read-only lookup table can benefit from constant memory when lanes in a warp read the same address.",
+    "pitfall": "A variable local to a thread is not guaranteed to occupy a hardware register.",
+    "check": {
+      "q": "A block needs a small writable scratchpad shared by all its threads. Which CUDA storage fits?",
+      "options": [
+        "Shared memory",
+        "One thread’s registers",
+        "Constant memory"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Threads in the block can exchange values there with appropriate synchronization.",
+        "Other threads cannot directly address that private state.",
+        "Device code cannot write its scratch values there."
+      ],
+      "kind": "application",
+      "explanation": "Threads in the block can exchange values there with appropriate synchronization."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Yw_PIQLyQZM",
+      "title": "CUDA Thread Organization and Indexing | Uplatz",
+      "channel": "Uplatz",
+      "why": "Write the global index as a block offset plus the local thread index."
+    },
+    "connections": {
+      "advanced-v07-cuda-grid": "The grid must contain enough blocks for all elements, including a partially used last block.",
+      "advanced-v05-cuda-grids": "Doubling the block count doubles the threads launched when the block dimensions stay fixed.",
+      "advanced-cuda-grid-block-thread": "A launch contains blocks, and each block contributes a separate range of local thread indices.",
+      "advanced-v07-cuda-thread": "Each thread can use its own index to select a different element of the same input.",
+      "advanced-v07-cuda-thread-block": "Threads within a block can cooperate on a tile and synchronize before reading one another’s contributions.",
+      "advanced-v05-cuda-thread-blocks": "The last block can contain more threads than there are valid elements left to process.",
+      "advanced-v07-cuda-blockdim": "In a one-dimensional launch, multiplying blockDim.x by the block index gives the start of that block’s range.",
+      "advanced-v07-cuda-blockidx": "Two threads with the same local index in different blocks need blockIdx.x to distinguish their elements.",
+      "advanced-v07-cuda-griddim": "The grid’s x dimension gives the number of blocks along that axis, before counting threads per block.",
+      "advanced-v07-cuda-threadidx": "A thread index restarts at zero in each block, so it is only part of a global index.",
+      "advanced-v07-lab-map-threads-to-cuda-blocks": "Use quotient and remainder to recover the block and local thread for a given global index."
+    },
+    "problem": "In a one-dimensional launch with 128 threads per block, which element belongs to block 3, thread 7? The input contains 390 elements numbered from 0.",
+    "solution": "The candidate index is 3 × 128 + 7 = 391. It exceeds the last valid index, 389, so this thread skips the access.",
+    "pitfall": "The block index must be scaled by the number of threads per block.",
+    "check": {
+      "q": "An array starts at index zero. With a block width of 32, which block and local index process element 99 in a linear launch?",
+      "options": [
+        "Block 3, thread 4",
+        "Block 4, thread 3",
+        "Block 3, thread 3"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This computes 100 because local indices start at zero.",
+        "The fourth block has index 3.",
+        "Three whole blocks account for 96 indices, leaving an offset of 3."
+      ],
+      "kind": "application",
+      "explanation": "Three whole blocks account for 96 indices, leaving an offset of 3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "kG1xr039u7I",
+      "title": "Profiling CUDA: Nsight Compute, Nsight Systems and Occupancy — GPU Programming in C/CUDA | 7",
+      "channel": "Glass Box Computing",
+      "why": "Check each resource ceiling separately before taking the minimum."
+    },
+    "connections": {
+      "advanced-v07-cuda-occupancy": "Compare resident warps with the hardware maximum, then check whether throughput improves when that ratio changes.",
+      "advanced-v05-gpu-occupancy": "A kernel’s per-thread register count is multiplied across every thread in a resident block.",
+      "advanced-v07-cuda-register-pressure": "Reducing register use may increase residency at the cost of additional memory traffic from spills.",
+      "advanced-v07-cuda-shared-memory-pressure": "Reserving a large shared tile per block reduces the number of blocks that can reside together.",
+      "advanced-gpu-occupancy": "Low occupancy can still deliver good throughput if the active warps expose enough independent work.",
+      "advanced-v07-troubleshooting-gpu-kernel-has-low-occupancy": "Check the limiting resource before changing thread count, since a large shared tile can dominate the occupancy calculation."
+    },
+    "problem": "An SM allows 2,048 threads, 64 KiB of shared memory and 65,536 registers. Each 256-thread block needs 24 KiB and 32 registers per thread. Ignore granularity and other limits. How many blocks fit?",
+    "solution": "Threads and registers each allow eight blocks. Shared memory allows only two. These 512 threads form 16 warps of 32 lanes, against a maximum of 64 warps. The occupancy limit is 16 ÷ 64 = 25%.",
+    "pitfall": "Reducing register use alone cannot raise the limit while shared memory remains the bottleneck.",
+    "check": {
+      "q": "A processor supports 64 resident warps. Resource limits allow five blocks of eight warps each. What is the occupancy?",
+      "options": [
+        "80%",
+        "62.5%",
+        "12.5%"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Five blocks do not imply that four of five slots are occupied.",
+        "The resident fraction is 40 divided by 64.",
+        "That counts just one block."
+      ],
+      "kind": "application",
+      "explanation": "The resident fraction is 40 divided by 64."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rDoNTB-VtkM",
+      "title": "CUDA Shared Memory and Bank Conflict Optimization | Uplatz",
+      "channel": "Uplatz",
+      "why": "Track which threads write a tile and which other threads later read it."
+    },
+    "connections": {
+      "advanced-v05-cuda-shared-memory": "A tile shared inside a block can avoid repeated reads of the same global input.",
+      "advanced-v07-cuda-shared-memory-bank-conflicts": "Distinct addresses mapping to the same bank can serialize a warp’s shared-memory request.",
+      "advanced-v07-cuda-syncthreads": "All required threads must reach the same block barrier before later uses of a shared tile."
+    },
+    "problem": "A block loads data into shared memory. Thread 8 then needs a value loaded by thread 7. What must happen before the read in a block-wide load phase?",
+    "solution": "All participating threads finish their writes and reach a common block barrier before reading the tile. This makes the earlier shared writes visible to the group.",
+    "pitfall": "If some threads skip a required barrier, a change in bank layout cannot repair the synchronization error.",
+    "check": {
+      "q": "A block reuses a shared buffer in a loop. Some threads finish reading early. What protects the old data before the next write?",
+      "options": [
+        "A block-wide barrier reached by all threads after reading",
+        "A barrier reached only by early finishers",
+        "Separate registers for the loop counter"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The next iteration waits for every reader.",
+        "The required block participation is missing.",
+        "A private counter does not order accesses to the buffer."
+      ],
+      "kind": "application",
+      "explanation": "The next iteration waits for every reader."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "UgLShs8JaTM",
+      "title": "CUDACast #18: Unified Memory",
+      "channel": "NVIDIA Developer",
+      "why": "Distinguish addressability from where the data currently resides."
+    },
+    "connections": {
+      "advanced-v05-cuda-unified-memory": "Repeated scans of managed memory can have different costs depending on where the pages were last used."
+    },
+    "problem": "A CPU initializes a large managed array. A GPU scans it twice without CPU access between scans. Why might the second scan be faster?",
+    "solution": "The first pass can pay migration costs. If the pages remain resident near the GPU, the next pass can reuse them. Compare page migration counts and kernel durations to test this.",
+    "pitfall": "A common pointer does not imply a free transfer or a fixed location for the data.",
+    "check": {
+      "q": "A managed allocation repeatedly migrates between processors as they alternate writes. What should be tested first?",
+      "options": [
+        "Alternate writers more frequently",
+        "Measure arithmetic throughput alone",
+        "Batch work by processor and measure migrations"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "That gives pages more reasons to move.",
+        "This would hide migration costs.",
+        "Longer periods of ownership can reduce back-and-forth traffic."
+      ],
+      "kind": "application",
+      "explanation": "Longer periods of ownership can reduce back-and-forth traffic."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nkCD_kmt-To",
+      "title": "GPU Warps & SIMT: Fixing Divergence | GPU Course Part 5",
+      "channel": "Learn AI with Kritika",
+      "why": "Trace the active lanes on each side of a branch."
+    },
+    "connections": {
+      "advanced-v07-cuda-warp": "A warp groups lanes whose instruction paths determine how many participate in each operation.",
+      "advanced-v07-cuda-warp-divergence": "A branch with sharply different paths can leave many lanes inactive for part of the kernel.",
+      "advanced-gpu-warp": "A branch shared by every lane in a warp does not split that warp into competing paths.",
+      "advanced-gpu-divergence-lab": "A lane mask shows which threads actually contribute during each instruction of a branch.",
+      "advanced-v05-lab-visualize-warp-divergence": "Count active lanes across both paths before comparing useful work with total lane capacity.",
+      "advanced-v07-lab-watch-warp-divergence": "When one branch takes more instructions, weight its active lanes by its actual path length."
+    },
+    "problem": "A 32-lane warp splits evenly between two disjoint instruction paths of four and six instructions. Under a serial masked-path model, how many lane-instructions perform useful work?",
+    "solution": "Sixteen lanes run four instructions and sixteen run six, giving 160 useful lane-instructions out of 32 × 10 = 320 possible. Utilization in this region is 50%.",
+    "pitfall": "This fraction describes lane activity, not the measured speed of the whole kernel.",
+    "check": {
+      "q": "A branch separates work by the parity of the block index. Every lane in a warp belongs to the same block. What happens at that branch?",
+      "options": [
+        "All odd blocks are skipped",
+        "All active lanes agree",
+        "Half the lanes diverge"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Odd blocks execute their own branch path.",
+        "The predicate is uniform within the warp.",
+        "Block parity does not alternate between lanes."
+      ],
+      "kind": "application",
+      "explanation": "The predicate is uniform within the warp."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "x3pM5Zdf4h8",
+      "title": "Using a Checkpoint/restart program to overcome time limits",
+      "channel": "CECI and CISM HPC",
+      "why": "Identify what state must be saved to resume correctly."
+    },
+    "connections": {
+      "advanced-checkpointing": "The cost of a restart includes loading saved state and recomputing every step after the last usable checkpoint."
+    },
+    "problem": "A job writes a complete checkpoint every 20 minutes. It fails at minute 73, and restoring the last completed checkpoint takes 4 minutes. How long to get back to minute 73?",
+    "solution": "The last complete save was at minute 60. Recompute 13 minutes and add 4 minutes to restore, giving 17 minutes assuming the same computation rate.",
+    "pitfall": "An incomplete snapshot from a later attempt cannot replace a known complete checkpoint.",
+    "check": {
+      "q": "A new checkpoint was interrupted before its completion marker. An earlier checkpoint passed validation. Which one should be used to resume?",
+      "options": [
+        "The earlier validated snapshot",
+        "The newest folder by timestamp",
+        "The newest file from each snapshot"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Its components form a known complete recovery point.",
+        "Recent modification does not establish completeness.",
+        "Mixing times can produce inconsistent state."
+      ],
+      "kind": "application",
+      "explanation": "Its components form a known complete recovery point."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "h5i2vuhOxCs",
+      "title": "Learning by doing :: MPI -- Point to Point Communication",
+      "channel": "Einsteinzee",
+      "why": "Match the communicator, source and tag before looking at the data."
+    },
+    "connections": {
+      "advanced-v07-lab-match-mpi-messages": "Draw the receiving process’s filter next to each queued message before deciding which one matches.",
+      "advanced-v05-lab-send-a-message-between-mpi-ranks": "A matching receive must refer to the sending rank within the same communication context.",
+      "advanced-v07-mpi-any-source": "Accepting any source still leaves the communicator and tag to constrain the match.",
+      "advanced-v07-mpi-any-tag": "A wildcard tag makes the returned status useful for identifying which kind of message arrived.",
+      "advanced-v07-mpi-blocking-receive": "A successful blocking receive has placed the incoming data in the receive buffer before returning.",
+      "advanced-v05-mpi-blocking-send-and-receive": "Two ranks both waiting to receive first can stall indefinitely when neither has initiated its send.",
+      "advanced-v07-mpi-message-tag": "A tag can distinguish a control update from a data message sent between the same two ranks.",
+      "advanced-v06-mpi-message-tags": "Reusing a tag inside an unrelated communicator does not cause cross-matching between the communicators.",
+      "advanced-mpi-point-to-point": "Sending between two processes requires agreement about the communication context and compatible data descriptions.",
+      "advanced-v07-mpi-point-to-point-send": "A standard send can complete before the receiving application has acted on the message.",
+      "advanced-v07-mpi-probe": "Probing a message can reveal its source and size before a matching receive consumes it.",
+      "advanced-v06-lab-match-mpi-messages-by-tag": "A receiving rank can distinguish two simultaneous message types by matching their tags explicitly.",
+      "advanced-v07-troubleshooting-mpi-program-hangs": "A receiver waiting on tag seven will keep waiting if its peer only sends tag nine on that communicator."
+    },
+    "problem": "Rank 0 has two messages waiting in the same communicator, one from rank 1 tagged 9 and one from rank 2 tagged 7. Which can a receive with any source and tag 7 accept?",
+    "solution": "Only the message from rank 2 matches. The source wildcard removes one restriction but leaves the tag unchanged.",
+    "pitfall": "Entering the queue first does not make a message eligible for an unrelated receive.",
+    "check": {
+      "q": "Can an MPI receive on communicator B match a message sent on distinct communicator A if both groups, ranks and tags agree?",
+      "options": [
+        "Yes, if the source is a wildcard",
+        "Yes, if the payload is the same size",
+        "No, their communication contexts differ"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A wildcard source still stays within its communicator.",
+        "Size does not select the communication context.",
+        "Each communicator supplies a separate matching context."
+      ],
+      "kind": "application",
+      "explanation": "Each communicator supplies a separate matching context."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "RoQJNx5npF4",
+      "title": "Introduction to MPI - Part I",
+      "channel": "Sharcnet HPC",
+      "why": "Identify the communicator in which a rank number is interpreted."
+    },
+    "connections": {
+      "advanced-mpi": "Each process executes its own program instance and can take a different role based on its rank.",
+      "advanced-v07-mpi-communicator": "A communicator separates message exchanges even when the process ranks and tags happen to be identical.",
+      "advanced-v05-mpi-communicators": "A subgroup can assign new local numbers to processes that already have world ranks.",
+      "advanced-v07-mpi-rank": "A rank describes where a process sits in one group, not the physical node running it.",
+      "advanced-v05-mpi-ranks": "After a split, label output with the communicator as well as the rank to disambiguate identical numbers."
+    },
+    "problem": "A four-process world creates a subgroup containing world ranks 1 and 3 in that order. Which world process is rank 0 inside the subgroup?",
+    "solution": "The first member of the subgroup gets local rank 0, so this is world rank 1. World rank 3 has local rank 1.",
+    "pitfall": "A rank is a position within a communicator. Its number need not survive a regrouping.",
+    "check": {
+      "q": "A communicator lists world ranks 7, 2 and 5 in that order. Who is its local root if root is set to 1?",
+      "options": [
+        "World rank 1",
+        "World rank 7",
+        "World rank 2"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The root is interpreted in the new communicator.",
+        "This entry has local rank zero.",
+        "The second entry has local rank 1."
+      ],
+      "kind": "application",
+      "explanation": "The second entry has local rank 1."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Y41_KB8L5Sg",
+      "title": "PPCES 2025 - MPI Blocking Collective Communication",
+      "channel": "IT Center RWTH Aachen",
+      "why": "Draw the location of the data before and after each collective."
+    },
+    "connections": {
+      "advanced-v07-mpi-allgather": "Every participant receives the concatenated contributions, so the final storage requirement applies on each rank.",
+      "advanced-v07-mpi-alltoall": "Unlike allgather, all-to-all exchange can send a different portion of a rank’s input to each destination.",
+      "advanced-v05-mpi-broadcast": "Broadcasting a configuration distributes an existing root value rather than combining separate inputs.",
+      "advanced-v07-mpi-collective-communication": "All participating ranks must agree on the sequence of collective calls on a communicator.",
+      "advanced-v06-mpi-collective-operations": "Decide first whether a collective result belongs at one rank or is needed everywhere.",
+      "advanced-mpi-collectives": "A collective can move data between many participants without acting as a general barrier.",
+      "advanced-v07-mpi-gather": "A gather places contributions on one designated root, which must provide enough receive space.",
+      "advanced-v07-mpi-scatter": "A scatter distributes different pieces of one root buffer, making it suitable for initial work partitioning."
+    },
+    "problem": "Four ranks each hold a different two-element slice. All ranks need the complete ordered vector. Which collective fits and how many elements does each receive in total?",
+    "solution": "An allgather assembles the slices in rank order on every participant. Four times two gives eight elements in each completed result.",
+    "pitfall": "Gather alone builds the complete result only at its root.",
+    "check": {
+      "q": "Six ranks each contribute three integers to an MPI_Allgather. How many integers does each rank receive in its full output buffer?",
+      "options": [
+        "3",
+        "18",
+        "15"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This is only one rank’s contribution.",
+        "All six contributions appear at each rank.",
+        "The output includes the caller’s own contribution."
+      ],
+      "kind": "application",
+      "explanation": "All six contributions appear at each rank."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "S6JuoX9ZWhE",
+      "title": "MPI reduction and alltoall collectives",
+      "channel": "NPTEL IIT Delhi",
+      "why": "Compare a total reduction with a prefix reduction."
+    },
+    "connections": {
+      "advanced-v05-mpi-allreduce": "The same combined value reaches every participant, allowing each to make a consistent next-step decision.",
+      "advanced-v07-mpi-exclusive-scan": "An exclusive prefix sum provides the space occupied by earlier ranks, useful when assigning output offsets.",
+      "advanced-v05-mpi-reduce": "A root-only reduction is sufficient if only one process needs to print the final total.",
+      "advanced-v07-mpi-reduce-scatter": "Reduction followed by partitioning can leave each process with just its assigned segment of the result.",
+      "advanced-v07-mpi-scan": "The inclusive scan result at rank two includes contributions from ranks zero, one and two.",
+      "advanced-v07-lab-visualize-a-parallel-reduction": "A tree reduction combines independent pairs at each level, shortening the dependency chain for a large sum.",
+      "advanced-v05-reductions": "A reduction produces a combined result, whereas a prefix operation exposes a sequence of partial results."
+    },
+    "problem": "Ranks 0 to 3 hold 2, 3, 5 and 7. Which value does rank 2 get from an inclusive sum scan, an exclusive sum scan and an allreduce sum?",
+    "solution": "Inclusive scan includes rank 2 for 2 + 3 + 5 = 10. Exclusive scan stops before it for 5. Allreduce sums all four for 17.",
+    "pitfall": "An exclusive scan leaves the first rank’s result undefined in MPI. Do not assume it returns zero.",
+    "check": {
+      "q": "Ranks 0 through 3 contribute 4, 1, 6 and 2 to an exclusive sum scan. What is rank 3’s result?",
+      "options": [
+        "11",
+        "13",
+        "7"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Only ranks 0 through 2 contribute to this prefix.",
+        "This includes rank 3 as an inclusive scan would.",
+        "That omits the contribution from rank 0."
+      ],
+      "kind": "application",
+      "explanation": "Only ranks 0 through 2 contribute to this prefix."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ebgHObBmec8",
+      "title": "Learning by doing :: MPI -- Virtual Topologies In MPI, Part 1",
+      "channel": "Einsteinzee",
+      "why": "Distinguish grid coordinates from process numbering."
+    },
+    "connections": {
+      "advanced-v07-mpi-cartesian-topology": "A Cartesian communicator can represent a boundary explicitly when a grid dimension has no wraparound."
+    },
+    "problem": "In a nonperiodic 2 by 3 grid with coordinates starting at zero, what are the horizontal neighbors of (1, 2)?",
+    "solution": "The left neighbor is (1, 1). There is no right neighbor, so a Cartesian shift can report MPI_PROC_NULL on that side.",
+    "pitfall": "Wrapping to column 0 would require a periodic horizontal dimension.",
+    "check": {
+      "q": "On a periodic axis of length five with coordinates 0 through 4, where does a unit step left from 0 land?",
+      "options": [
+        "0",
+        "No neighbor",
+        "4"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The boundary is periodic, not clamped.",
+        "This would describe an open end.",
+        "Periodic boundaries wrap to the last coordinate."
+      ],
+      "kind": "application",
+      "explanation": "Periodic boundaries wrap to the last coordinate."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "r_is0MloRQo",
+      "title": "PPCES 2025 - MPI Derived Datatypes",
+      "channel": "IT Center RWTH Aachen",
+      "why": "Track the gap between the starts of successive blocks."
+    },
+    "connections": {
+      "advanced-v07-mpi-derived-datatype": "A strided datatype lets a program describe a matrix column without first building its own contiguous copy.",
+      "advanced-v05-mpi-derived-datatypes": "The base datatype determines the units of a vector stride, which can differ from the stride measured in bytes."
+    },
+    "problem": "A contiguous row-major array has four rows and five columns. What indices represent column 2, starting from zero? Describe a vector datatype for that column.",
+    "solution": "The indices are 2, 7, 12 and 17. Start at element 2 and describe four blocks, each one element long with stride five in units of the base datatype.",
+    "pitfall": "The stride measures start to start. It includes the selected element.",
+    "check": {
+      "q": "A row-major matrix of doubles has eight columns. What stride in old datatype units selects one item per row down a column using MPI_Type_vector?",
+      "options": [
+        "1",
+        "8",
+        "64"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "That walks across adjacent columns.",
+        "Consecutive row starts are eight doubles apart.",
+        "This would count bytes for eight-byte doubles."
+      ],
+      "kind": "application",
+      "explanation": "Consecutive row starts are eight doubles apart."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hujBPrHsw_Q",
+      "title": "PPCES 2025 - Non-blocking Point-to-Point Communication",
+      "channel": "IT Center RWTH Aachen",
+      "why": "Find the point at which an outstanding buffer becomes reusable."
+    },
+    "connections": {
+      "advanced-v05-mpi-nonblocking-communication": "A nonblocking call creates an interval in which the process can work on data unrelated to the outstanding request.",
+      "advanced-v06-mpi-request-completion": "A completed send request permits the application to reuse the original buffer."
+    },
+    "problem": "A sender starts MPI_Isend using an array and immediately wants to overwrite the array for the next step. When is that safe?",
+    "solution": "Wait for completion of that request or obtain a successful completion test first. Independent work on another buffer can proceed meanwhile.",
+    "pitfall": "Returning from the nonblocking call confirms initiation. The original buffer may still be in use.",
+    "check": {
+      "q": "A program posts a nonblocking receive and does unrelated work. When may it read the received data?",
+      "options": [
+        "After a successful completion check for that request",
+        "As soon as the post returns",
+        "When unrelated work finishes"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Completion establishes that the receive buffer is ready.",
+        "Returning a request only initiates the operation.",
+        "Elapsed work is no guarantee of message progress."
+      ],
+      "kind": "application",
+      "explanation": "Completion establishes that the receive buffer is ready."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "CW2EDMRyEH8",
+      "title": "MPI for Scalable Computing: One-Sided Communication | Bill Gropp, UIUC",
+      "channel": "Argonne Meetings, Webinars, and Lectures",
+      "why": "Identify the target window and the point at which remote completion is required."
+    },
+    "connections": {
+      "advanced-mpi-rma": "The origin identifies a target window and displacement instead of relying on a paired data receive at that moment."
+    },
+    "problem": "An origin issues a put inside a passive-target lock epoch. It needs remote completion before signaling another process. What is a suitable step?",
+    "solution": "Flush the relevant target in that window before signaling. This completes outstanding operations to that target at both origin and target within the epoch.",
+    "pitfall": "Local completion alone only establishes origin-buffer reuse. A target’s local loads may have additional visibility requirements.",
+    "check": {
+      "q": "During a passive-target epoch, which operation completes outstanding puts to one target at both origin and target without ending the epoch?",
+      "options": [
+        "MPI_Win_flush_local",
+        "MPI_Win_unlock",
+        "MPI_Win_flush for that target"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This only guarantees completion at the origin.",
+        "Unlock also ends the access epoch.",
+        "This supplies both completion guarantees while the epoch stays open."
+      ],
+      "kind": "application",
+      "explanation": "This supplies both completion guarantees while the epoch stays open."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "6r5FJLqcdqY",
+      "title": "Synchronization - Barrier - Intro to Parallel Programming",
+      "channel": "Udacity",
+      "why": "Mark the first instruction after the barrier that reads someone else’s work."
+    },
+    "connections": {
+      "advanced-v07-mpi-barrier": "A barrier can align the beginning of a phase but does not replace completion of outstanding nonblocking requests.",
+      "advanced-v05-barriers": "The slowest required arrival determines when a barrier can release the group.",
+      "advanced-v07-openmp-barrier": "The end-of-phase wait ensures no worker consumes a result that another worker has yet to produce.",
+      "advanced-v06-openmp-barrier-synchronization": "Time spent waiting at a barrier can expose uneven work distribution in the preceding phase."
+    },
+    "problem": "Four workers finish their first phase at 3, 4, 4 and 7 ms. The next phase reads every worker’s output. What is the earliest safe start, ignoring barrier overhead?",
+    "solution": "The last required result arrives at 7 ms. The workers wait 4, 3, 3 and 0 ms respectively, totaling 10 worker-ms.",
+    "pitfall": "Removing the barrier is valid only when the data dependencies are handled another way.",
+    "check": {
+      "q": "Three workers reach a barrier at 2, 6 and 9 ms. Ignoring overhead, how long does the second arrival wait?",
+      "options": [
+        "9 ms",
+        "3 ms",
+        "7 ms"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "That is the release time measured from the start.",
+        "The last worker arrives at 9, three milliseconds after the second.",
+        "That is the first worker’s wait."
+      ],
+      "kind": "application",
+      "explanation": "The last worker arrives at 9, three milliseconds after the second."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hFsPY0Ti1gE",
+      "title": "Preparing, submitting and managing jobs with Slurm",
+      "channel": "CECI and CISM HPC",
+      "why": "Separate the resource request from steps launched inside it."
+    },
+    "connections": {
+      "advanced-v07-slurm-job": "A running job has a resource allocation even before the application starts its first parallel step.",
+      "advanced-v06-slurm-job-allocation": "A request for two nodes says little about usable parallelism until the CPU and task counts are known.",
+      "advanced-v07-slurm-job-step": "A step draws its working resources from those already assigned to the job.",
+      "advanced-v05-slurm-job-steps": "Two steps that fit individually may still need to run in sequence if they require exclusive resources.",
+      "advanced-v05-slurm-jobs": "A queued job can be valid and still wait because its requested resources are unavailable.",
+      "advanced-v07-slurm-partition": "The selected partition constrains which nodes and scheduling limits apply to a request.",
+      "advanced-v06-slurm-partitions": "Jobs with identical CPU needs can have different time limits when submitted to different partitions.",
+      "advanced-slurm": "Check the requested resources against the allocation before attributing slow progress to the program itself."
+    },
+    "problem": "A job reserves two nodes with eight CPU slots on each. Two concurrent steps need ten and eight exclusive slots. Can they run together in this allocation?",
+    "solution": "There are 16 slots and demand is 18. Reduce the simultaneous requests, run the steps in sequence or request more slots.",
+    "pitfall": "A job step does not automatically create extra resources beyond its allocation.",
+    "check": {
+      "q": "A Slurm allocation contains 24 CPUs. Each task needs three dedicated CPUs. Ignoring other limits, how many can run concurrently?",
+      "options": [
+        "8",
+        "24",
+        "72"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Eight groups of three consume all 24 CPUs.",
+        "That would give each task only one CPU.",
+        "CPU demand divides capacity rather than multiplying it."
+      ],
+      "kind": "application",
+      "explanation": "Eight groups of three consume all 24 CPUs."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Juo_mb3otJ0",
+      "title": "Slurm Job Scheduler Basics",
+      "channel": "Building Intuition",
+      "why": "Identify which command submits the script and which starts processes."
+    },
+    "connections": {
+      "advanced-v07-slurm-sbatch": "A job identifier from sbatch confirms acceptance by the scheduler, while the job may still be pending.",
+      "advanced-v07-slurm-srun": "An srun invocation inside a job describes a step whose task count must fit the allocation."
+    },
+    "problem": "A scheduler reports that a batch script started, but the program launched one process where four MPI ranks were intended. Which two facts should you check first?",
+    "solution": "Check the allocation’s task count and the job-step launch command. In a compatible Slurm setup a four-task step can use srun with four tasks inside a sufficient allocation.",
+    "pitfall": "A successful batch submission does not establish how many processes the script started.",
+    "check": {
+      "q": "A batch script requests four tasks, then directly runs a serial executable once. Which change explicitly starts four task instances in that allocation?",
+      "options": [
+        "Launch the program with srun and four tasks",
+        "Double the time limit",
+        "Request extra memory per task"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "A job step starts the requested processes.",
+        "Time limits do not create more processes.",
+        "This changes resource limits rather than launch behavior."
+      ],
+      "kind": "application",
+      "explanation": "A job step starts the requested processes."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "be53ged1M-s",
+      "title": "Linux Memory Management Explained | Virtual Memory, NUMA, OOM, Page Tables & TLB",
+      "channel": "Linux Under Pressure",
+      "why": "Separate pages the system can discard from pages it must preserve."
+    },
+    "connections": {
+      "advanced-v07-anonymous-memory": "Modified anonymous pages have no ordinary file backing to reload, which limits how they can be reclaimed.",
+      "advanced-v07-memory-compaction": "A large contiguous allocation can fail despite enough total free memory if the space is fragmented.",
+      "advanced-v07-memory-reclaim": "Clean file-backed pages are candidates for reclaim because their contents can be read again from storage.",
+      "advanced-v07-oom-killer": "A memory limit can trigger out-of-memory handling even when the host still has memory elsewhere."
+    },
+    "problem": "A machine needs 1 GiB for a new allocation. There are 600 MiB of unused memory and 500 MiB of clean, reclaimable file cache. Is this enough in a simplified capacity model?",
+    "solution": "One GiB is 1,024 MiB. Reclaiming 424 MiB provides enough, leaving 76 MiB of that cache. Actual allocation depends on constraints such as contiguity and limits.",
+    "pitfall": "A small free-memory number by itself does not establish exhaustion.",
+    "check": {
+      "q": "Under memory pressure, which available page can normally be reclaimed without first writing its contents somewhere?",
+      "options": [
+        "A modified file page with pending changes",
+        "An unsaved private page with no backing copy",
+        "An unpinned clean page backed by an unchanged file"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The changed contents still require preservation.",
+        "Discarding it would lose the only copy.",
+        "The contents are already available in the backing file."
+      ],
+      "kind": "application",
+      "explanation": "The contents are already available in the backing file."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "7iKTTswWUQQ",
+      "title": "Linux mmap Explained: Dirty Pages, Page Cache, and Writeback Mechanism",
+      "channel": "SystemDR - Scalable System Design",
+      "why": "Watch for the interval between a write returning and data reaching storage."
+    },
+    "connections": {
+      "advanced-v07-dirty-page": "A cached page can be resident and readable while still awaiting writeback of its latest changes.",
+      "advanced-v07-page-cache": "Recently read files can stay in memory and make a second read faster than the first."
+    },
+    "problem": "A process changes three pages in a clean file cache. Two then complete writeback, and nothing else writes. How many of the three still need writeback?",
+    "solution": "One page remains dirty. The other two can stay cached even after they become clean.",
+    "pitfall": "A page being present in RAM says nothing by itself about whether its latest changes are durable.",
+    "check": {
+      "q": "A file page is written back successfully, then edited again in memory. What is its status after the edit?",
+      "options": [
+        "Automatically evicted",
+        "Dirty again",
+        "Permanently clean"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "An edit does not require removing the page.",
+        "The memory copy now differs from the stored version.",
+        "The previous writeback covered only the earlier contents."
+      ],
+      "kind": "application",
+      "explanation": "The memory copy now differs from the stored version."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "n-AsCx0142Y",
+      "title": "Understanding cache-locality with an example (in Rust)",
+      "channel": "nihalpasham",
+      "why": "Compare two access orders over the same array."
+    },
+    "connections": {
+      "advanced-prefetching": "A predictable stride may let hardware fetch future lines early, changing the observed cost of traversal.",
+      "advanced-lab-cache-locality": "Count distinct lines visited by two traversal orders before interpreting their measured run times.",
+      "advanced-v05-spatial-locality": "A row traversal uses nearby bytes before moving to the next cache line.",
+      "advanced-v05-temporal-locality": "A second pass over the same small row can benefit from the recently accessed data still being resident."
+    },
+    "problem": "An aligned 8 by 8 array stores eight-byte values in row-major order. Each line holds 64 bytes. How many distinct lines does the first row touch compared with the first column?",
+    "solution": "One row occupies exactly one line. A column advances by a whole row each time, so it touches eight lines. Both return eight values.",
+    "pitfall": "Equal arithmetic work can produce very different memory traffic.",
+    "check": {
+      "q": "A 64-byte aligned line holds four-byte integers starting with index 0. Which index first needs the next line?",
+      "options": [
+        "16",
+        "15",
+        "64"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Sixteen integers occupy indices 0 through 15.",
+        "Index 15 uses the final four bytes of the first line.",
+        "The line width is given in bytes."
+      ],
+      "kind": "application",
+      "explanation": "Sixteen integers occupy indices 0 through 15."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xAWc_QW6RQ0",
+      "title": "Profit or Poverty: Translation Look-aside Buffer (TLB)",
+      "channel": "Vasilios Syrakis",
+      "why": "Separate a missing translation from a missing page."
+    },
+    "connections": {
+      "advanced-v05-huge-pages": "Larger pages let a fixed number of TLB entries cover more bytes, subject to allocation and workload constraints.",
+      "advanced-v07-page-walk-cache": "Reusing intermediate page-table entries can shorten a walk even when the final translation missed the TLB.",
+      "advanced-v07-tlb-miss": "When a cached translation is absent, consult the page tables before concluding the data is missing.",
+      "advanced-tlb": "Caching a translation saves repeated lookup work when many accesses fall on one page.",
+      "advanced-v07-translation-lookaside-buffer": "A four-entry translation buffer can hold the three distinct pages in this small trace without eviction.",
+      "advanced-v06-translation-lookaside-buffers": "Tracking distinct page numbers is more informative than counting raw byte addresses for estimating translation reuse."
+    },
+    "problem": "A four-entry translation cache starts empty. Access virtual pages 5, 8, 5, 9, 8. All pages are resident and entries remain cached. How many TLB misses and page faults occur?",
+    "solution": "First visits to 5, 8 and 9 miss. The two repeat visits hit. All three translations resolve to resident pages, so there are no page faults in this model.",
+    "pitfall": "A translation miss can be resolved by a page-table walk without loading a page from storage.",
+    "check": {
+      "q": "A TLB lookup misses, but the page table contains a valid resident mapping with the requested permissions. What is needed?",
+      "options": [
+        "Load the page from disk",
+        "Allocate a new physical page",
+        "Resolve the translation and refill the TLB"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A translation miss does not imply missing page data.",
+        "The existing valid mapping already identifies the frame.",
+        "The data page is already resident."
+      ],
+      "kind": "application",
+      "explanation": "The data page is already resident."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "KRYzZ7ZHVkg",
+      "title": "Day 3: DRAMs: Roofline Model and Arithmetic Intensity: Sparsh Mittal",
+      "channel": "HPC Education",
+      "why": "Sketch the compute ceiling and the bandwidth ceiling."
+    },
+    "connections": {
+      "advanced-v07-lab-explore-the-roofline-bound": "Moving less data for the same arithmetic pushes the kernel toward the compute ceiling."
+    },
+    "problem": "A kernel performs 60 billion operations and moves 20 GB. Hardware delivers at most 80 GB/s and 500 billion operations/s. What upper bound follows?",
+    "solution": "Intensity is 60 ÷ 20 = 3 operations per byte. Bandwidth limits the rate to 240 billion operations/s, below 500. A higher compute peak alone cannot raise that bound.",
+    "pitfall": "Use bytes crossing the memory interface being modeled, which may differ from the program’s allocation size.",
+    "check": {
+      "q": "A machine peaks at 600 GFLOP/s and 100 GB/s. At what arithmetic intensity do the two roofline ceilings meet?",
+      "options": [
+        "600 FLOP per byte",
+        "6 FLOP per byte",
+        "0.167 FLOP per byte"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Peak compute rate alone ignores bandwidth.",
+        "Dividing the compute limit by bandwidth gives the crossover.",
+        "That inverts the ratio."
+      ],
+      "kind": "application",
+      "explanation": "Dividing the compute limit by bandwidth gives the crossover."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "9hw-_qJ55K4",
+      "title": "Round Robin CPU Scheduling Algorithm (RR) - Operating Systems",
+      "channel": "Simple Snippets",
+      "why": "Track an unfinished task as it goes to the back of the queue."
+    },
+    "connections": {
+      "advanced-v07-lab-schedule-tasks-round-robin": "After a full quantum, an unfinished task joins the back of the ready queue behind existing waiters.",
+      "advanced-scheduler": "The scheduler chooses among runnable tasks, so a blocked task is absent from this ready-queue calculation.",
+      "advanced-v05-preemptive-scheduling": "A timer can end a runnable task’s turn before the task finishes its CPU work."
+    },
+    "problem": "A and B arrive at time 0 in that order. A needs 5 ms and B needs 3 ms. With a 2 ms round-robin quantum and no switch cost, when does B finish?",
+    "solution": "The slices are A 0–2, B 2–4, A 4–6 and B 6–7. B finishes at 7 ms. A uses its last millisecond next.",
+    "pitfall": "The last slice can end before its quantum expires.",
+    "check": {
+      "q": "Three ready jobs A, B and C enter round robin in that order. All need at least 6 ms. With a 3 ms quantum and no overhead, when does C first run?",
+      "options": [
+        "At 6 ms",
+        "At 3 ms",
+        "At 9 ms"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "A and B each receive one slice first.",
+        "The second slice belongs to B.",
+        "That is the end of C’s first slice."
+      ],
+      "kind": "application",
+      "explanation": "A and B each receive one slice first."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MGVQiIWk-4o",
+      "title": "Pages, Page Tables, MMU & TLB & Address Translation Explained | How Virtual Memory REALLY Works （1）",
+      "channel": "Gate & Kernel",
+      "why": "Separate the page number from the offset within a page."
+    },
+    "connections": {
+      "advanced-v07-lab-translate-a-virtual-address": "The physical frame can change while the byte position within the translated page stays fixed.",
+      "advanced-v07-page-offset": "In a 4 KiB page, the low twelve address bits specify the byte offset.",
+      "advanced-v07-page-table-hierarchy": "A hierarchy lets large unused address regions avoid allocating lower-level tables.",
+      "advanced-v07-page-table-walk": "A page walk follows table entries until it reaches the mapping or discovers that a required entry is missing.",
+      "advanced-v05-page-tables": "Looking up a virtual page yields both a location and conditions on how it may be accessed.",
+      "advanced-v07-physical-address": "Combine the physical frame’s starting address with the within-page offset to locate the target byte.",
+      "advanced-v07-virtual-address": "Two processes can use the same numerical virtual address for different physical locations.",
+      "advanced-virtual-memory": "A program can use a contiguous virtual range backed by physical frames scattered across memory.",
+      "advanced-v05-virtual-address-spaces": "A mapping belongs to an address space, so translating the same address requires knowing which process is running."
+    },
+    "problem": "A page holds 4,096 bytes. Virtual address 9,000 maps through virtual page 2 to physical frame 5. What is the physical address?",
+    "solution": "Subtract 2 × 4,096 to get offset 808. Frame 5 begins at 20,480, so the result is 21,288.",
+    "pitfall": "Translate the page number. The position of the byte inside the page is unchanged.",
+    "check": {
+      "q": "An address has offset 12 within a 1,024-byte page mapped to physical frame 5. What is the byte address?",
+      "options": [
+        "5,120",
+        "17",
+        "5,132"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This is the frame base alone.",
+        "The frame number needs conversion to bytes.",
+        "Add 12 to the frame base of 5,120."
+      ],
+      "kind": "application",
+      "explanation": "Add 12 to the frame base of 5,120."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Vmb8xGD-LV8",
+      "title": "What is Non Uniform Memory Access? (AKIO TV)",
+      "channel": "AKIO TV",
+      "why": "Mark which processor is near the memory that holds the data."
+    },
+    "connections": {
+      "advanced-numa": "A processor can reach memory attached to another socket, often with a different access time.",
+      "advanced-v05-numa-locality": "Repeated access by a remote worker makes placement especially important for a large memory-bound workload.",
+      "advanced-v07-numa-memory-policy": "A memory policy influences where new pages are allocated, while existing placement can require separate attention.",
+      "advanced-v07-numa-node": "Compare the worker’s NUMA node with the node holding the pages that dominate its reads.",
+      "advanced-v07-troubleshooting-numa-access-is-slow": "Compare placement, working-set size and measured remote accesses before deciding whether moving a thread will help."
+    },
+    "problem": "A worker performs 1,000 sequential reads. Local reads cost 80 ns and remote reads 140 ns. If 250 are remote, how much extra time do they add compared with all-local reads?",
+    "solution": "Each remote read adds 60 ns. The extra cost is 250 × 60 = 15,000 ns, or 15 microseconds, with no overlap or cache hits.",
+    "pitfall": "Pinning a worker to a CPU does not automatically relocate its existing pages.",
+    "check": {
+      "q": "On a first-touch NUMA system, pinned workers repeatedly use disjoint chunks. How can initialization favor local memory?",
+      "options": [
+        "Rotate every worker between sockets after each pass",
+        "Have each worker initialize its own chunk",
+        "Have one worker initialize all chunks"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Moving workers makes locality less predictable.",
+        "First touches then occur near the expected users.",
+        "Most pages may end up near that one worker."
+      ],
+      "kind": "application",
+      "explanation": "First touches then occur near the expected users."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "J6rzJPggjWI",
+      "title": "Demand Paging || Page fault || Demand paging performance || copy-on-write || page fault time",
+      "channel": "Mukesh Chinta",
+      "why": "Distinguish sharing a page for reading from modifying a private copy."
+    },
+    "connections": {
+      "advanced-v07-page-fault": "A reference to a valid page can fault because the page has yet to be installed in this mapping.",
+      "advanced-v05-page-faults": "A fault satisfied from resident memory may be much cheaper than one that requires storage access.",
+      "advanced-v05-copy-on-write": "Copy-on-write avoids duplicating untouched shared pages at the moment a child process is created.",
+      "advanced-v07-demand-paging": "Bringing a page into a mapping on first access can postpone work that the program may never need."
+    },
+    "problem": "A parent and a child share ten resident pages through copy-on-write. The child writes to three different shared pages. How many physical data pages does the simplified model now require?",
+    "solution": "The original ten remain. The three modified pages need separate copies, for a total of thirteen.",
+    "pitfall": "A second write to an already private page does not normally require another copy.",
+    "check": {
+      "q": "After a fork, a child only reads six previously resident copy-on-write pages. How many private data copies are triggered by those reads alone?",
+      "options": [
+        "12",
+        "0",
+        "6"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Mapping pages into two processes does not duplicate their contents.",
+        "Reading leaves the shared copies intact.",
+        "This assumes every access is a write."
+      ],
+      "kind": "application",
+      "explanation": "Reading leaves the shared copies intact."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "TgIIOp3l1DQ",
+      "title": "#18 CPU Context Switching | Introduction to Operating Systems",
+      "channel": "Introduction to Operating Systems",
+      "why": "Identify which execution state must be saved and restored."
+    },
+    "connections": {
+      "advanced-v05-context-switch-cost": "A smaller scheduling quantum can increase the fraction of time spent changing tasks.",
+      "advanced-context-switch": "Restoring the saved program counter lets a suspended thread resume where it stopped."
+    },
+    "problem": "In a 100 ms interval a CPU spends 20 microseconds on each of 200 context switches. What fraction of the interval goes to switching?",
+    "solution": "The switches take 4,000 microseconds, or 4 ms. Divide by 100 ms for 4% overhead.",
+    "pitfall": "This direct cost excludes later cache misses caused by replacing a task’s working set.",
+    "check": {
+      "q": "A CPU makes 5,000 switches per second at 4 microseconds each. What share of that second goes to switches?",
+      "options": [
+        "2%",
+        "20%",
+        "0.4%"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The overhead is 20,000 microseconds out of one million.",
+        "This overstates the conversion by a factor of ten.",
+        "That accounts for only 1,000 switches."
+      ],
+      "kind": "application",
+      "explanation": "The overhead is 20,000 microseconds out of one million."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hLzhYW6TvU4",
+      "title": "How Linux CPU Scheduling Really Works: Unmasking CFS & EEVDF",
+      "channel": "The Kernel Log",
+      "why": "Watch the order of the eligibility and deadline decisions."
+    },
+    "connections": {
+      "advanced-v07-linux-eevdf-scheduler": "An eligible task with an earlier virtual deadline can run before another eligible task that arrived sooner.",
+      "advanced-v07-virtual-runtime": "Virtual runtime reflects weighted service received and helps explain why a runnable task may need to wait."
+    },
+    "problem": "Three tasks have virtual deadlines 8, 10 and 12. Only the second and third are currently eligible. Which does an earliest eligible virtual deadline policy select?",
+    "solution": "Filter the candidates first. The eligible deadlines are 10 and 12, so the task at 10 wins.",
+    "pitfall": "The smallest virtual deadline across all tasks can belong to a task that is currently ineligible.",
+    "check": {
+      "q": "Eligible jobs X and Y have virtual deadlines 15 and 11. Z has deadline 9 but is ineligible. Which does the earliest eligible virtual deadline rule choose?",
+      "options": [
+        "Z",
+        "X",
+        "Y"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Its deadline is earliest overall but it cannot yet compete.",
+        "Its deadline comes after Y’s.",
+        "It has the earliest deadline among eligible jobs."
+      ],
+      "kind": "application",
+      "explanation": "It has the earliest deadline among eligible jobs."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "9xSiDO2CWbE",
+      "title": "Computer Architecture Performance: Part 2: Amdahl's Law and Gustafson's Law",
+      "channel": "Gedare Bloom",
+      "why": "Check what stays fixed as workers are added."
+    },
+    "connections": {
+      "advanced-gustafson": "Scaling the problem size asks how much more work fits into a time budget, a different question from fixed-job speedup.",
+      "advanced-v05-lab-estimate-amdahl-speedup": "The serial twenty seconds remain even as the number of workers grows.",
+      "advanced-v05-parallel-overhead": "Count coordination and setup time along with the useful parallel work when estimating a realistic speedup."
+    },
+    "problem": "A fixed job takes 20 s of serial work and 80 s of perfectly parallel work on one worker. Four workers add 5 s of coordination. What speedup results?",
+    "solution": "The new time is 20 + 80 ÷ 4 + 5 = 45 s. The speedup is 100 ÷ 45, about 2.22 times. A larger problem would need its own baseline.",
+    "pitfall": "A scaled problem changes the comparison. For example, keeping 20 s serial but quadrupling the parallel work to 320 worker-seconds gives 340 s on one worker and 105 s on four with the same 5 s overhead, a speedup of about 3.24 times.",
+    "check": {
+      "q": "A fixed workload has an irreducible serial fraction of one eighth. What is the ideal limiting speedup as workers increase without bound?",
+      "options": [
+        "Unlimited",
+        "8 times",
+        "7 times"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The serial component remains even with unlimited workers.",
+        "The serial fraction sets a lower runtime bound of one eighth.",
+        "This counts parallel portions but omits the full baseline in the ratio."
+      ],
+      "kind": "application",
+      "explanation": "The serial fraction sets a lower runtime bound of one eighth."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "BAXY0tEizTQ",
+      "title": "Episode 4.5 - Parallel Loops, Private and Shared Variables, Scheduling",
+      "channel": "Vadim Karpusenko",
+      "why": "Track when a worker becomes available for another chunk."
+    },
+    "connections": {
+      "advanced-v05-load-imbalance": "Compare the busiest worker with the average before concluding that a parallel loop lacks enough processors.",
+      "advanced-v07-openmp-dynamic-schedule": "Dynamic scheduling lets a worker that finishes early request another available chunk.",
+      "advanced-v07-openmp-guided-schedule": "Guided scheduling uses larger chunks early and smaller assignments as the remaining work decreases.",
+      "advanced-v07-openmp-static-schedule": "Static scheduling minimizes dispatch decisions when the amount of work per iteration is predictable.",
+      "advanced-v05-static-scheduling": "A fixed assignment of equal numbers of iterations can still give very unequal execution times."
+    },
+    "problem": "Two workers process tasks lasting 8, 8, 2 and 2 ms. Compare assigning the first two to one worker and the last two to the other with taking one task at a time from the front of a queue.",
+    "solution": "The fixed split finishes at 16 ms. In the queue model both workers take an 8 ms task, then a 2 ms task, finishing at 10 ms without scheduling overhead.",
+    "pitfall": "Dynamic assignment can cost more when tasks are short and already balanced.",
+    "check": {
+      "q": "A loop has unpredictable iteration costs and workers often finish unevenly. Which experiment most directly tests the cost of imbalance?",
+      "options": [
+        "Try small dynamically assigned chunks and measure idle time and overhead",
+        "Give all costly iterations to the first worker",
+        "Insert a wait after every iteration"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Available workers can take additional work as they finish.",
+        "That concentrates the bottleneck.",
+        "Additional synchronization can magnify the imbalance."
+      ],
+      "kind": "application",
+      "explanation": "Available workers can take additional work as they finish."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "fiMRQSE-Ak8",
+      "title": "Parallel C++: OpenMP Synchronization",
+      "channel": "Nick",
+      "why": "Compare updating one shared result repeatedly with combining local results once."
+    },
+    "connections": {
+      "advanced-v07-openmp-atomic-operation": "An atomic update can protect a single supported operation without serializing a larger code region.",
+      "advanced-v07-openmp-critical-region": "A named critical region can protect several related updates that need to appear together.",
+      "advanced-v06-openmp-reduction": "A sum reduction combines the separate contributions after workers have finished their assigned iterations."
+    },
+    "problem": "Four workers each add 1 a thousand times. What total should a sum reduction produce from zero, and why could an ordinary shared increment disagree?",
+    "solution": "Each worker contributes 1,000, so the reduction combines the four private sums into 4,000. Ordinary unsynchronized writes to one shared counter create a data race. A correct total is no longer guaranteed.",
+    "pitfall": "A barrier after the loop cannot repair updates that were already lost.",
+    "check": {
+      "q": "Three partial maxima are −8, −3 and −5. Which result should a maximum reduction return?",
+      "options": [
+        "0",
+        "−8",
+        "−3"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Starting from zero would incorrectly dominate all the inputs.",
+        "This is the minimum.",
+        "It is the largest input, even though every value is negative."
+      ],
+      "kind": "application",
+      "explanation": "It is the largest input, even though every value is negative."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "n724LrsWpqE",
+      "title": "2021 High Performance Computing Practical Lecture 6.1 OpenMP Parallel Programming Part2 👨‍💻",
+      "channel": "Prof Dr - Ing Morris Riedel",
+      "why": "Count the independent iterations before assigning workers."
+    },
+    "connections": {
+      "advanced-v07-openmp-parallel-region": "Entering a parallel region forms a team, while a worksharing construct assigns iterations to that team.",
+      "advanced-v07-openmp-worksharing-loop": "A worksharing loop distributes iterations among an existing team rather than assigning the entire loop to every thread.",
+      "advanced-v07-openmp-collapse-clause": "Collapsing nested loops can expose enough independent iterations to keep a larger team busy.",
+      "advanced-openmp": "Parallel directives express which work may overlap while the runtime manages the team.",
+      "advanced-v05-parallel-for-loops": "An iteration that depends on its predecessor cannot simply be assigned to an arbitrary worker."
+    },
+    "problem": "A rectangular loop visits 3 rows by 8 columns. Four workers split only the outer rows. How many can get work? What changes when both loops are collapsed?",
+    "solution": "At most three workers get a row. Collapsing exposes 24 independent iterations, which can split evenly into six per worker.",
+    "pitfall": "A larger iteration space helps only if iterations can run in the proposed order without violating dependencies.",
+    "check": {
+      "q": "A perfectly nested rectangular loop has 2 outer and 15 inner iterations. How many logical iterations does collapse(2) expose?",
+      "options": [
+        "15",
+        "30",
+        "17"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "That counts a single row.",
+        "Each outer index pairs with every inner index.",
+        "Adding loop lengths misses most pairs."
+      ],
+      "kind": "application",
+      "explanation": "Each outer index pairs with every inner index."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "RH441srQJCU",
+      "title": "OpenMP data-sharing clauses: default, shared, private, firstprivate, lastprivate",
+      "channel": "Deema Bashamakh",
+      "why": "Track whether the starting value is copied into each worker’s private variable."
+    },
+    "connections": {
+      "advanced-v07-openmp-private-variable": "A private temporary needs an initial value before its first read inside the parallel region.",
+      "advanced-v07-openmp-shared-variable": "Sharing the same output array is safe for independent writes when workers own disjoint elements and no conflicting reads occur.",
+      "advanced-v07-openmp-firstprivate": "A firstprivate copy starts with the enclosing value and can then diverge independently on each worker.",
+      "advanced-v07-openmp-lastprivate": "A lastprivate result comes from the logically last iteration, regardless of which worker finishes last."
+    },
+    "problem": "A variable starts at 7. Two workers receive firstprivate copies and each adds 3 to its own copy. No copy is written back. Which values remain?",
+    "solution": "Each worker reaches 10. The original variable remains 7 because neither worker modified it.",
+    "pitfall": "A private copy without firstprivate initialization cannot generally be assumed to start at 7.",
+    "check": {
+      "q": "A scalar starts at 12. Which OpenMP clause initializes each worker’s private copy with 12 on entry?",
+      "options": [
+        "firstprivate",
+        "private",
+        "shared"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Each copy receives the original entry value.",
+        "A private scalar does not by itself inherit the entry value.",
+        "That gives workers access to the same object."
+      ],
+      "kind": "application",
+      "explanation": "Each copy receives the original entry value."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "scoDUiWb6IM",
+      "title": "An Introduction to Tasking with OpenMP",
+      "channel": "Jan Verschelde",
+      "why": "Draw edges from tasks that produce data to tasks that consume it."
+    },
+    "connections": {
+      "advanced-v07-openmp-task": "A task describes a unit of work that an available team member may execute later.",
+      "advanced-v06-openmp-tasks": "A task graph makes the longest dependency chain visible even with enough workers for the independent pieces.",
+      "advanced-v07-openmp-task-depend": "Task dependencies can let an unrelated computation proceed while a consumer waits for its inputs.",
+      "advanced-v07-openmp-taskwait": "A simple taskwait waits for the current task’s previously generated child tasks rather than all work in the program.",
+      "advanced-v05-task-parallelism": "Independent tasks can execute side by side even when the operations inside each task differ."
+    },
+    "problem": "Independent tasks A and B last 4 and 7 ms. C needs both and takes 2 ms. With two workers and no overhead, when can C finish?",
+    "solution": "A and B start together. C can start when B finishes at 7 ms and completes at 9 ms. The longer predecessor sets the critical path.",
+    "pitfall": "Creation order alone does not guarantee that the inputs are ready when a task executes.",
+    "check": {
+      "q": "A takes 3 ms. B and C depend on A and last 5 and 8 ms. D needs both and lasts 2 ms. With enough workers, what is the minimum finish time?",
+      "options": [
+        "18 ms",
+        "10 ms",
+        "13 ms"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This serializes B and C unnecessarily.",
+        "This ignores the slower dependency through C.",
+        "The longest path is A, C, D."
+      ],
+      "kind": "application",
+      "explanation": "The longest path is A, C, D."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "lKFElrwEZrU",
+      "title": "The Math Behind Quantum Entanglement | Use A Quantum Computer Today | Ep.2",
+      "channel": "Qiskit",
+      "why": "Compare individual-qubit outcomes with the joint distribution."
+    },
+    "connections": {
+      "advanced-v07-bell-state": "A Bell state can give each observer an unpredictable bit while the pair has a definite relationship.",
+      "advanced-bell-state": "Compare how often the outcomes agree before using another basis to distinguish different Bell states.",
+      "advanced-v05-controlled-not-gate": "A controlled-NOT applied to a superposed control and a zero target can produce a correlated pair.",
+      "advanced-v07-lab-measure-a-bell-pair": "Record the two outcomes together on each shot so that the correlation survives the analysis.",
+      "advanced-v07-quantum-entanglement": "A correlated pair of bits is useful evidence, but a single measurement setting cannot establish entanglement."
+    },
+    "problem": "An ideal Bell pair is prepared in (∣00⟩ + ∣11⟩)/√2. In 400 computational-basis measurements on fresh copies, how many unequal pairs are expected?",
+    "solution": "Only 00 and 11 have nonzero amplitudes. Each has probability one half. The expected counts are 200 of each and zero unequal pairs.",
+    "pitfall": "Agreement in a single basis can also arise from a classical mixture, so this observation alone cannot certify entanglement.",
+    "check": {
+      "q": "For an ideal state (∣01⟩ + ∣10⟩)/√2, the first computational-basis result is 1. What is the second result?",
+      "options": [
+        "1 with certainty",
+        "Equally likely 0 or 1",
+        "0 with certainty"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This pair is anticorrelated in this basis.",
+        "The marginal is balanced, but the first result gives information.",
+        "Only the term ∣10⟩ matches the first result."
+      ],
+      "kind": "application",
+      "explanation": "Only the term ∣10⟩ matches the first result."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "WjjUfEpej-0",
+      "title": "Visualizing Qubits on the Bloch Sphere",
+      "channel": "Qiskit",
+      "why": "Locate the poles and the equator of the Bloch sphere."
+    },
+    "connections": {
+      "advanced-v05-bloch-sphere": "Moving around the equator changes the orientation of a pure state while keeping its vertical component zero.",
+      "advanced-quantum-state-vector": "For a pure qubit, the squared magnitudes of the two amplitudes determine its computational-basis distribution.",
+      "advanced-v07-qubit-state-vector": "Equal magnitudes can describe many different states because the relative phase still varies."
+    },
+    "problem": "A pure qubit is on the equator. What are its two computational-basis probabilities, and what happens if it moves around the equator?",
+    "solution": "They are one half each. Moving around the equator changes relative phase without changing the computational-basis probabilities.",
+    "pitfall": "Identical probabilities for one measurement do not uniquely identify a state.",
+    "check": {
+      "q": "A pure qubit rotates around the Bloch sphere’s vertical axis. What stays constant?",
+      "options": [
+        "The relative phase of every superposition",
+        "The probability of measuring zero in the computational basis",
+        "The azimuth of every state"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The rotation generally changes this phase.",
+        "A vertical-axis rotation leaves the vertical coordinate unchanged.",
+        "An equatorial point moves around the equator."
+      ],
+      "kind": "application",
+      "explanation": "A vertical-axis rotation leaves the vertical coordinate unchanged."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3-c4xJa7Flk",
+      "title": "Single Systems | Understanding Quantum Information & Computation | Lesson 01",
+      "channel": "Qiskit",
+      "why": "Translate amplitudes into probabilities before counting outcomes."
+    },
+    "connections": {
+      "advanced-v07-computational-basis-measurement": "A computational-basis readout distinguishes zero from one but does not report the state’s phase.",
+      "advanced-quantum-measurement": "The probabilities for the two outcomes must add to one for a normalized single-qubit state.",
+      "advanced-v07-quantum-measurement-shots": "Repeating the preparation before each shot lets the measured fraction estimate the original outcome probability."
+    },
+    "problem": "A state has real amplitudes 0.6 for zero and 0.8 for one. Across 250 independent preparations, how many ones are expected?",
+    "solution": "The probability of one is 0.8² = 0.64. Multiplying by 250 gives an expectation of 160 ones.",
+    "pitfall": "The observed count can differ from the expectation. More shots reduce typical fractional variation.",
+    "check": {
+      "q": "An experiment predicts a 25% chance of outcome one. What does that imply for 800 independent runs?",
+      "options": [
+        "The expected count is 200",
+        "Exactly 200 ones must occur",
+        "The expected count is 400"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The expected count is 800 times 0.25 and individual batches vary.",
+        "A prediction about a mean is not a fixed quota.",
+        "That would require a probability of one half."
+      ],
+      "kind": "application",
+      "explanation": "The expected count is 800 times 0.25 and individual batches vary."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "bIxJDU5raQs",
+      "title": "Quantum Computing: What is Phase? Understanding Global and Relative Phases",
+      "channel": "Advanced Maths",
+      "why": "Look for a basis change that turns relative phase into a difference in outcomes."
+    },
+    "connections": {
+      "advanced-v05-global-phase": "A common phase multiplying the entire state cancels from predicted measurement probabilities.",
+      "advanced-v07-quantum-interference": "Adding amplitudes of opposite sign can cancel an outcome that would be possible along either path alone.",
+      "advanced-v07-relative-phase": "A change in relative phase can turn a later constructive contribution into a cancellation."
+    },
+    "problem": "Two qubits are prepared separately in the plus and minus states. A Hadamard is applied to each before a computational-basis measurement. Can the preparations be distinguished ideally?",
+    "solution": "Yes. Hadamard maps plus to zero and minus to one. Without the basis change both would give equal probabilities for zero and one.",
+    "pitfall": "Multiplying the entire state by a common phase would leave all measurement probabilities unchanged.",
+    "check": {
+      "q": "Two state vectors differ only by an overall factor of −1. How can a measurement on those states tell them apart?",
+      "options": [
+        "Measure the first qubit directly",
+        "Apply a Hadamard to both first",
+        "It cannot distinguish them"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Both produce the same distribution in that basis.",
+        "The common sign still multiplies the entire output.",
+        "A common phase factor leaves every measurement probability unchanged."
+      ],
+      "kind": "application",
+      "explanation": "A common phase factor leaves every measurement probability unchanged."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "SkNh6UhjKbc",
+      "title": "Quantum Computing: Understanding Quantum Gates - Pauli-X, Z, Hadamard, CNOT, SWAP, and Rotation Gate",
+      "channel": "Advanced Maths",
+      "why": "Trace the effect of each gate on a known starting state."
+    },
+    "connections": {
+      "advanced-v05-hadamard-gate": "A second Hadamard can reverse the first if the intervening operations leave the state unchanged.",
+      "advanced-v05-pauli-x-gate": "A Pauli X gate exchanges the zero and one basis states before measurement.",
+      "advanced-v07-pauli-z-gate": "The sign change introduced by Z can become visible after a later basis change.",
+      "advanced-quantum-gates": "An ideal gate preserves the total squared magnitude of the input amplitudes.",
+      "advanced-v07-unitary-quantum-gate": "Applying a unitary operation and then its inverse restores the initial state in an ideal circuit."
+    },
+    "problem": "An ideal qubit starts at zero. Apply Hadamard, then Z, then Hadamard. What is the final measurement?",
+    "solution": "The first Hadamard prepares plus. Z changes plus to minus. The second Hadamard maps minus to one, so the measurement gives one with certainty.",
+    "pitfall": "Z preserves the immediate computational-basis probabilities but changes the result of the later interference step.",
+    "check": {
+      "q": "An ideal qubit starts in ∣1⟩. What happens when two consecutive Hadamard gates act on it?",
+      "options": [
+        "It is equally likely to give either bit",
+        "It returns to ∣1⟩",
+        "It ends at ∣0⟩"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "That describes measurement after only the first gate.",
+        "The second Hadamard reverses the first.",
+        "Two Hadamards compose to the identity, not a flip."
+      ],
+      "kind": "application",
+      "explanation": "The second Hadamard reverses the first."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "r-DT7XnRka4",
+      "title": "Introduction to Quantum Circuits with Qiskit in Python",
+      "channel": "Epython Lab",
+      "why": "Separate how many operations appear from how many layers must run in order."
+    },
+    "connections": {
+      "advanced-v07-quantum-circuit": "Operations on separate qubits can share a layer when their dependencies and hardware permit it.",
+      "advanced-quantum-circuit-depth": "Two circuits with equal gate counts can have different depths because one has more independent gates."
+    },
+    "problem": "A circuit applies one single-qubit gate to each of three different qubits, then a two-qubit gate on the first two. With unrestricted connectivity, what are its gate count and minimum depth as drawn?",
+    "solution": "The three independent gates can occupy layer one. The final gate occupies layer two. There are four gates and two layers.",
+    "pitfall": "Depth in layers is not the physical duration. Different gates can take different amounts of time.",
+    "check": {
+      "q": "Five unit-time gates must act in order on one qubit. Two independent unit-time gates act on two other qubits. What is the minimum depth with unrestricted parallelism?",
+      "options": [
+        "5",
+        "7",
+        "3"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Both independent operations fit alongside the five-stage chain.",
+        "This counts every gate serially.",
+        "The five dependent operations cannot share layers."
+      ],
+      "kind": "application",
+      "explanation": "Both independent operations fit alongside the five-stage chain."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "OoQSdcKAIZc",
+      "title": "Correcting Quantum Errors | Understanding Quantum Information & Computation | Lesson 13",
+      "channel": "Qiskit",
+      "why": "Identify which measurement reveals an error while preserving encoded information."
+    },
+    "connections": {
+      "advanced-quantum-error-correction": "A syndrome can reveal the location of a correctable error without directly reading the encoded message."
+    },
+    "problem": "A three-bit repetition code allows at most one bit flip. Bits 1 and 2 disagree, and bits 2 and 3 agree. Which bit should change?",
+    "solution": "Bits 2 and 3 agree, so bit 1 is the outlier. Flipping it restores agreement. The pair of comparison results is an example of a classical error syndrome.",
+    "pitfall": "A repetition code for bit flips alone does not correct arbitrary quantum errors.",
+    "check": {
+      "q": "A three-bit repetition code stores either 000 or 111. With at most one bit flip, which codeword explains a readout of 101?",
+      "options": [
+        "000",
+        "Both are equally close",
+        "111"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This requires two flips.",
+        "Their distances are one and two.",
+        "The middle bit differs and the other two agree."
+      ],
+      "kind": "application",
+      "explanation": "The middle bit differs and the other two agree."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "jxqnzltpDdE",
+      "title": "How Quantum Teleportation Really Works",
+      "channel": "Qiskit",
+      "why": "Keep count of the shared resource and the ordinary information sent."
+    },
+    "connections": {
+      "advanced-quantum-teleportation": "A receiver needs the sender’s classical result to choose the operation that completes the transfer."
+    },
+    "problem": "One standard ideal teleportation sends one unknown qubit state using a shared Bell pair and two classical bits. What resources do three independent transfers consume?",
+    "solution": "They require three shared pairs and six classical bits. The receiving side uses each pair of bits to choose the correction.",
+    "pitfall": "Without the classical messages the receiver cannot complete the protocol.",
+    "check": {
+      "q": "In standard qubit teleportation, what information must reach the receiver after the sender’s joint measurement?",
+      "options": [
+        "No message after sharing the pair",
+        "Two classical outcome bits",
+        "An exact list of the state amplitudes"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The receiver still needs the measurement outcomes.",
+        "The outcomes specify which correction is needed.",
+        "The protocol works without learning those amplitudes."
+      ],
+      "kind": "application",
+      "explanation": "The outcomes specify which correction is needed."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MrPU343MaZ4",
+      "title": "Mathematics of Quantum Mechanics | Tensor Product in Quantum Mechanics | Maths of Quantum Physics",
+      "channel": "Physics for Students- Unleash your power!!",
+      "why": "Fix the order in which you write the two qubits."
+    },
+    "connections": {
+      "advanced-v07-quantum-tensor-product": "The order of the factors determines which written bit belongs to which qubit."
+    },
+    "problem": "The first qubit is in the plus state and the second is one. If the first is written on the left, which basis outcomes can occur?",
+    "solution": "Distribute the tensor product to obtain (|01⟩ + |11⟩)/√2. Outcomes 01 and 11 each have probability one half.",
+    "pitfall": "Swapping the written order changes the labels. Declare the order before comparing software output.",
+    "check": {
+      "q": "The first qubit is zero and the second is in an equal superposition of zero and one. Writing the first qubit on the left, which outcomes can occur?",
+      "options": [
+        "00 and 01",
+        "00 and 10",
+        "00 and 11"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Only the second position varies.",
+        "This varies the first qubit instead.",
+        "This would require the first bit to change with the second."
+      ],
+      "kind": "application",
+      "explanation": "Only the second position varies."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "owPC60Ue0BE",
+      "title": "The No Cloning Theorem",
+      "channel": "minutephysics",
+      "why": "Compare copying a known classical label with preserving an arbitrary superposition."
+    },
+    "connections": {
+      "advanced-no-cloning": "A gate that copies a classical label can produce entanglement instead of a second independent copy of an unknown state."
+    },
+    "problem": "A controlled-NOT with a target initialized to zero copies a computational-basis label. What happens when its control is the plus state?",
+    "solution": "The output is a correlated Bell pair with support on 00 and 11. Two independent plus states would also allow 01 and 10. The outputs are different.",
+    "pitfall": "Copying two orthogonal basis states correctly does not establish an operation that copies every unknown state.",
+    "check": {
+      "q": "Which proposed copying task is compatible with the no-cloning theorem?",
+      "options": [
+        "Copy a bit promised to be in one of two known orthogonal basis states",
+        "Perfectly duplicate every unknown pure qubit",
+        "Perfectly duplicate either of two distinct nonorthogonal pure states on demand"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Those alternatives can be distinguished perfectly.",
+        "A universal perfect copier is excluded.",
+        "Nonorthogonal alternatives cannot be cloned deterministically."
+      ],
+      "kind": "application",
+      "explanation": "Those alternatives can be distinguished perfectly."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MmEa4r5STfM",
+      "title": "Access Control Design: Fixing Broken Access Control",
+      "channel": "RAD Security",
+      "why": "Identify the decision point that has both the user identity and the requested record."
+    },
+    "connections": {
+      "cyber-v06-authorization-deny-by-default": "A newly introduced report type stays restricted until an explicit rule grants access to it.",
+      "cyber-access-control": "A service can check the actual user and record even when the request originates outside the normal dashboard.",
+      "cyber-v06-object-level-authorization": "A role that permits opening expense reports still needs a rule determining which reports the user may read.",
+      "cyber-v08-deep-dive-authorization-deny-by-default": "A new report without a defined permission should remain unavailable until the owner approves a grant.",
+      "cyber-v08-deep-dive-authorization-every-request": "Recheck the current permission on a later request because an assignment may have ended during the session.",
+      "cyber-v08-evidence-lab-authorization-deny-by-default": "A policy review should show how the system treats a resource for which no rule grants access.",
+      "cyber-v08-evidence-lab-authorization-every-request": "A new authorization record after a role change helps demonstrate that the service did not rely on an earlier decision."
+    },
+    "problem": "A staff member can view their own expense report. The dashboard hides other reports. What must the report service decide before returning a record?",
+    "solution": "The service checks the authenticated user’s permission for that specific report on this request. Without a matching grant it withholds the record.",
+    "pitfall": "A hidden dashboard control can help usability but cannot establish permission.",
+    "check": {
+      "q": "A grading service receives a valid faculty sign-in. What should it check before allowing an edit to a course grade?",
+      "options": [
+        "Whether the user has visited the grade page",
+        "Whether the request comes from campus",
+        "Permission to edit that course and record"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A previous page visit gives no edit right.",
+        "Location alone does not establish the instructor assignment.",
+        "Authentication alone does not establish the scope of authority."
+      ],
+      "kind": "application",
+      "explanation": "Authentication alone does not establish the scope of authority."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2-U2s0akMqE",
+      "title": "Cross-Site Scripting: Part 4 - How Output Encoding Stops XSS",
+      "channel": "webpwnized",
+      "why": "Compare rendering a string as text with interpreting it as markup."
+    },
+    "connections": {
+      "cyber-v06-contextual-output-encoding": "A name that belongs in a text node needs different handling if it is later used as a URL.",
+      "cyber-xss": "Keeping submitted text in a text-only rendering path prevents it from being treated as page instructions.",
+      "cyber-v08-deep-dive-xss-dangerous-contexts": "A text-only field has no business being inserted into an executable part of a document.",
+      "cyber-v08-deep-dive-xss-output-encoding": "The template should encode for the final output context after the application has assembled the display value.",
+      "cyber-v08-evidence-lab-xss-dangerous-contexts": "A review can trace a single display field through each place the page renders it.",
+      "cyber-v08-evidence-lab-xss-output-encoding": "A rendering test can check the visible characters and confirm that the roster still has the expected document structure."
+    },
+    "problem": "A class roster must display the literal course name “Art & Design <2026>” in a web page. How should the template handle it?",
+    "solution": "Use the framework’s ordinary auto-escaped text binding or a text-only DOM property. Check that the visible course name includes both angle brackets and the ampersand.",
+    "pitfall": "A text-node encoding rule is specific to that context. URLs and scripts have different requirements.",
+    "check": {
+      "q": "A comment must show formatting symbols exactly as typed inside a plain webpage paragraph. Which approach fits?",
+      "options": [
+        "Encode the comment as a URL",
+        "Assign the comment as text content",
+        "Interpret the comment as HTML"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "URL encoding changes the display and serves another context.",
+        "Text insertion treats the symbols as characters.",
+        "The browser may treat characters as markup."
+      ],
+      "kind": "application",
+      "explanation": "Text insertion treats the symbols as characters."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2eC8-9EnBPE",
+      "title": "How to use Prepared Statements in SQL and Avoid SQL Injection!",
+      "channel": "Coding Coach",
+      "why": "Notice where the query structure is fixed and where a value is supplied."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-sql-injection-parameterization": "A bound parameter lets a legitimate apostrophe remain part of the surname.",
+      "cyber-v08-evidence-lab-sql-injection-parameterization": "A useful review artifact shows the constant statement separately from its bound data values.",
+      "cyber-v06-parameterized-sql-queries": "Bind the search value through the database API while keeping the approved query structure fixed.",
+      "cyber-sql-injection": "A code review should trace whether any user-supplied value becomes part of the statement’s structure."
+    },
+    "problem": "A library lookup must match the surname O’Neil and other names with punctuation. Where should the surname enter the query?",
+    "solution": "Use the database driver’s parameter binding for the value in a fixed query. The driver handles the surname as data, preserving its spelling.",
+    "pitfall": "Deleting punctuation changes valid names and still leaves query construction dependent on input.",
+    "check": {
+      "q": "A report filters rows by customer name and date. How should it pass these two values to a relational database?",
+      "options": [
+        "Use typed parameters in a fixed query",
+        "Remove punctuation from names",
+        "Build query text by adding the strings"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Binding preserves the distinction between query structure and values.",
+        "That alters valid names and is not a substitute for parameters.",
+        "Values would become part of the query syntax."
+      ],
+      "kind": "application",
+      "explanation": "Binding preserves the distinction between query structure and values."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "fC6CFSN9BPI",
+      "title": "How to prevent SSRF Attacks in Node.js",
+      "channel": "Snyk",
+      "why": "Identify which destinations the application actually needs to contact."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-ssrf-url-validation": "Mapping a provider identifier to a configured service removes the need for clients to choose arbitrary destinations.",
+      "cyber-v08-evidence-lab-ssrf-url-validation": "A destination policy test should record which approved service handled the request without logging private document contents.",
+      "cyber-v06-ssrf-allowlisting": "A small set of approved storage providers makes destination decisions easier to audit than a collection of exceptions.",
+      "cyber-ssrf": "The file service acts with its own network permissions, so destination choice is an important part of its design."
+    },
+    "problem": "A document viewer imports files from two approved storage services. What input could it accept instead of a full user-supplied destination URL?",
+    "solution": "Accept a provider choice and an opaque file reference. Resolve the choice through a server-owned provider map, check access to the file and restrict outbound destinations to those services.",
+    "pitfall": "A familiar-looking string alone does not establish that a destination is approved.",
+    "check": {
+      "q": "An internal service retrieves maps only from an approved catalog. Which interface keeps destination selection under service control?",
+      "options": [
+        "Accept any address with a map-like filename",
+        "Accept destinations chosen by a hidden form field",
+        "Accept a catalog key and resolve it against server-managed entries"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A filename does not establish who serves it.",
+        "A form field is still client input.",
+        "Only known destinations can be selected this way."
+      ],
+      "kind": "application",
+      "explanation": "Only known destinations can be selected this way."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "NwEg5yKv_QE",
+      "title": "Back to Basics: Secrets Management",
+      "channel": "Amazon Web Services",
+      "why": "Trace ownership and use of a secret through a routine replacement."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-secret-rotation": "Confirm the scheduled export has switched credentials before retiring the previous one.",
+      "cyber-v08-deep-dive-secrets-centralization": "A central inventory makes it easier to find applications that still depend on a retiring secret.",
+      "cyber-v08-evidence-lab-secret-rotation": "A successful scheduled job using the replacement credential provides evidence that an infrequent consumer has migrated.",
+      "cyber-v08-evidence-lab-secrets-centralization": "Compare the managed inventory with deployment records to find consumers that lack a recorded owner.",
+      "cyber-v06-secrets-management-lifecycle": "Every credential needs a responsible owner and a planned end of use as well as a creation date."
+    },
+    "problem": "A reporting service and a scheduled export share an old service credential. How should the owner establish readiness to retire it?",
+    "solution": "Inventory both consumers, provision scoped replacements through the managed service, and verify a reporting request and an export cycle. Retire the old credential after the transition checks pass.",
+    "pitfall": "A passing web request says nothing about a scheduled consumer that runs overnight.",
+    "check": {
+      "q": "Two services share a credential and now need separate revocation. What change best supports that requirement?",
+      "options": [
+        "Rotate the shared credential more frequently",
+        "Issue distinct service identities with scoped access",
+        "Give the same credential two display names"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Rotation frequency does not separate revocation.",
+        "One service can be retired without disrupting the other.",
+        "Both names still depend on one secret."
+      ],
+      "kind": "application",
+      "explanation": "One service can be retired without disrupting the other."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "NlvngHl0cdc",
+      "title": "Cookies, Sessions, & Tokens Explained in 12 Minutes",
+      "channel": "Alex Rusin",
+      "why": "Locate the component that decides whether an existing session is still valid."
+    },
+    "connections": {
+      "cyber-v06-session-identifiers": "The browser’s identifier points to a session whose current status the service must evaluate.",
+      "cyber-session": "A session can preserve continuity across requests without making the original sign-in valid indefinitely.",
+      "cyber-v08-deep-dive-reauthentication": "A sensitive change can require fresh authentication even when a less sensitive view remains available.",
+      "cyber-v08-deep-dive-session-expiration": "An absolute lifetime can expire even when frequent activity has kept the inactivity timer from running out.",
+      "cyber-v08-deep-dive-session-identifier-security": "Treat a session identifier as sensitive and keep it out of ordinary analytics and support logs.",
+      "cyber-v08-evidence-lab-reauthentication": "The timestamp of the most recent authentication can differ from the timestamp of the most recent page request.",
+      "cyber-v08-evidence-lab-session-expiration": "Compare the last accepted activity with the next request using the same clock and the policy’s actual timeout.",
+      "cyber-v08-evidence-lab-session-identifier-security": "Redacted logs can demonstrate session creation and retirement without revealing the identifiers themselves."
+    },
+    "problem": "An application uses a 20-minute inactivity limit. The last accepted activity was at 10:05. At 10:30 the browser still holds a cookie. Should the application accept that session?",
+    "solution": "Twenty-five minutes have elapsed. Under this policy the session has expired. Require the expected sign-in flow before returning protected data.",
+    "pitfall": "A cookie can persist longer than the authorization represented by the server-side session.",
+    "check": {
+      "q": "A session has an absolute lifetime of two hours and an idle limit of 30 minutes. It begins at 09:00 and stays active. When must that session end at the latest?",
+      "options": [
+        "11:00",
+        "11:30",
+        "Only after 30 idle minutes"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Activity cannot extend the absolute limit.",
+        "The idle allowance does not get added to the absolute lifetime.",
+        "This ignores the independent lifetime cap."
+      ],
+      "kind": "application",
+      "explanation": "Activity cannot extend the absolute limit."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "5Kq64vOgE10",
+      "title": "What Is Zero Trust Architecture (ZTA) ? NIST 800-207 Explained",
+      "channel": "The CISO Perspective",
+      "why": "Identify the user, device, action and resource in a single access decision."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-zero-trust-authentication-and-authorization": "Confirming who requested an export is a separate step from establishing permission to release the records.",
+      "cyber-v08-deep-dive-zero-trust-continuous-evaluation": "A change in the device’s management status can require an existing access decision to be revisited.",
+      "cyber-v08-deep-dive-zero-trust-least-privilege": "An analyst who needs summary figures may have no reason to receive raw personnel records.",
+      "cyber-v08-deep-dive-zero-trust-no-implicit-trust": "Connecting from an office network alone supplies no grant to a particular export.",
+      "cyber-v08-deep-dive-zero-trust-resource-focus": "Start with the personnel dataset and work backward to the people and actions that legitimately require it.",
+      "cyber-v08-evidence-lab-zero-trust-authentication-and-authorization": "An authentication event and an export authorization record document two different decisions.",
+      "cyber-v08-evidence-lab-zero-trust-continuous-evaluation": "A timeline of device status changes and access decisions can show whether reevaluation actually occurred.",
+      "cyber-v08-evidence-lab-zero-trust-least-privilege": "Compare the permissions in the approved role with the operations recorded for a typical working day.",
+      "cyber-v08-evidence-lab-zero-trust-no-implicit-trust": "Compare equivalent requests from different networks to see which policy inputs explain the decisions.",
+      "cyber-v08-evidence-lab-zero-trust-resource-focus": "A resource inventory helps reviewers trace each protected dataset to an accountable owner and policy.",
+      "cyber-zero-trust-architecture": "Label the protected action precisely enough to distinguish viewing a summary from exporting its underlying records.",
+      "cyber-v06-zero-trust-per-session-decisions": "Conditions met for one session may have changed by the time a later session begins."
+    },
+    "problem": "An analyst has access to a public dashboard from any device. Policy restricts raw personnel exports to managed devices and approved roles. What does dashboard access establish about exports?",
+    "solution": "It establishes no export grant. Evaluate the export separately using the resource policy, current role and device state. With missing required evidence the request cannot proceed.",
+    "pitfall": "Membership in the same network or access to a neighboring resource does not satisfy the export rule.",
+    "check": {
+      "q": "A signed-in user moves from a managed workstation to an unfamiliar device. What should a device-sensitive access policy do?",
+      "options": [
+        "Automatically inherit the earlier decision",
+        "Grant all resources on the office network",
+        "Reevaluate access with the new device context"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The earlier decision used different device evidence.",
+        "Network location alone does not satisfy the device requirement.",
+        "A change in relevant evidence calls for a fresh decision."
+      ],
+      "kind": "application",
+      "explanation": "A change in relevant evidence calls for a fresh decision."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "WzHp-RybKTA",
+      "title": "Nist 800-207 (2/4) #ZeroTrust #PolicyDecisionPoint #PolicyEnforcementPoint #ContinuousMonitoring",
+      "channel": "Osprey Tango",
+      "why": "Separate evaluating a policy from carrying out the resulting decision."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-zero-trust-policy-administrator": "The policy administrator coordinates the approved connection using the policy engine’s decision.",
+      "cyber-v08-deep-dive-zero-trust-policy-decision": "A request for a new resource must be evaluated against that resource’s policy and current context.",
+      "cyber-v08-deep-dive-zero-trust-policy-enforcement-point": "The enforcement point is where a decision becomes an allowed, constrained or terminated connection.",
+      "cyber-v08-deep-dive-zero-trust-policy-engine": "A policy engine needs current identity and resource evidence to evaluate the request correctly.",
+      "cyber-v08-evidence-lab-zero-trust-policy-administrator": "Connection setup records can show whether the administrator acted on the expected decision.",
+      "cyber-v08-evidence-lab-zero-trust-policy-decision": "A decision record should identify the policy version that applied when the request arrived.",
+      "cyber-v08-evidence-lab-zero-trust-policy-enforcement-point": "An enforcement record can confirm whether the resulting connection was actually allowed or terminated.",
+      "cyber-v08-evidence-lab-zero-trust-policy-engine": "A review of the engine should identify which signals were available and how recent they were."
+    },
+    "problem": "A policy decision permits a researcher to read a particular dataset for one session. Which components decide, arrange and enforce that access in the NIST logical model?",
+    "solution": "The policy engine evaluates the request. The policy administrator coordinates establishment of the authorized path. The enforcement point enables and monitors the permitted connection.",
+    "pitfall": "These are logical responsibilities. A product may implement more than one.",
+    "check": {
+      "q": "A gateway receives a policy decision denying a file transfer. Which action belongs to the enforcement point?",
+      "options": [
+        "Rewrite the access policy to allow the transfer",
+        "Prevent that transfer",
+        "Define organizational risk appetite"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Changing policy is outside enforcement.",
+        "The enforcement point implements the decision on the data path.",
+        "That is a governance responsibility."
+      ],
+      "kind": "application",
+      "explanation": "The enforcement point implements the decision on the data path."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "HAg4Sf8LQNA",
+      "title": "Engineer's Approach To NIST 800-53",
+      "channel": "CyberInsight",
+      "why": "Pair each control objective with an artifact that would support it."
+    },
+    "connections": {
+      "cyber-v06-security-control-families": "A control family groups objectives, while an assessment needs evidence for the particular requirement under review.",
+      "cyber-v08-deep-dive-nist-access-control-family": "An approved role change should lead to the corresponding effective permissions for the intended user.",
+      "cyber-v08-deep-dive-nist-configuration-management-family": "A configuration baseline gives reviewers a reference against which to compare an observed setting.",
+      "cyber-v08-deep-dive-nist-identification-and-authentication-family": "The account involved in a role change should be attributable to an appropriately authenticated identity.",
+      "cyber-v08-deep-dive-nist-incident-response-family": "An assigned response lead and a tested communication route support a coordinated incident process.",
+      "cyber-v08-deep-dive-nist-system-and-communications-protection-family": "A documented communication boundary helps reviewers determine which information flows require protection.",
+      "cyber-v08-evidence-lab-nist-access-control-family": "Compare an access approval with current permissions to check whether the decision was implemented accurately.",
+      "cyber-v08-evidence-lab-nist-audit-and-accountability-family": "An event record needs enough context to reconstruct a decision without including unnecessary personal information.",
+      "cyber-v08-evidence-lab-nist-configuration-management-family": "A dated settings export can establish whether the approved baseline was present at the time of review.",
+      "cyber-v08-evidence-lab-nist-identification-and-authentication-family": "A sign-in policy describes a requirement, while a sampled authentication record can show its use.",
+      "cyber-v08-evidence-lab-nist-incident-response-family": "Exercise results and follow-up assignments show whether responders practiced and addressed a coordination gap.",
+      "cyber-v08-evidence-lab-nist-system-and-communications-protection-family": "Compare an approved data-flow diagram with observed service configuration to assess communication boundaries."
+    },
+    "problem": "An audit sample contains an approved role change, a configuration baseline and an event record. Which question can each artifact help answer?",
+    "solution": "The approval supports who was authorized. The baseline describes the intended settings. The event record can show what happened and when. Compare them with observed state to assess implementation.",
+    "pitfall": "A control-family name groups related objectives. It cannot replace evidence that a selected control operates.",
+    "check": {
+      "q": "An assessor needs evidence that an access review actually took place in June. Which record is most useful?",
+      "options": [
+        "A blank review form",
+        "A dated review listing the accounts, reviewer and decisions",
+        "A policy requiring monthly reviews"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "It shows the intended format alone.",
+        "It documents execution during the period under review.",
+        "This describes expectations without showing performance."
+      ],
+      "kind": "application",
+      "explanation": "It documents execution during the period under review."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "yyNNVTu6yZQ",
+      "title": "NIST CSF 2.0 Incident Response & Recovery Playbook Explained | Module 2.4",
+      "channel": "KryptoMindz Technologies",
+      "why": "Follow the handoff from noticing a problem through restoration."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-csf-detect-function": "Validating an unusual drop in service availability can turn a weak signal into a useful detection.",
+      "cyber-v08-deep-dive-csf-respond-function": "Coordinating staff and communicating impact are response activities even before the cause is settled.",
+      "cyber-v08-evidence-lab-csf-detect-function": "Compare the first observable anomaly with the time monitoring identified it to assess detection delay.",
+      "cyber-v08-evidence-lab-csf-respond-function": "A dated decision log shows who coordinated the response and what information was available.",
+      "cyber-v08-deep-dive-csf-recover-function": "Confirming restored record counts helps establish whether the recovered service can support its intended work.",
+      "cyber-v08-evidence-lab-csf-recover-function": "A recovery record should include the acceptance criteria and the evidence used to return the service to use."
+    },
+    "problem": "A monitor identifies unavailable records. Staff coordinate the incident, restore service and confirm record counts. Which observations support Detect, Respond and Recover?",
+    "solution": "The monitor and validation of the anomaly support Detect. Coordinating and managing the incident supports Respond. Restoring the service and verifying the records support Recover.",
+    "pitfall": "The functions describe outcomes that can overlap in time.",
+    "check": {
+      "q": "A team restores a failed service from a validated backup and confirms normal operation. Which CSF function best describes this work?",
+      "options": [
+        "Recover",
+        "Detect",
+        "Govern"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Restoration and confirmation bring affected services back.",
+        "Detection identifies a possible event.",
+        "Governance sets direction and oversight."
+      ],
+      "kind": "application",
+      "explanation": "Restoration and confirmation bring affected services back."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Opxe83b6OGE",
+      "title": "Building a Cybersecurity Incident Response Plan",
+      "channel": "Exabeam",
+      "why": "Identify who owns decisions before an incident and who records them during one."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-incident-response-integration": "An incident plan becomes actionable when operations and support know where their responsibilities meet.",
+      "cyber-v08-evidence-lab-incident-response-integration": "A rehearsal that includes both operations and support can reveal gaps between two otherwise complete procedures.",
+      "cyber-incident-response": "Recurring incidents can change which service risks deserve the next investment.",
+      "cyber-v06-incident-response-preparation": "Assign a backup lead before the primary coordinator becomes unavailable.",
+      "cyber-v06-incident-triage": "The breadth of affected users and urgency of the service help determine which incident is handled first."
+    },
+    "problem": "A checkout service becomes unreliable during a sale. Operations and support each expect the other to lead. What should a preparation exercise settle?",
+    "solution": "Assign a lead and backup, define how to declare the incident, establish update ownership and practice a handoff. Time the exercise and record any ownership gaps.",
+    "pitfall": "A list of phone numbers does not say who can make a decision.",
+    "check": {
+      "q": "During a service interruption, two teams issue conflicting updates. Which change to the incident plan addresses this most directly?",
+      "options": [
+        "Increase storage capacity",
+        "Add a second status channel without an owner",
+        "Name a communications lead and define an update schedule"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Capacity alone cannot coordinate statements.",
+        "More channels can still carry conflicting accounts.",
+        "This establishes who coordinates messages and when."
+      ],
+      "kind": "application",
+      "explanation": "This establishes who coordinates messages and when."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "9RfsRn7m7OE",
+      "title": "What Is SIEM?",
+      "channel": "IBM Technology",
+      "why": "Distinguish a monitoring alert from a conclusion about its cause."
+    },
+    "connections": {
+      "cyber-lab-log-triage": "A travel record can explain location while leaving device or sign-in evidence unresolved.",
+      "cyber-siem": "Events from identity and device systems need compatible timestamps before an analyst can compare them reliably."
+    },
+    "problem": "A sign-in alert names a new region. Two authorized support records indicate the employee is traveling. Is that enough to close the alert?",
+    "solution": "Travel explains one signal. Check time, device and authentication context against the approved activity and follow the organization’s escalation criteria if they disagree.",
+    "pitfall": "Location alone cannot confirm either misuse or a legitimate session.",
+    "check": {
+      "q": "A monitoring console shows 30 alerts with the same event ID and timestamp after a collector retry. What should an analyst check before reporting 30 incidents?",
+      "options": [
+        "Discard the entire set immediately",
+        "Compare original records and ingestion history for duplicates",
+        "Count all alerts as separate incidents"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A genuine original event may still require review.",
+        "Repeated delivery can multiply alerts without multiplying underlying events.",
+        "The delivery history may explain the repetition."
+      ],
+      "kind": "application",
+      "explanation": "Repeated delivery can multiply alerts without multiplying underlying events."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "DMqh3QM88QE",
+      "title": "What is Endpoint Detection and Response? Explaining EDR in a Few Minutes",
+      "channel": "Bitdefender Enterprise",
+      "why": "Identify the difference between a reporting endpoint and an endpoint listed in inventory."
+    },
+    "connections": {
+      "cyber-edr": "Separate missing devices from enrolled devices with stale reports because those gaps require different follow-up."
+    },
+    "problem": "An inventory lists 500 laptops. The EDR console lists 490 of them. Of those, 465 have sent a current health report. What coverage can be demonstrated?",
+    "solution": "Current evidence covers 465 ÷ 500 = 93%. Ten inventory devices are missing from the console and 25 listed devices lack current health data. Reconcile both groups.",
+    "pitfall": "Counting installed agents overstates current visibility when reports have gone stale.",
+    "check": {
+      "q": "Of 200 in-scope hosts, 180 have agents and 162 report healthy status. What percentage of the entire fleet is healthy according to the report?",
+      "options": [
+        "81%",
+        "90%",
+        "100%"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Divide 162 by the 200 in-scope hosts.",
+        "That is the installed share or the healthy share among installed agents.",
+        "The inventory includes hosts without current healthy reports."
+      ],
+      "kind": "application",
+      "explanation": "Divide 162 by the 200 in-scope hosts."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "9Jva1tSeAWk",
+      "title": "Hashing vs Encryption Explained in 5 Minutes",
+      "channel": "Vinsloev Academy",
+      "why": "Identify whether the recipient needs the original content or a comparison value."
+    },
+    "connections": {
+      "cyber-hash-encrypt": "A file comparison value supports an integrity check, while confidential storage requires the ability to recover data for authorized readers."
+    },
+    "problem": "A publisher offers a file and a checksum. A different system must store a confidential file for later reading. Can one checksum perform both jobs?",
+    "solution": "A checksum compared with an independently trusted reference can help check file integrity. Confidential storage needs access controls and a supported encryption service that permits authorized recovery.",
+    "pitfall": "A checksum does not conceal the original file or by itself establish who published it.",
+    "check": {
+      "q": "A confidential document must be unreadable to unauthorized storage users. Which protection directly serves that aim?",
+      "options": [
+        "A published checksum alone",
+        "A second unprotected copy",
+        "Encryption with properly controlled key access"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A checksum does not hide readable contents.",
+        "Redundancy addresses availability rather than secrecy.",
+        "Confidentiality depends on restricting who can recover the contents."
+      ],
+      "kind": "application",
+      "explanation": "Confidentiality depends on restricting who can recover the contents."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "yzl2bS7oPf8",
+      "title": "Govern - NIST CSF 2.0s Brand New Function!",
+      "channel": "Sprinto",
+      "why": "Identify which decision belongs to organizational leadership."
+    },
+    "connections": {
+      "cyber-v06-cybersecurity-govern-function": "Service owners can translate a business deadline into a recovery expectation that technical teams can test.",
+      "cyber-v08-deep-dive-csf-core-outcomes": "A framework outcome describes a result that different organizations may achieve with different processes.",
+      "cyber-v08-evidence-lab-csf-core-outcomes": "Tie the observed result to a specific outcome before counting a planned activity as implemented.",
+      "cyber-v08-evidence-lab-csf-govern-function": "Meeting records can establish who accepted a service risk and when that decision should be reviewed.",
+      "cyber-csf2": "Governance connects decisions about acceptable risk to priorities across the other framework functions."
+    },
+    "problem": "A university must decide how much service interruption it can tolerate during enrollment. Who should set that expectation and how should teams use it?",
+    "solution": "Service owners and accountable leaders agree on the acceptable impact, responsibilities and priorities. Technical teams use those expectations to select measures and test recovery.",
+    "pitfall": "A technical default cannot establish how much disruption the institution is willing to accept.",
+    "check": {
+      "q": "Who should own a decision about accepting residual business risk after safeguards are in place?",
+      "options": [
+        "Whichever analyst filed the report",
+        "The accountable risk owner with delegated authority",
+        "The monitoring tool"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Reporting a risk does not confer acceptance authority.",
+        "Acceptance requires authority over the affected business outcome.",
+        "A tool can provide evidence but cannot assume accountability."
+      ],
+      "kind": "application",
+      "explanation": "Acceptance requires authority over the affected business outcome."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "K9Uz6Xfx4Ko",
+      "title": "Information Classification in Cybersecurity Explained!",
+      "channel": "Always Secured Automation",
+      "why": "Follow one record through its intended uses and recipients."
+    },
+    "connections": {
+      "cyber-data-classification": "A public meeting time and a private attendee address need different handling even in one spreadsheet."
+    },
+    "problem": "A department has public event dates and private attendee contact details. What belongs in a public calendar export?",
+    "solution": "Export the approved dates and event descriptions. Keep contact details in the restricted registration system under the applicable classification and handling rules.",
+    "pitfall": "Classifying a whole folder as public can overlook a sensitive field inside one file.",
+    "check": {
+      "q": "A published chart is built from confidential individual records. What should happen before release?",
+      "options": [
+        "Review the aggregate for disclosure risk under the classification policy",
+        "Treat all charts as automatically public",
+        "Rely on the chart’s filename"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Small groups and labels can still reveal individual information.",
+        "Changing the format does not establish safe disclosure.",
+        "The name cannot establish what can be inferred."
+      ],
+      "kind": "application",
+      "explanation": "Small groups and labels can still reveal individual information."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "EwGFI0KHZlc",
+      "title": "NIST CSF 2.0 Profiles: Turn Security Controls into Strategy | Module 4.1",
+      "channel": "KryptoMindz Technologies",
+      "why": "Compare an organization’s current outcomes with the outcomes it wants."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-csf-organizational-profile": "Comparing today’s evidence with an agreed target makes a missing recovery exercise visible.",
+      "cyber-v08-evidence-lab-csf-organizational-profile": "A profile comparison should name the service and evidence behind each claimed gap.",
+      "cyber-v08-evidence-lab-csf-tiers": "A tier characterizes how risk is governed and managed rather than counting the services that passed a test."
+    },
+    "problem": "A team’s current profile records recovery tests for payroll only. Its target includes payroll and enrollment. What is the specific gap and what would demonstrate progress?",
+    "solution": "Enrollment lacks a demonstrated recovery test. Assign an owner, set success criteria and retain the result of the exercise for the next profile update.",
+    "pitfall": "An overall tier or maturity label cannot identify which service lacks evidence.",
+    "check": {
+      "q": "A team wants to list the desired cybersecurity outcomes for a new service. Which CSF resource fits that job?",
+      "options": [
+        "A Current Profile alone",
+        "A Tier alone",
+        "A Target Profile"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "It describes the present state.",
+        "It characterizes the rigor of risk governance and management.",
+        "It expresses the outcomes the organization wants to achieve."
+      ],
+      "kind": "application",
+      "explanation": "It expresses the outcomes the organization wants to achieve."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "aobp-14t8Bk",
+      "title": "NIST SP 800-63-4 Digital Identity Guidelines: Overview and DIRM",
+      "channel": "Enterprise Security Architecture",
+      "why": "Separate the assurance required for a transaction from a list of available sign-in methods."
+    },
+    "connections": {
+      "cyber-v06-authenticator-assurance-levels": "The necessary level follows from the risk of the requested action, which may exceed the assurance of an existing session.",
+      "cyber-v08-deep-dive-authenticator-assurance-level-1": "Evidence sufficient for a lower-assurance dashboard session may be insufficient for changing payment details.",
+      "cyber-v08-deep-dive-authenticator-assurance-level-2": "When a transaction requires AAL2, check that the approved flow satisfies its distinct-factor and other applicable requirements.",
+      "cyber-v08-deep-dive-authenticator-assurance-level-3": "A claim of AAL3 needs evidence of the required authenticator properties and protocol, beyond a count of prompts.",
+      "cyber-v08-evidence-lab-authenticator-assurance-level-1": "Check the actual authentication event before attributing a particular assurance level to a whole account.",
+      "cyber-v08-evidence-lab-authenticator-assurance-level-2": "A policy allowing multiple methods needs evidence that the required combination was used for the sampled session.",
+      "cyber-v08-evidence-lab-authenticator-assurance-level-3": "A high-assurance review should include the deployed authenticator’s documented properties as well as the account policy."
+    },
+    "problem": "A policy requires a higher authentication assurance level for changing a payment destination than for reading a dashboard. A session satisfies only the dashboard requirement. What should happen?",
+    "solution": "Evaluate the session against the change policy. Require an approved step-up flow and establish the required assurance before allowing the change, or decline it.",
+    "pitfall": "The number of screens in a sign-in flow does not establish its assurance level.",
+    "check": {
+      "q": "A valid session meets the assurance required for viewing a balance. A transfer requires stronger assurance. What should the service do before proceeding?",
+      "options": [
+        "Accept the existing session solely because it is recent",
+        "Ask for the account nickname",
+        "Require a successful step-up that meets the transfer policy"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Freshness alone does not increase assurance.",
+        "A display label is not a stronger authenticator.",
+        "The higher-risk action needs evidence at the required level."
+      ],
+      "kind": "application",
+      "explanation": "The higher-risk action needs evidence at the required level."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3su65HZyQU0",
+      "title": "NIST SP 800-63B Explained | New Password & Authentication Rules",
+      "channel": "ProfessorBlackOps - CyberSecurity for the people",
+      "why": "Distinguish a password length policy from screening likely choices."
+    },
+    "connections": {
+      "cyber-nist-passwords": "Check the current applicable guideline before carrying a password rule from an earlier system into a new enrollment process.",
+      "cyber-v08-deep-dive-memorized-secret": "A long memorized phrase can still be unsuitable if it is a widely used choice.",
+      "cyber-v08-evidence-lab-memorized-secret": "Policy tests can use synthetic examples to check length and blocklist behavior without collecting anyone’s password.",
+      "cyber-v06-password-blocklists": "A blocklist decision applies to the candidate being enrolled, independent of its apparent complexity."
+    },
+    "problem": "A candidate password meets the applicable minimum length but appears on the organization’s approved blocklist. Should enrollment accept it?",
+    "solution": "Reject that candidate and give clear guidance for choosing a different password. Check the replacement against both the applicable length rule and the blocklist.",
+    "pitfall": "Passing one requirement cannot offset failing another independent check.",
+    "check": {
+      "q": "A new password is on the service’s list of commonly compromised values. What should the enrollment screen do?",
+      "options": [
+        "Save it and warn the user only next year",
+        "Explain the rejection and request a different password",
+        "Accept the value if a reminder is set"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The selection check belongs at enrollment.",
+        "The blocked value should be replaced during selection.",
+        "A reminder does not change the blocked value."
+      ],
+      "kind": "application",
+      "explanation": "The blocked value should be replaced during selection."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "bWdaNbGi0bk",
+      "title": "Types of Multi-Factor Authentication (MFA)",
+      "channel": "Keeper Security",
+      "why": "Classify factors by the evidence they provide."
+    },
+    "connections": {
+      "cyber-v08-evidence-lab-authentication-factor": "An enrollment record should identify the factor categories involved, without retaining the private responses themselves.",
+      "cyber-mfa": "A registered device can supply possession evidence distinct from a password the user knows."
+    },
+    "problem": "An enrollment screen asks for a password and a second memorized passphrase. Does this demonstrate two distinct factors?",
+    "solution": "Both are knowledge evidence. A policy requiring distinct factors needs an approved additional factor such as possession of a registered authenticator.",
+    "pitfall": "Two prompts do not necessarily represent two factors.",
+    "check": {
+      "q": "Which pair represents two different authentication factor categories?",
+      "options": [
+        "A password and proof of possession of a registered security key",
+        "A password and a memorized PIN",
+        "Two memorized answers"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The user demonstrates knowledge and possession.",
+        "Both are knowledge factors.",
+        "Repeating the same category does not add a different factor."
+      ],
+      "kind": "application",
+      "explanation": "The user demonstrates knowledge and possession."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rsJcXHUZhRY",
+      "title": "A Developer's Guide to WebAuthN",
+      "channel": "OktaDev",
+      "why": "Identify which property binds the sign-in to the intended service."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-protected-authentication-channel": "An authenticated protected channel helps the client establish which service receives authentication data.",
+      "cyber-v08-deep-dive-replay-resistance": "A verifier can require evidence tied to a fresh challenge for the current authentication event.",
+      "cyber-v08-deep-dive-verifier-impersonation-resistance": "A verifier-bound authenticator limits which service can receive a valid response for that identity.",
+      "cyber-v08-evidence-lab-protected-authentication-channel": "Review the approved transport configuration and verification behavior for the entire authentication path.",
+      "cyber-v08-evidence-lab-replay-resistance": "An authentication design review can confirm how the verifier ties a response to a particular transaction.",
+      "cyber-v08-evidence-lab-verifier-impersonation-resistance": "Product documentation and deployment settings together can establish whether verifier binding is required in actual use.",
+      "cyber-phishing-resistant": "A phishing-resistant flow must bind the authentication to the intended service through the approved protocol.",
+      "cyber-v06-replay-resistant-authentication": "A method can reject reused responses without necessarily binding them to the intended verifier."
+    },
+    "problem": "A team evaluates two methods. One asks a user to transcribe a temporary code. The other is a managed sign-in flow with verifier-name binding. What should the team verify for a phishing-resistance requirement?",
+    "solution": "Confirm the approved authenticator and service actually enforce verifier binding in the deployed flow. Document fallback and recovery methods separately. A short-lived code alone does not establish that property.",
+    "pitfall": "Freshness and verifier binding answer different questions.",
+    "check": {
+      "q": "What property should a reviewer look for when an authentication method must be bound to a specific service?",
+      "options": [
+        "A longer manually entered code alone",
+        "A branded sign-in page",
+        "Cryptographic binding to the intended verifier identity"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Length does not bind the result to the intended service.",
+        "Visual appearance cannot establish verifier binding.",
+        "The authenticator’s output is tied to the relying service."
+      ],
+      "kind": "application",
+      "explanation": "The authenticator’s output is tied to the relying service."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-aPHg0uRYUI",
+      "title": "Role-Based Access Control (RBAC) Explained: How It Works and Why It Matters for Security",
+      "channel": "Harness",
+      "why": "Separate role membership from the permissions attached to the role."
+    },
+    "connections": {
+      "cyber-v06-least-privilege": "A permission can be excessive even when its holder belongs to the correct department.",
+      "cyber-rbac": "Splitting status review from refund approval allows a role change without granting both powers together."
+    },
+    "problem": "A help desk must view ticket status but cannot approve refunds. The existing Billing role includes both powers. What access fits the job?",
+    "solution": "Grant or define a status-reader role containing only the required read permission. Verify a representative user can view status and cannot authorize a refund.",
+    "pitfall": "A convenient role name may conceal unrelated permissions.",
+    "check": {
+      "q": "A temporary reviewer needs read access to invoices for two weeks. Which assignment best fits least privilege?",
+      "options": [
+        "A shared staff account",
+        "A time-limited invoice viewer role",
+        "A permanent finance administrator role"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "It prevents clear individual attribution and scope control.",
+        "The permissions and duration both match the task.",
+        "It grants excessive authority and duration."
+      ],
+      "kind": "application",
+      "explanation": "The permissions and duration both match the task."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "gEIfV3ZSt-8",
+      "title": "OAuth 2.0 + PKCE Explained: Authentication, Tokens & Security | API Authentication",
+      "channel": "CsMadeEz",
+      "why": "Mark where the user grants access and where the client receives the limited permission."
+    },
+    "connections": {
+      "cyber-oauth": "A client can receive limited access to a calendar without receiving the user’s account password.",
+      "cyber-v06-oauth-authorization-code": "A short-lived authorization code is an intermediate grant that the supported client exchanges through the provider.",
+      "cyber-v06-oauth-pkce": "PKCE links the authorization request to the later code exchange performed by the initiating client.",
+      "cyber-v06-lab-trace-an-oauth-code-exchange": "Follow the client, authorization service and resource service separately to see which party makes each decision."
+    },
+    "problem": "A calendar client needs to display events but never edit them. What access should the application request, and how should it handle a refusal?",
+    "solution": "Request the provider’s documented read-only calendar scope using its supported authorization flow. If permission is denied, explain why events are unavailable and leave unrelated features working.",
+    "pitfall": "A successful sign-in does not imply that the user granted a calendar permission.",
+    "check": {
+      "q": "A photo organizer only needs to list albums. The provider offers separate list, upload and delete scopes. Which should it request?",
+      "options": [
+        "List only",
+        "List and upload",
+        "All scopes for future features"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The single scope covers the stated capability.",
+        "Uploading is outside the task.",
+        "Potential future needs do not justify present access."
+      ],
+      "kind": "application",
+      "explanation": "The single scope covers the stated capability."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Jefr7wFLu3M",
+      "title": "Public Key Infrastructure - What is a PKI? - Cryptography - Practical TLS",
+      "channel": "Practical Networking",
+      "why": "Identify the subject name and the trust relationship in a certificate check."
+    },
+    "connections": {
+      "cyber-pki": "A trusted chain and a valid service name each establish a different part of certificate acceptance."
+    },
+    "problem": "A service presents an in-date certificate from an accepted issuer, but the requested service name is absent from the permitted names. Should the client accept it?",
+    "solution": "No. Use the platform’s standard certificate verification and correct the service name or certificate configuration. Issuer trust and name matching are separate requirements.",
+    "pitfall": "An unexpired certificate alone does not establish the identity of the requested service.",
+    "check": {
+      "q": "A certificate has the expected service name but expired yesterday. What should a client using normal certificate validation do?",
+      "options": [
+        "Accept it because the name matches",
+        "Trust it because the site has a familiar logo",
+        "Reject the connection and flag renewal"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Naming and validity checks are both required.",
+        "A logo provides no certificate validation.",
+        "The validity period is an independent requirement."
+      ],
+      "kind": "application",
+      "explanation": "The validity period is an independent requirement."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "FvstbO787Qo",
+      "title": "Salting, peppering, and hashing passwords",
+      "channel": "mCoding",
+      "why": "Distinguish verifying a password from recovering a stored secret."
+    },
+    "connections": {
+      "cyber-password-storage": "A password verifier can support sign-in without storing a readable copy that support staff could retrieve."
+    },
+    "problem": "A team wants to email users their existing passwords when they forget them. How should a managed sign-in system handle this request?",
+    "solution": "Provide an approved account recovery and reset process. A properly designed password verifier supports checking a submitted password without retrieving and emailing the original.",
+    "pitfall": "A password reset and disclosure of an existing password are fundamentally different operations.",
+    "check": {
+      "q": "After a verified account recovery, which design prevents reuse of the same reset authorization?",
+      "options": [
+        "Send the existing password as confirmation",
+        "Consume the single-use reset token on success",
+        "Keep the link valid indefinitely"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Recovery should not disclose existing secrets.",
+        "A completed reset invalidates that authorization.",
+        "This leaves an old authorization active."
+      ],
+      "kind": "application",
+      "explanation": "A completed reset invalidates that authorization."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "aoCt6SbruJQ",
+      "title": "Risk Matrix Explained | Likelihood vs Severity | 5x5 Risk Matrix | Safety Knowledge Series Episode-5",
+      "channel": "HSE Paramount",
+      "why": "Check the definitions of the two axes before combining ratings."
+    },
+    "connections": {
+      "cyber-v06-lab-build-a-risk-matrix": "Define the likelihood and impact scales before plotting events so the same score means the same thing to each reviewer.",
+      "cyber-v08-evidence-lab-cybersecurity-risk-communication": "Explain which event needs attention first and what assumption about business impact could change that conclusion."
+    },
+    "problem": "A local planning rubric multiplies likelihood and impact scores. Event A has ratings 2 and 5. Event B has ratings 4 and 3. Which ranks higher under the rubric?",
+    "solution": "A scores 10 and B scores 12. B ranks higher by that rule. Discuss A separately if severe-impact events trigger an escalation requirement.",
+    "pitfall": "A score of 12 does not imply a 20% higher expected cash loss than a score of 10.",
+    "check": {
+      "q": "A team’s rubric assigns high priority only when both impact and likelihood are high. An event has high impact and low likelihood. What follows from that rule?",
+      "options": [
+        "It fails the high-priority condition",
+        "It is automatically high priority",
+        "It has no possible impact"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Only one of the two required conditions is met.",
+        "The rule also requires high likelihood.",
+        "Low likelihood does not erase a severe consequence."
+      ],
+      "kind": "application",
+      "explanation": "Only one of the two required conditions is met."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "fxhjILUGL4s",
+      "title": "Network Segmentation Explained: DMZs, NAT, VLANs & Security Zones | CompTIA Security+",
+      "channel": "Professor Piggy",
+      "why": "Identify the explicit service dependency between two network zones."
+    },
+    "connections": {
+      "cyber-segmentation": "An authorized staff print job is a useful positive control when checking that guest access is restricted."
+    },
+    "problem": "Guest devices need public internet access, while office printers should serve staff only. What should an acceptance test demonstrate?",
+    "solution": "Show that a guest can reach the approved public test destination, guest access to the printer is denied by policy and an authorized staff device can print. Record the expected outcomes and evidence.",
+    "pitfall": "Separate network names alone cannot establish that the policy is enforced.",
+    "check": {
+      "q": "Two departments should share a print service while keeping their workstations isolated. Which policy supports both needs?",
+      "options": [
+        "Permit the required print service from each segment and retain isolation between them",
+        "Join all endpoints to one unrestricted segment",
+        "Block access to the printer from both departments"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The exception is limited to the shared service.",
+        "That removes the required separation.",
+        "That defeats the sharing requirement."
+      ],
+      "kind": "application",
+      "explanation": "The exception is limited to the shared service."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "VzWqnT5dErI",
+      "title": "Explaining TLS 1.3",
+      "channel": "F5 DevCentral Community",
+      "why": "Distinguish data traveling between endpoints from data stored at an endpoint."
+    },
+    "connections": {
+      "cyber-v06-tls-1-3-protected-application-data": "Once a protected connection delivers application data, the receiving application is responsible for handling that information appropriately.",
+      "cyber-tls": "Transport protection cannot remove a sensitive field that the destination chooses to store in a log."
+    },
+    "problem": "A form uses HTTPS, but its application records full submissions in ordinary logs. Which exposure remains after a protected connection succeeds?",
+    "solution": "The server receives the submitted data and can write it to logs. Limit logged fields, restrict log access and apply retention rules. Transport protection does not govern later storage.",
+    "pitfall": "A browser connection indicator describes the connection, not every use of the submitted information.",
+    "check": {
+      "q": "A team enables HTTPS for uploads. Which separate question still matters for the stored files?",
+      "options": [
+        "What color is the upload button?",
+        "Does a successful transfer automatically restrict all future readers?",
+        "Who can read the files after the service saves them?"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Visual styling does not determine storage access.",
+        "Delivery alone cannot impose storage permissions.",
+        "Transport protection ends at the receiving service."
+      ],
+      "kind": "application",
+      "explanation": "Transport protection ends at the receiving service."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "K4ilFsm2GvA",
+      "title": "Firewall Fundamentals Explained | Network Security for Beginners",
+      "channel": "Antisyphon Training",
+      "why": "Trace which traffic a rule is intended to allow or deny."
+    },
+    "connections": {
+      "cyber-firewall": "In an ordered policy, the effect of a rule depends on which requests can reach it."
+    },
+    "problem": "In a paper policy with first-match rules, a general deny precedes an exception for the reporting service. Which outcome applies to a request matching both?",
+    "solution": "The first matching rule denies it. The policy owner must reconcile the intended exception with rule order and verify both the allowed case and the remaining denials.",
+    "pitfall": "An exception listed somewhere in a policy may be unreachable.",
+    "check": {
+      "q": "A first-match rule set allows staff printing, then denies other printing. A staff print job matches both descriptions if the second rule is a catch-all. What happens?",
+      "options": [
+        "Both actions apply simultaneously",
+        "It is allowed by the first rule",
+        "It is denied by the last rule"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "First-match evaluation chooses just one action.",
+        "Evaluation stops at the first match.",
+        "This assumes last-match evaluation."
+      ],
+      "kind": "application",
+      "explanation": "Evaluation stops at the first match."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hk4cE3XmDzg",
+      "title": "Ransomware and Backup Recovery",
+      "channel": "Chris Titus Tech",
+      "why": "Identify what evidence would establish a usable recovery point."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-ransomware-backups": "A separate backup copy is useful only if the recovery team can access and validate it when needed.",
+      "cyber-v08-deep-dive-ransomware-recovery-testing": "Opening files checks readability, while comparing their contents with trusted records tests whether the correct version was restored.",
+      "cyber-v08-evidence-lab-ransomware-backups": "Compare the backup inventory with the required dataset list to identify omissions before the next exercise.",
+      "cyber-v08-evidence-lab-ransomware-recovery-testing": "A recovery rehearsal should record failed items individually so the owner can verify each correction later.",
+      "cyber-v06-ransomware-backup-resilience": "Test whether recovery remains possible when the primary copy and its usual access path are unavailable."
+    },
+    "problem": "A backup job reports success for 12 files. An isolated restore opens 11, but the last file cannot be read. Has the complete set passed recovery testing?",
+    "solution": "No. The test demonstrates 11 readable files out of 12. Investigate the failed file, validate a complete set against an independent inventory and repeat the recovery exercise.",
+    "pitfall": "Successful copying is only one stage of recovery.",
+    "check": {
+      "q": "A recovery objective allows four hours of downtime and 30 minutes of data loss. A test takes three hours and loses 45 minutes. Which target fails?",
+      "options": [
+        "The data-loss target only",
+        "The downtime target only",
+        "Neither target"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Recovery is timely, but the recovered point is too old.",
+        "Three hours is below the four-hour limit.",
+        "The extra 15 minutes of lost data exceeds the allowed window."
+      ],
+      "kind": "application",
+      "explanation": "Recovery is timely, but the recovered point is too old."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "yo6tVpky0LI",
+      "title": "Vulnerability Prioritization: How to Rank Risk in 4 Steps",
+      "channel": "Heimdal®",
+      "why": "Separate a vulnerability identifier from severity and business priority."
+    },
+    "connections": {
+      "cyber-cve-cvss": "A CVE identifier names an issue, while a CVSS score describes technical severity under stated assumptions.",
+      "cyber-v06-vulnerability-management": "Assigning a remediation owner makes it possible to track a finding through verification and closure.",
+      "cyber-vulnerability-management": "A deployed update is an intermediate milestone until an authorized check confirms the affected asset has been remediated."
+    },
+    "problem": "Two issues have the same technical severity. One affects a retired asset and the other affects an active service with a confirmed exposure. Which gets immediate owner attention?",
+    "solution": "Verify retirement evidence and prioritize the active affected service for remediation under the organization’s policy. Assign an owner and track verification of the fix.",
+    "pitfall": "An identifier names a record. Neither its number nor the severity alone describes local business risk.",
+    "check": {
+      "q": "An advisory lists affected versions 2.0 through 2.4 inclusive. A team inventories versions 1.9, 2.3 and 2.5. Which is in the listed range?",
+      "options": [
+        "1.9",
+        "2.5",
+        "2.3"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Being older does not place it inside the stated range.",
+        "This exceeds the upper bound.",
+        "This falls between the two inclusive bounds."
+      ],
+      "kind": "application",
+      "explanation": "This falls between the two inclusive bounds."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "TXpb7ooZZRg",
+      "title": "OWASP Ottawa April 2026 - Threat Modeling in Practice",
+      "channel": "OWASP Ottawa",
+      "why": "Identify what the system must protect before choosing a safeguard."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-threat-modeling": "A privacy requirement becomes checkable when it states exactly who may read a particular draft.",
+      "cyber-v08-evidence-lab-threat-modeling": "A design review can connect a sensitive information flow with its responsible owner and acceptance criteria.",
+      "lab-threat-model": "Separate the student’s draft from the adviser assignment record, since the service needs both to make its decision.",
+      "cyber-v06-threat-modeling": "Identify which component must know the current assignment before it releases the student’s work.",
+      "cyber-threat-model": "A change of adviser is a useful reminder that permissions should reflect the current relationship."
+    },
+    "problem": "A school document service promises that only a student and their assigned adviser can see a draft. What is one checkable design requirement?",
+    "solution": "For each request, the service must confirm the current assignment or document ownership before it returns a draft. Test this rule with approved synthetic roles and record the result.",
+    "pitfall": "An architectural diagram becomes more useful when each sensitive data flow has a verifiable protection requirement.",
+    "check": {
+      "q": "A new vendor will receive student attendance data. What should change in the system’s privacy threat model?",
+      "options": [
+        "Leave the diagram unchanged because the original database stays put",
+        "Document the new data flow, trust boundary, purpose and retention expectations",
+        "Update the dashboard color scheme"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The new transfer adds exposure outside that database.",
+        "The new recipient changes where data travels and who handles it.",
+        "This does not capture the new recipient."
+      ],
+      "kind": "application",
+      "explanation": "The new recipient changes where data travels and who handles it."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nGLHuIJgAm8",
+      "title": "Reliability in microservices environments using graceful degradation | CodiLime x FluxNinja",
+      "channel": "CodiLime",
+      "why": "Sketch the fallback a user would see when optional work is dropped."
+    },
+    "connections": {
+      "leadership-v06-load-shedding": "Preserving checkout leaves only the unused service capacity available for recommendations.",
+      "leadership-v08-deep-dive-graceful-degradation-under-overload": "An order can still succeed when the recommendation panel disappears.",
+      "leadership-v08-evidence-lab-graceful-degradation-under-overload": "Compare completed checkouts with and without the optional panel under the same demand.",
+      "leadership-v08-deep-dive-overload-protection": "An admission limit protects checkout only if the service enforces that limit before doing expensive work.",
+      "leadership-v08-evidence-lab-overload-protection": "Count rejected and retried recommendations separately to see whether shedding actually reduces demand.",
+      "leadership-v06-graceful-degradation": "Serving checkout without recommendations preserves the essential part of the shopping experience."
+    },
+    "problem": "A shop can handle 800 equal-cost requests per second. It receives 670 checkout requests and 250 recommendation requests per second. How many recommendations can run if checkout has priority?",
+    "solution": "Reserve 670 slots for checkout. The remaining 130 can serve recommendations. Defer or drop the other 120 and return the page without that panel. Track checkout latency to verify the choice.",
+    "pitfall": "A retry of every dropped request sends the excess work straight back to the same service.",
+    "check": {
+      "q": "A server can handle 500 equal-cost requests per second. It receives 420 essential requests and 160 optional requests each second. How many optional requests must it shed to serve every essential request at capacity?",
+      "options": [
+        "0 per second",
+        "80 per second",
+        "160 per second"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The combined demand of 580 exceeds capacity by 80.",
+        "There are 80 slots left for optional traffic, so 160 − 80 = 80 must go.",
+        "Dropping every optional request would leave 80 slots unused."
+      ],
+      "kind": "application",
+      "explanation": "There are 80 slots left for optional traffic, so 160 − 80 = 80 must go."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Hct8M_-w_To",
+      "title": "Cloud Economics 101: CapEx vs. OpEx and the TCO (Total Cost of Ownership) Concept",
+      "channel": "Cloud Explainers",
+      "why": "Separate what is bought upfront from what continues to cost money each month."
+    },
+    "connections": {
+      "leadership-budget-capex-opex": "The server purchase commits money upfront, while the hosted option creates a recurring operating cost.",
+      "leadership-tco": "Use the same 36-month horizon for both alternatives and include the cost to operate the purchased server."
+    },
+    "problem": "A server costs $9,000 upfront and $220 a month to operate. An equivalent hosted service costs $530 a month. Which costs less over 36 months if no other costs apply?",
+    "solution": "The server costs $9,000 + 36 × $220 = $16,920. Hosting costs 36 × $530 = $19,080. Buying saves $2,160 on these assumptions. Check staffing and replacement needs before deciding.",
+    "pitfall": "A lower initial payment tells you little about cost over the full period.",
+    "check": {
+      "q": "A system costs $3,600 to buy and $100 per month to run. Renting costs $250 per month. At what point do total costs match, ignoring other expenses?",
+      "options": [
+        "24 months",
+        "36 months",
+        "14.4 months"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The monthly difference is $150, and $3,600 ÷ $150 = 24.",
+        "Dividing by $100 uses the ownership expense instead of the saving from owning.",
+        "Dividing by the full rent ignores the monthly cost of running the purchased system."
+      ],
+      "kind": "application",
+      "explanation": "The monthly difference is $150, and $3,600 ÷ $150 = 24."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "pR4w85wbr58",
+      "title": "NIST CSF 2.0 Govern Function: Building Real Cyber Governance | Module 3.1",
+      "channel": "KryptoMindz Technologies",
+      "why": "Identify who sets policy, who applies it and who can accept an exception."
+    },
+    "connections": {
+      "leadership-v08-deep-dive-cybersecurity-governance": "A review policy needs an accountable decision maker even when IT generates the reports.",
+      "leadership-v08-evidence-lab-cybersecurity-governance": "A dated record of approval or removal shows which decisions followed the quarterly review.",
+      "leadership-v08-deep-dive-cybersecurity-roles-and-responsibilities": "Separate the person preparing the access list from the person authorized to approve it.",
+      "leadership-v08-evidence-lab-cybersecurity-roles-and-responsibilities": "Trace one access decision from the reviewer’s sign-off through the resulting change in the application.",
+      "leadership-v08-deep-dive-cybersecurity-policy": "A quarterly review rule is incomplete unless it defines the deadline and the exception path.",
+      "leadership-v08-evidence-lab-cybersecurity-policy": "Select an overdue review and check whether the stated escalation actually occurred."
+    },
+    "problem": "A company requires owners to review access quarterly. Team leads assume IT signs off, while IT only prepares reports. What should the policy owner clarify?",
+    "solution": "Give each application a named reviewer with decision authority and a due date. IT can supply the list and record approved changes. The policy owner should specify how overdue reviews and exceptions reach the accountable manager.",
+    "pitfall": "A generated report is evidence of preparation. It cannot show that anyone made a decision.",
+    "check": {
+      "q": "A team received a 60-day exception to an access policy. Which record best establishes who can renew it and when a decision is due?",
+      "options": [
+        "A timestamp showing when the original request was filed",
+        "A list of people currently using the exception",
+        "A named approver, expiration date and review conditions"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Filing time alone does not establish the effective date or who can renew it.",
+        "The users affected may have no authority to extend the exception.",
+        "The decision owner and expiry make the next review enforceable."
+      ],
+      "kind": "application",
+      "explanation": "The decision owner and expiry make the next review enforceable."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Vv-FJINU2f0",
+      "title": "NIST SP 800-61 Rev. 3 Explained | Incident Response and Tabletop Exercises",
+      "channel": "ProfessorBlackOps - CyberSecurity for the people",
+      "why": "Find a point where an incident responder needs authority from someone else."
+    },
+    "connections": {
+      "leadership-v06-incident-response-governance": "Deciding whether to suspend sales requires authority to weigh business exposure alongside recovery needs.",
+      "leadership-v08-deep-dive-incident-response-as-risk-management": "Keeping the service open exposes unsettled orders, while pausing it interrupts new sales.",
+      "leadership-v08-evidence-lab-incident-response-as-risk-management": "The decision log should show which exposure the authorized owner accepted and when it will be reassessed."
+    },
+    "problem": "Closing an unreliable ordering service would protect unsettled orders but stop all sales. The response team can recommend a pause. Who should decide and what should be recorded?",
+    "solution": "Use the incident plan to reach the authorized business decision maker. Present both exposures, record the choice and rationale, and agree on a reassessment time. The response team then carries out the approved action.",
+    "pitfall": "Technical familiarity alone does not confer authority to accept business risk.",
+    "check": {
+      "q": "An incident plan requires director approval to interrupt a customer service. The director is unavailable, and the plan names a deputy. What should the response lead do?",
+      "options": [
+        "Send the impact assessment to the deputy for a recorded decision.",
+        "Wait for the director even if service continues to deteriorate.",
+        "Ask the engineer who found the issue to authorize the interruption."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The designated deputy can make the decision under the existing authority rule.",
+        "The designated fallback exists to avoid a delay when the director cannot respond.",
+        "Discovery of an issue does not give the engineer approval authority."
+      ],
+      "kind": "application",
+      "explanation": "The designated deputy can make the decision under the existing authority rule."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "UP8byqoEbbY",
+      "title": "ISACA San Diego July 2022: C-SCRM - Cyber Supply Chain Risk Management",
+      "channel": "ISACA San Diego",
+      "why": "Identify one dependency outside the direct supplier relationship."
+    },
+    "connections": {
+      "leadership-v08-deep-dive-supply-chain-cybersecurity-risk": "A shared document provider can make otherwise independent payroll services fail together.",
+      "leadership-v08-evidence-lab-supply-chain-cybersecurity-risk": "Ask for a dated exercise showing that payslips reached employees during a provider outage."
+    },
+    "problem": "Two payroll suppliers claim separate recovery sites. Both rely on one document provider to issue payslips. What does the buyer still need to establish?",
+    "solution": "Map the shared provider to the payslip step. Ask for evidence of an alternate delivery process and a recent recovery exercise without that provider. Treat the outage as a shared exposure until the fallback is demonstrated.",
+    "pitfall": "Two vendor contracts can conceal a single point of failure.",
+    "check": {
+      "q": "A supplier offers a backup delivery route. Which evidence best tests whether it survives loss of the primary distribution hub?",
+      "options": [
+        "A second route drawn on the supplier’s map",
+        "A delivery exercise that excludes the primary hub",
+        "A report showing high uptime for the primary hub"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Both planned routes might still depend on inventory stored at the same hub.",
+        "The exercise demonstrates whether the alternative can actually deliver without the shared hub.",
+        "Historical uptime says little about what works after the hub fails."
+      ],
+      "kind": "application",
+      "explanation": "The exercise demonstrates whether the alternative can actually deliver without the shared hub."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "h67OV_Dc9xI",
+      "title": "Focus on Change Enablement: Ensuring Smooth Service Changes",
+      "channel": "ITIL",
+      "why": "Compare the approval route for a routine change with the route for a new high-impact one."
+    },
+    "connections": {
+      "leadership-change": "An approval for one replica depends on the remaining replicas staying available."
+    },
+    "problem": "A team has a tested procedure for expanding storage on a single replica. A request expands all replicas at once. Can the team use the routine approval?",
+    "solution": "The approved scope covers one replica. Either stage the work one replica at a time with the prescribed checks or review the simultaneous change separately. Record a stop condition and who can call it.",
+    "pitfall": "An identical command can carry very different risk when applied across the fleet.",
+    "check": {
+      "q": "A routine update is approved only when two healthy replicas remain online throughout the procedure. One of three replicas is already down. What should the operator do before taking another offline?",
+      "options": [
+        "Restore redundancy or obtain a separate assessment of the reduced-capacity change.",
+        "Proceed under the existing approval because the update itself is unchanged.",
+        "Proceed if the remaining replica passed yesterday’s checks."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Removing a second replica would leave only one, outside the approved operating conditions.",
+        "The approval covers both the update and its environment.",
+        "A healthy single replica still falls short of the two-replica requirement."
+      ],
+      "kind": "application",
+      "explanation": "Removing a second replica would leave only one, outside the approved operating conditions."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "NUmOZ3nnS7I",
+      "title": "Incident Management in SRE Explained (Google SRE Book)",
+      "channel": "Tech Tutorials with Piyush",
+      "why": "Separate the coordination decisions from the hands-on recovery tasks."
+    },
+    "connections": {
+      "leadership-v06-incident-command": "The incident commander decides which recovery action takes priority when competing proposals arrive.",
+      "leadership-v08-deep-dive-incident-operations-role": "The operations lead sequences changes so observers can connect each action to its result.",
+      "leadership-v08-evidence-lab-incident-operations-role": "A record of each change, owner and expected effect reveals whether responders coordinated their work.",
+      "leadership-incident-roles": "While one responder directs recovery, a separate communications lead can keep support informed."
+    },
+    "problem": "Three engineers are troubleshooting an outage. Two start different changes while customer support waits for news. How should the incident lead organize the next five minutes?",
+    "solution": "Name a commander to set priorities, an operations lead to sequence changes, and a communications lead to update support. Log the next action, owner and expected signal before changing anything else.",
+    "pitfall": "A commander actively editing the system may miss conflicts between recovery attempts.",
+    "check": {
+      "q": "During an outage, two teams propose incompatible fixes and customers want an update. Who should resolve the conflict under a structure with a commander and a communications lead?",
+      "options": [
+        "Both teams proceed and the commander compares results afterward.",
+        "The commander chooses the sequence while communications updates customers.",
+        "The communications lead chooses whichever fix is easier to explain."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Simultaneous incompatible fixes make the result hard to interpret and can compound disruption.",
+        "Separating coordination and messaging keeps the recovery plan coherent while customers hear progress.",
+        "Clarity of a public message is a poor basis for choosing an engineering action."
+      ],
+      "kind": "application",
+      "explanation": "Separating coordination and messaging keeps the recovery plan coherent while customers hear progress."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "y-wrnN-gtkQ",
+      "title": "Postmortem Culture at Google: How do we learn from failures and how can you too? -Vasileios Souleles",
+      "channel": "Open conf",
+      "why": "Listen for a question that would help reconstruct a decision without assigning personal blame."
+    },
+    "connections": {
+      "leadership-v06-blameless-postmortems": "A stale dashboard explains how a reasonable release decision can still produce a poor outcome.",
+      "leadership-v08-deep-dive-incident-lessons-learned": "The delayed dashboard suggests a missing freshness check in the release process.",
+      "leadership-v08-evidence-lab-incident-lessons-learned": "A replay using deliberately delayed data tests whether the team applied its lesson.",
+      "leadership-v08-deep-dive-postmortem-learning-culture": "People are more likely to report a misleading green signal if the review asks what they could see.",
+      "leadership-v08-evidence-lab-postmortem-learning-culture": "Compare the original account of the decision with the dashboard timestamp visible at release time.",
+      "leadership-v08-evidence-lab-blameless-postmortem": "A timeline of the information available at release time helps separate a misleading signal from hindsight."
+    },
+    "problem": "A release went ahead after a green dashboard. The dashboard was 25 minutes behind. How should the review explain the decision and improve it?",
+    "solution": "Record which display the operator saw and when its data had last refreshed. The signal appeared healthy even though it was stale. Add a freshness check to the release gate and test it with delayed data.",
+    "pitfall": "Calling the operator careless leaves the misleading display in place.",
+    "check": {
+      "q": "A postmortem finds that two deployment targets had nearly identical labels. Which action best addresses the conditions behind the mistaken selection?",
+      "options": [
+        "Differentiate target labels and test whether users distinguish them in a rehearsal.",
+        "Remove the label information from the review because no one intended harm.",
+        "Require the operator to promise greater care."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "A change to the decision environment can be evaluated with a realistic selection task.",
+        "Blameless review still requires evidence about how the mistake became possible.",
+        "A promise leaves the confusing labels in place for every operator."
+      ],
+      "kind": "application",
+      "explanation": "A change to the decision environment can be evaluated with a realistic selection task."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nVR8qr2ivOg",
+      "title": "How to Conduct a Tabletop Exercise for Better Emergency Response",
+      "channel": "AlertMedia",
+      "why": "Note which decisions can be rehearsed without touching a live service."
+    },
+    "connections": {
+      "lab-incident-tabletop": "Reserve time in the exercise for the handoff from declaring the incident to activating the workaround.",
+      "leadership-v06-contingency-plan-testing": "A tabletop can test who activates the workaround before a live exercise measures actual restoration time."
+    },
+    "problem": "A tabletop lasts 20 minutes. Spend four minutes on the scenario and five on the debrief. How could you test two decisions with the remaining time?",
+    "solution": "Eleven minutes remain. Use five for who declares the incident and six for who activates the workaround. Have a recorder note decision times, missing contacts and unresolved approvals. Assign owners in the debrief.",
+    "pitfall": "A discussion can expose a gap in authority. It cannot prove the system actually restores on time.",
+    "check": {
+      "q": "A tabletop team correctly describes its restore procedure. What can the facilitator conclude from that discussion alone?",
+      "options": [
+        "The backup contains complete and usable records.",
+        "Participants could describe the procedure, but actual restore time still needs measurement.",
+        "The restore meets its time target."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Record completeness must be checked against restored data.",
+        "The exercise established procedural understanding without performing a restore.",
+        "A discussion provides no elapsed time for an actual recovery."
+      ],
+      "kind": "application",
+      "explanation": "The exercise established procedural understanding without performing a restore."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "cYA1VIEX7fg",
+      "title": "ITIL - Incident Prioritization (Urgency vs Impact)",
+      "channel": "InterfaceTT",
+      "why": "Find the impact measurement that changes the escalation decision."
+    },
+    "connections": {
+      "leadership-severity": "Calculate the failed fraction separately for every minute required by the severity rule.",
+      "leadership-escalation": "Use the backup escalation path when the incoming responder has not acknowledged the handoff."
+    },
+    "problem": "The service classifies incidents as major when at least 20% of orders fail for five consecutive minutes. In each of the last five minutes, 150 of 600 orders failed. What should happen?",
+    "solution": "150 ÷ 600 = 25% in each minute. Both the impact and duration criteria are met. Activate the major incident path, identify the responding owner and agree on the next update time.",
+    "pitfall": "A five-minute average alone would hide whether the threshold was met continuously.",
+    "check": {
+      "q": "An escalation rule requires at least 10% failures for three consecutive one-minute intervals. Rates are 12%, 9%, 14% and 11%. Has that trigger fired?",
+      "options": [
+        "No, the longest qualifying run is two minutes.",
+        "Yes, three of the four intervals qualify.",
+        "Yes, the four-minute mean exceeds 10%."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The 9% interval breaks the sequence before the last two qualifying minutes.",
+        "The rule requires consecutive intervals, so three scattered qualifying minutes are insufficient.",
+        "A mean can conceal a break in a consecutive-window rule."
+      ],
+      "kind": "application",
+      "explanation": "The 9% interval breaks the sequence before the last two qualifying minutes."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "OAjGeykR8ik",
+      "title": "How to write an incident report postmortem",
+      "channel": "Sysadmincasts Videos",
+      "why": "Turn one observation from an incident timeline into a testable follow-up."
+    },
+    "connections": {
+      "leadership-lab-postmortem": "A short review should still distinguish the onset of errors, the first alert and confirmed recovery.",
+      "leadership-postmortem-practice": "Timing data establishes impact duration, but identifying a cause requires separate evidence.",
+      "leadership-v06-incident-timeline": "The first observed customer error marks the beginning of the impact interval in this example.",
+      "leadership-v06-postmortem-action-items": "A proposed monitoring improvement becomes actionable when someone owns a measurable detection target.",
+      "leadership-v06-lab-reconstruct-an-incident-timeline": "Place the error, alert, rollback and recovery on one clock before subtracting timestamps.",
+      "leadership-v08-deep-dive-postmortem-action-items": "The proposed detection target gives the monitoring owner a concrete acceptance test.",
+      "leadership-v08-evidence-lab-postmortem-action-items": "Replay the original failure pattern and compare the new alert delay with the recorded nine minutes."
+    },
+    "problem": "Errors started at 09:02, the alert fired at 09:11, responders rolled back at 09:17 and orders recovered at 09:20. Where is the largest interval, and what action follows?",
+    "solution": "Detection took nine minutes, action after detection six, and recovery after rollback three. Ask the monitoring owner to replay this failure pattern and demonstrate detection within a proposed five-minute target by the next review.",
+    "pitfall": "Starting the impact clock at the first alert would erase nine minutes of customer disruption.",
+    "check": {
+      "q": "A failure starts at 10:03, detection occurs at 10:08 and recovery is confirmed at 10:26. Which follow-up directly tests whether detection improves?",
+      "options": [
+        "Count the engineers who joined the incident call.",
+        "Replay the failure and require an alert within three minutes of onset.",
+        "Measure the time from the alert to full recovery."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Staffing may affect response, but a headcount cannot measure alert delay.",
+        "The original detection delay was five minutes, so the replay tests a measurable reduction.",
+        "This interval describes the response after detection."
+      ],
+      "kind": "application",
+      "explanation": "The original detection delay was five minutes, so the replay tests a measurable reduction."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "YXLSXlvDRaw",
+      "title": "Eliminated toil a fundamental principle of Site Reliability Engineering",
+      "channel": "MeloMar-IT",
+      "why": "Distinguish time that repeats every week from time spent making the process better."
+    },
+    "connections": {
+      "leadership-v06-lab-identify-and-reduce-toil": "Multiply the duration of a manual run by its weekly frequency to make recurring effort visible.",
+      "leadership-v08-evidence-lab-automation-with-enduring-value": "Subtract the hours required to maintain automation before deciding whether the work has lasting value.",
+      "leadership-v06-toil": "A short reconciliation can consume a large share of the week when it recurs dozens of times.",
+      "leadership-v06-toil-reduction": "Removing a repeated manual step is useful only if its replacement consumes less effort over time.",
+      "leadership-v08-evidence-lab-toil": "Use a week of run logs to verify the estimated frequency and duration of manual reconciliation.",
+      "leadership-toil": "A manual process that must run once per transaction grows with demand unless its design changes.",
+      "leadership-v08-deep-dive-toil-reduction": "The time saved each week determines how quickly the initial automation investment is recovered.",
+      "leadership-v08-evidence-lab-toil-reduction": "Compare maintenance logs with the old reconciliation records to check the predicted weekly saving."
+    },
+    "problem": "A manual reconciliation takes 10 minutes per run, 24 times a week. Automation costs 18 hours to build and needs one hour of weekly maintenance. When does it recover the time spent?",
+    "solution": "Manual effort is 240 minutes or four hours per week. The net saving is three hours per week. At that rate the 18-hour investment breaks even after six weeks. Verify actual exception handling time after launch.",
+    "pitfall": "Ignoring maintenance inflates the saving to four hours each week.",
+    "check": {
+      "q": "Automation eliminates six hours of repetitive work each week but adds two weekly hours of upkeep. After a 20-hour build, when does it break even?",
+      "options": [
+        "3⅓ weeks",
+        "10 weeks",
+        "5 weeks"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Six hours is the gross saving before upkeep.",
+        "Two hours tracks upkeep alone. The saving is what remains after subtracting upkeep from the eliminated work.",
+        "The net saving is four hours each week, so 20 ÷ 4 = 5."
+      ],
+      "kind": "application",
+      "explanation": "The net saving is four hours each week, so 20 ÷ 4 = 5."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "LkuunG_GBfs",
+      "title": "Error Budgets Explained: Balancing Reliability and Feature Velocity",
+      "channel": "Harness",
+      "why": "Identify the total number of eligible requests before computing an error allowance."
+    },
+    "connections": {
+      "leadership-v06-lab-spend-an-error-budget": "Convert the allowed failure percentage to a request count before assessing the next change.",
+      "leadership-error-budget-policy": "Use the remaining failure allowance to decide whether a proposed release needs extra safeguards.",
+      "leadership-v06-error-budget": "The allowed number of failures depends on total eligible traffic in the evaluation window.",
+      "leadership-v08-deep-dive-error-budget": "Each additional failed attempt consumes one unit of a request-based error budget at fixed volume.",
+      "leadership-v08-evidence-lab-error-budget": "Cross-check remaining allowance by subtracting observed failures from the permitted number."
+    },
+    "problem": "A fixed evaluation window has 400,000 eligible requests and a 99.95% success target. There are already 175 failures. Would 30 additional failures fit at this volume?",
+    "solution": "The allowed fraction is 0.0005, which permits 200 failures. Only 25 remain. Another 30 would put the service five failures over its allowance, so evaluate the proposed change against the release policy.",
+    "pitfall": "A target of 99.95% leaves 0.05% for failures. Using 0.05 as a fraction overstates the budget by a factor of 100.",
+    "check": {
+      "q": "At a fixed volume of 50,000 requests, a 99.8% success target permits how many more failures after 72 have occurred?",
+      "options": [
+        "100",
+        "28",
+        "928"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The full budget must be reduced by the 72 already spent.",
+        "The allowance is 50,000 × 0.002 = 100 failures, leaving 28.",
+        "A 2% failure allowance would permit 1,000 failures, but this target allows only 0.2%."
+      ],
+      "kind": "application",
+      "explanation": "The allowance is 50,000 × 0.002 = 100 failures, leaving 28."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "bzh3zrI15Ao",
+      "title": "How To Delegate Effectively – Great Leadership Training",
+      "channel": "Future Proof Yourself - David Yeabsley",
+      "why": "Separate the outcome you need from the decisions the person can make independently."
+    },
+    "connections": {
+      "leadership-delegation": "A teammate can own the wait-time outcome only if they can change how work reaches the queue."
+    },
+    "problem": "A manager assigns a teammate to reduce the median support wait from six hours to four by Friday. What authority and checkpoints would make the assignment workable?",
+    "solution": "Authorize changes to queue routing within existing staffing, with escalation for any overtime. Agree on a midweek check of both median wait and the oldest unresolved tickets. The teammate chooses how to organize the work.",
+    "pitfall": "Giving someone a target while reserving every operational decision creates a bottleneck.",
+    "check": {
+      "q": "An engineer owns a pilot but lacks authority to spend money. Which instruction offers real discretion within that limit?",
+      "options": [
+        "Choose the test sequence and escalate any paid work before committing funds.",
+        "Approve paid tools if they might speed delivery.",
+        "Request manager approval for the order of every test."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The engineer can control the work while the manager retains spending authority.",
+        "A faster schedule cannot override the stated spending limit.",
+        "Requiring every sequencing decision at the next level removes practical discretion."
+      ],
+      "kind": "application",
+      "explanation": "The engineer can control the work while the manager retains spending authority."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-oRKr5xA9N0",
+      "title": "Give Feedback with Situation-Behavior-Impact (SBI)",
+      "channel": "The Annie E. Casey Foundation",
+      "why": "Identify a specific observation that a colleague could independently verify."
+    },
+    "connections": {
+      "leadership-feedback": "The missing next step is observable behavior that a colleague can change at the next handoff."
+    },
+    "problem": "A teammate left two incident handoffs incomplete. Rewrite “you are unreliable” so the teammate can act on it.",
+    "solution": "Say, “At the last two shift changes, the handoff lacked a next step. The new shift repeated the initial checks. Can we add a next action and owner before the next handoff?” This names the situation, behavior, impact and request.",
+    "pitfall": "Guessing at someone’s motives can turn a practical conversation into a dispute about intent.",
+    "check": {
+      "q": "Which feedback statement gives a colleague an observable behavior and its impact?",
+      "options": [
+        "Everyone thought the demo could have been better.",
+        "You were unprepared for the demo.",
+        "At this morning’s demo, you skipped the setup step, so two attendees could not follow along."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A general judgment offers no behavior the colleague can change.",
+        "Being unprepared is an interpretation of what happened.",
+        "The speaker identifies an occasion, a specific action and its consequence."
+      ],
+      "kind": "application",
+      "explanation": "The speaker identifies an occasion, a specific action and its consequence."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "8xc776GAs88",
+      "title": "How to Present to Executives - Part 1",
+      "channel": "Leadership Roll Call with Michael Finley",
+      "why": "Look for how the presenter states a decision before offering the supporting detail."
+    },
+    "connections": {
+      "leadership-exec-communication": "A request for engineering time is easier to evaluate when the expected payback and its assumptions are explicit."
+    },
+    "problem": "An outage costs a team 12 staff-hours per month. A fix takes 18 hours and should halve that loss. What should the executive summary say?",
+    "solution": "Ask for 18 engineering hours to pilot the fix. At six hours saved per month the expected payback is three months. Name the owner and propose a first-month check of actual hours lost.",
+    "pitfall": "Promising a three-month return without stating the assumed reduction makes the estimate sound certain.",
+    "check": {
+      "q": "A team requests 40 hours for a fix expected to save eight hours per month. Which opening gives a decision maker the clearest tradeoff?",
+      "options": [
+        "The fix will improve our architecture.",
+        "Approve a 40-hour pilot with an estimated five-month payback.",
+        "We expect to save eight hours each month."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Architecture quality alone leaves cost and expected return unclear.",
+        "Dividing the investment by the expected saving gives five months and makes the request explicit.",
+        "The expected benefit is useful but the requested investment is missing."
+      ],
+      "kind": "application",
+      "explanation": "Dividing the investment by the expected saving gives five months and makes the request explicit."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "agIXu2lOxQY",
+      "title": "The Power of Effective One-on-One Meetings with Steven Rogelberg",
+      "channel": "Future Ready Leadership With Jacob Morgan",
+      "why": "List a question that lets a teammate choose what to discuss."
+    },
+    "connections": {
+      "leadership-one-on-one": "A written status update can free meeting time for a development goal chosen by the teammate."
+    },
+    "problem": "A 25-minute one-on-one usually ends before growth goals come up. How could the manager change the agenda?",
+    "solution": "Move routine status updates to a shared note. Offer ten minutes for the teammate’s priorities, ten for a development goal and five to agree on next steps. Confirm that the split serves the teammate’s needs.",
+    "pitfall": "A recurring calendar slot alone does little if the manager uses all of it for reporting.",
+    "check": {
+      "q": "A teammate wants experience running design reviews. Which one-on-one outcome makes progress easiest to assess next month?",
+      "options": [
+        "Record an interest in leadership.",
+        "Ask the teammate to read more design documents.",
+        "Agree that the teammate will chair the next review and collect feedback afterward."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "An interest identifies a direction but gives no action to evaluate.",
+        "Reading may help preparation but does not practice chairing a review.",
+        "A specific opportunity and feedback provide evidence to discuss next time."
+      ],
+      "kind": "application",
+      "explanation": "A specific opportunity and feedback provide evidence to discuss next time."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3_sS0ZfhrvA",
+      "title": "Incident Runbooks: Step-by-Step Response Guide",
+      "channel": "CodeLucky",
+      "why": "Find a runbook step that needs an explicit stop condition."
+    },
+    "connections": {
+      "leadership-runbook": "An operator needs a signal that confirms recovery and a clear stopping point if the queue keeps growing.",
+      "leadership-v06-runbook-purpose": "A runbook gives the next operator a reproducible way to decide whether an intervention succeeded."
+    },
+    "problem": "A runbook says “restart the worker if the queue is slow.” How would you make that instruction testable?",
+    "solution": "Define the trigger and check for work in progress. For example, if the queue grows for five minutes and the approved standby is healthy, route work to it. Verify that completions resume. If they do not, stop and escalate to the owner.",
+    "pitfall": "An instruction without a success signal invites repeated actions even when conditions have changed.",
+    "check": {
+      "q": "A runbook allows one failover attempt. The success condition is five minutes of healthy responses. Errors return after two minutes. What follows?",
+      "options": [
+        "Repeat failover until a five-minute healthy interval appears.",
+        "Stop and escalate with the observed response history.",
+        "Mark the run successful because responses briefly recovered."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Repeating the action exceeds the runbook’s limit.",
+        "The attempt failed its acceptance test and the permitted attempt was used.",
+        "Two healthy minutes fall short of the stated criterion."
+      ],
+      "kind": "application",
+      "explanation": "The attempt failed its acceptance test and the permitted attempt was used."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "vJdfu-cAoTo",
+      "title": "On call does not have to suck",
+      "channel": "PagerDuty Inc.",
+      "why": "Identify the moment when the person on call can safely hand off an incident."
+    },
+    "connections": {
+      "leadership-service-owner": "An unresolved incident still needs an owner during a shift change.",
+      "leadership-v06-on-call-readiness": "Before taking a shift, rehearse how to reach the backup responder if the primary contact is unavailable."
+    },
+    "problem": "An engineer’s shift ends at 18:00 during an unresolved incident. The next engineer has a calendar assignment but has not replied. Who owns the incident?",
+    "solution": "The current responder keeps ownership until another responder explicitly accepts it. Send impact, current state, recent changes and next steps. Use the backup escalation path if the incoming responder is unavailable.",
+    "pitfall": "Sending a message establishes an attempted handoff. Acknowledgment establishes who is taking over.",
+    "check": {
+      "q": "A responder sends an incident summary to the next shift. Which event confirms that ownership has transferred?",
+      "options": [
+        "The messaging system marks the summary delivered.",
+        "A named incoming responder accepts the incident and confirms the next action.",
+        "The outgoing shift ends according to the calendar."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Delivery says nothing about whether anyone is acting on the message.",
+        "Explicit acceptance identifies the person responsible for follow-through.",
+        "A time boundary alone cannot resolve an unacknowledged incident."
+      ],
+      "kind": "application",
+      "explanation": "Explicit acceptance identifies the person responsible for follow-through."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "pOo0oKNM9I8",
+      "title": "Complexities of Capacity Management for Distributed Services",
+      "channel": "Google TechTalks",
+      "why": "Choose a failure scenario before calculating spare capacity."
+    },
+    "connections": {
+      "leadership-capacity": "Compute capacity after one node is lost to see whether the service can still handle peak demand."
+    },
+    "problem": "Each node can sustain 120 jobs per minute. Peak demand is 420 jobs per minute. How many nodes are needed to keep up after losing one?",
+    "solution": "420 ÷ 120 = 3.5, so four healthy nodes are required. Provision five for a single-node loss. With four remaining, capacity is 480 and spare capacity is 60 jobs per minute.",
+    "pitfall": "Sizing to average demand overlooks both the peak and the loss of a node.",
+    "check": {
+      "q": "Six servers each sustain 80 tasks per minute. Peak demand is 350 per minute. How much spare capacity remains after one server fails?",
+      "options": [
+        "30 tasks per minute",
+        "130 tasks per minute",
+        "50 tasks per minute"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "With four servers capacity would fall short by 30, but the scenario leaves five online.",
+        "The full six-server capacity leaves 130 only before the failure.",
+        "Five servers supply 400 tasks per minute, leaving 50 beyond peak demand."
+      ],
+      "kind": "application",
+      "explanation": "Five servers supply 400 tasks per minute, leaving 50 beyond peak demand."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Gs9eP_d9urE",
+      "title": "The Psychology of Bad Targets | Goodhart's Law Explained",
+      "channel": "Know your Theory",
+      "why": "Predict a behavior that could improve a metric while making the service worse."
+    },
+    "connections": {
+      "leadership-metrics": "Pair ticket closures with reopenings to detect whether a speed target is undermining durable resolution."
+    },
+    "problem": "After a team is rewarded for closing tickets, 90 weekly closures rise to 120. Reopened tickets rise from 5 to 42 in the same cohorts. Has resolution improved?",
+    "solution": "Assuming each reopened ticket is counted once, closures that stayed closed fell from 85 to 78. Review reopening reasons and report durable resolutions alongside raw closure volume.",
+    "pitfall": "Counting every closed ticket as a solved problem rewards premature closure.",
+    "check": {
+      "q": "A team rewards fast first replies. Median reply time falls, but customers wait longer for a fix. Which companion measure reveals the tradeoff most directly?",
+      "options": [
+        "Length of the initial reply",
+        "Number of automated acknowledgments",
+        "Time from request to verified resolution"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Message length does not measure elapsed time to a fix.",
+        "Counting acknowledgments can reward the same behavior that distorted the original metric.",
+        "Verified resolution measures the outcome that customers still wait for."
+      ],
+      "kind": "application",
+      "explanation": "Verified resolution measures the outcome that customers still wait for."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "NpE9nNmI9g4",
+      "title": "SLA vs SLO vs SLI: All you need to know",
+      "channel": "Lightstep is now ServiceNow Cloud Observability",
+      "why": "Label a measured result, an internal target and an external commitment separately."
+    },
+    "connections": {
+      "leadership-sli-definition": "Define the measured event as a successful eligible call so the indicator reflects the user’s experience.",
+      "leadership-service-levels": "An internal objective can be missed even while service remains within the contractual threshold.",
+      "leadership-v06-service-level-indicator": "The observed success fraction is computed directly from the API calls included in the measurement.",
+      "leadership-v06-service-level-objective": "A service objective needs both a target and the time period over which it is evaluated.",
+      "leadership-v08-deep-dive-service-level-indicator": "Decide which requests count as eligible before translating successful calls into a percentage.",
+      "leadership-v08-evidence-lab-service-level-indicator": "Reconcile the success counter and request counter against the same time window and inclusion rules.",
+      "leadership-v08-deep-dive-service-level-objective": "The small gap between a measured rate and an objective can represent many unsuccessful requests.",
+      "leadership-v08-evidence-lab-service-level-objective": "Compare the unrounded success fraction with the target before declaring that the objective was met."
+    },
+    "problem": "An API succeeds on 99,850 of 100,000 eligible calls in a month. Its internal target is 99.9%. A contract triggers credits below 99.8% on the same measure. What follows?",
+    "solution": "The measured success indicator is 99.85%. It misses the 99.9% objective by 0.05 percentage points. The contractual threshold is still met, so this result alone does not trigger a credit.",
+    "pitfall": "An internal target and a contractual consequence can use different thresholds for the same measure.",
+    "check": {
+      "q": "An API has a 99.5% internal objective and a contract requiring 99.0% availability in the same month. Observed availability is 99.2%. Which threshold was missed?",
+      "options": [
+        "The contract only",
+        "Both thresholds",
+        "The internal objective only"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Missing only the weaker threshold while meeting the stronger one is impossible on the same measure.",
+        "The observed availability still clears the contractual minimum.",
+        "99.2% is below 99.5% but above 99.0%."
+      ],
+      "kind": "application",
+      "explanation": "99.2% is below 99.5% but above 99.0%."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-U9E1PhrM3o",
+      "title": "SRE Golden Signals Explained",
+      "channel": "IBM Technology",
+      "why": "Name a separate observable for each of the four signals."
+    },
+    "connections": {
+      "leadership-v06-the-four-golden-signals": "Report traffic, error rate, latency and pressure on available workers as separate observations.",
+      "leadership-v08-deep-dive-four-golden-signals": "The four signals connect demand and user experience to the remaining resources for processing work.",
+      "leadership-v08-evidence-lab-four-golden-signals": "Collect the request count, failures, latency distribution and worker occupancy for the same minute.",
+      "leadership-v08-deep-dive-traffic-signal": "Converting the minute’s request total into a rate makes it comparable with service capacity.",
+      "leadership-v08-evidence-lab-traffic-signal": "Verify whether the traffic counter measures incoming attempts or completed responses before interpreting it.",
+      "leadership-v08-deep-dive-error-signal": "Relating failures to total attempts makes the severity of errors comparable across traffic levels.",
+      "leadership-v08-evidence-lab-error-signal": "Check which outcomes were counted as failures before interpreting the reported error percentage.",
+      "leadership-v08-deep-dive-saturation-signal": "A nearly full worker pool leaves little room for a burst of new requests.",
+      "leadership-v08-evidence-lab-saturation-signal": "Queue depth and waiting time help distinguish productive worker utilization from a capacity bottleneck."
+    },
+    "problem": "A service receives 12,000 requests in one minute. Of these, 240 fail. The 95th percentile response time is 800 ms and 38 of 40 workers are busy. Summarize the signals.",
+    "solution": "Traffic averages 200 requests per second. Errors are 2% of attempts. The latency measure is 800 ms at p95. Worker utilization is 95%, suggesting little spare capacity. Check queued work to confirm saturation.",
+    "pitfall": "High utilization suggests a possible limit. It cannot establish why the errors occurred.",
+    "check": {
+      "q": "A service receives 300 requests per second. Its queue rises from 10 to 500 pending requests. Which signal does the accumulating queue most directly suggest?",
+      "options": [
+        "Saturation",
+        "Error rate",
+        "Traffic volume"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Growing pending work suggests the service is struggling to keep up.",
+        "A pending request has yet to establish a failed outcome.",
+        "The incoming request rate measures traffic, whereas queued requests are waiting for service."
+      ],
+      "kind": "application",
+      "explanation": "Growing pending work suggests the service is struggling to keep up."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "30s_Jsa29M0",
+      "title": "Alerting on SLOs and Error Budget Policies | Ricardo Castro | Conf42 SRE 2022",
+      "channel": "Conf42",
+      "why": "Compare the evidence for a user-visible symptom with the evidence for its suspected cause."
+    },
+    "connections": {
+      "leadership-v06-symptom-based-alerting": "The failure rate tells responders what customers experience even before they understand the cause.",
+      "leadership-v08-evidence-lab-monitoring-symptoms": "Compare failed checkouts with all eligible attempts during the same observation window.",
+      "leadership-v08-deep-dive-monitoring-causes": "An elevated CPU reading is a candidate explanation for failed checkouts that needs further testing.",
+      "leadership-v08-evidence-lab-monitoring-causes": "Compare CPU and checkout failures across healthy and unhealthy periods before drawing a causal conclusion."
+    },
+    "problem": "A checkout service targets 99.9% success. Over a recent window, 30 of 10,000 attempts failed and CPU reached 80%. Which signal describes the user impact?",
+    "solution": "The 0.3% failure rate is three times the allowed 0.1% rate. Use that symptom with the alert policy’s required windows. Investigate CPU and dependency behavior as possible contributors.",
+    "pitfall": "A resource threshold alone cannot tell you whether customers were blocked.",
+    "check": {
+      "q": "CPU reaches 95%, but checkout success and latency remain normal. What does this establish?",
+      "options": [
+        "Capacity pressure deserves investigation, while checkout impact remains unconfirmed.",
+        "The service has already missed its latency objective.",
+        "Five percent of checkout requests must be failing."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The resource reading is a clue, and the user-facing measures have not shown harm.",
+        "CPU utilization alone gives no latency measurement or threshold comparison.",
+        "Unused CPU capacity cannot be converted directly into failed requests."
+      ],
+      "kind": "application",
+      "explanation": "The resource reading is a clue, and the user-facing measures have not shown harm."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xc5NbJ8VgTI",
+      "title": "RACI Matrix Basics Explained with Examples | TeamGantt",
+      "channel": "TeamGantt",
+      "why": "Distinguish the person doing the work from the person signing off on it."
+    },
+    "connections": {
+      "leadership-raci": "The person who runs the tests can differ from the person accountable for approving readiness."
+    },
+    "problem": "Two team leads both think the other approves release readiness. A tester runs checks, support advises and sales needs the decision. Assign a RACI row.",
+    "solution": "Designate one release lead accountable for readiness. The tester is responsible for executing the checks, support is consulted before approval and sales is informed after the decision.",
+    "pitfall": "Listing two approvers without a tie-break rule preserves the original ambiguity.",
+    "check": {
+      "q": "A compliance specialist must give advice before a release decision but has no approval authority. Which RACI role describes that involvement?",
+      "options": [
+        "Consulted",
+        "Accountable",
+        "Informed"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Consultation gathers input before the decision.",
+        "The accountable person owns the final decision.",
+        "An informed stakeholder receives updates without a required advisory role."
+      ],
+      "kind": "application",
+      "explanation": "Consultation gathers input before the decision."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "0XiwCXtyVuI",
+      "title": "How to Get Started with Outcome-Based Product Roadmaps",
+      "channel": "Roman Pichler",
+      "why": "Turn a feature proposal into an outcome that can be measured."
+    },
+    "connections": {
+      "leadership-roadmap": "A roadmap can make expansion conditional on a measurable reduction in the share of users seeking help."
+    },
+    "problem": "A team proposes a new search box to reduce support requests. Currently 60 of 200 new users ask for help. What would make a useful roadmap checkpoint?",
+    "solution": "Baseline demand is 30%. Set a trial goal such as reducing requests to 20% or less in the next comparable cohort, while checking task completion. Evaluate the search box against that outcome before expanding it.",
+    "pitfall": "Shipping the box proves delivery. It gives no evidence by itself about whether people can find answers.",
+    "check": {
+      "q": "A roadmap proposes a guided setup wizard to reduce abandoned registrations. Which metric directly tests that outcome?",
+      "options": [
+        "Time engineers spent implementing the wizard",
+        "Number of wizard screens delivered",
+        "Share of comparable users who start registration but never finish within a day"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Engineering effort measures implementation cost and leaves the registration outcome unknown.",
+        "Screen count describes the delivered feature rather than user behavior.",
+        "A defined cohort and completion window turn abandonment into a measurable rate."
+      ],
+      "kind": "application",
+      "explanation": "A defined cohort and completion window turn abandonment into a measurable rate."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3C7cSZkpej4",
+      "title": "RPO and RTO explained | Recovery Time Objective(RTO) vs Recovery Point Objective(RPO)",
+      "channel": "LEARNS PLACE",
+      "why": "Mark the recovery point and recovery time on opposite sides of an interruption."
+    },
+    "connections": {
+      "leadership-v06-recovery-point-objective": "The age of the restored data at the moment of interruption determines the data gap.",
+      "leadership-v08-deep-dive-recovery-point-objective": "Work backward from the interruption to identify the oldest acceptable recovery point.",
+      "leadership-v06-recovery-time-objective": "Start the recovery clock at the interruption and stop it when the service is usable again.",
+      "leadership-v08-deep-dive-recovery-time-objective": "A recent backup can satisfy the data objective even when bringing the service back takes too long.",
+      "leadership-v08-evidence-lab-recovery-time-objective": "Use timestamps for the first disruption and the successful service check to substantiate the recovery duration.",
+      "leadership-v08-evidence-lab-recovery-point-objective": "Check the last transaction present in the restored copy before claiming that the recovery point was recent enough."
+    },
+    "problem": "An outage starts at 14:00. The restored copy is current to 13:48, and service is usable again at 14:35. Did the team meet a 15-minute RPO and 30-minute RTO?",
+    "solution": "The data gap is 12 minutes, within the 15-minute point objective. The interruption lasts 35 minutes, five beyond the time objective. Investigate restoration delays separately from copy frequency.",
+    "pitfall": "Measuring both goals from the last backup counts the data gap twice.",
+    "check": {
+      "q": "Service stops at 16:20. The restored data is current to 16:00 and service resumes at 16:32. With a 15-minute RPO and a 15-minute RTO, what failed?",
+      "options": [
+        "The recovery point objective only",
+        "The recovery time objective only",
+        "Neither objective"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The data gap is 20 minutes and the interruption is 12 minutes.",
+        "Restoration finishes three minutes inside the time target.",
+        "The 20-minute data gap exceeds its allowance by five minutes."
+      ],
+      "kind": "application",
+      "explanation": "The data gap is 20 minutes and the interruption is 12 minutes."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "iOoxtpVBQ4I",
+      "title": "SREcon16 - Service Levels and Error Budgets",
+      "channel": "USENIX",
+      "why": "Compare the value of another nine of availability with the work needed to achieve it."
+    },
+    "connections": {
+      "leadership-v08-deep-dive-100-percent-reliability-tradeoff": "A target of uninterrupted availability leaves no time allowance for a user-visible failure.",
+      "leadership-v08-deep-dive-availability-objective-tradeoff": "Changing the target by a fraction of a percentage point can substantially reduce allowable downtime.",
+      "leadership-v08-evidence-lab-availability-objective-tradeoff": "Use the actual length of the evaluation month when converting an availability target to minutes.",
+      "leadership-v08-evidence-lab-100-percent-reliability-tradeoff": "Multiply the allowed failure fraction by the window length to see what remains as the target approaches 100%.",
+      "leadership-v06-reliability-target-tradeoffs": "Compare the effort to reduce downtime with the benefit to those who rely on the monthly reports.",
+      "leadership-v06-reliability-as-a-product-property": "Reporting users may value availability near a deadline more than the same number of minutes overnight."
+    },
+    "problem": "An internal reporting tool runs continuously for a 30-day month. What downtime allowance is removed by moving from 99.9% to 99.99% availability?",
+    "solution": "There are 43,200 minutes in the month. The allowances are 43.2 and 4.32 minutes. The stricter target removes 38.88 minutes of tolerance. Compare that reduction with the value of timely reports and the engineering cost.",
+    "pitfall": "A narrower allowance is a planning decision. It does not guarantee an equivalent reduction in actual outages.",
+    "check": {
+      "q": "An availability target rises from 99% to 99.5% over 10,000 eligible minutes. How much permitted downtime is removed?",
+      "options": [
+        "50 minutes",
+        "100 minutes",
+        "5 minutes"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The allowance drops from 100 minutes to 50.",
+        "One hundred minutes was the entire original allowance.",
+        "A five-minute difference would represent only 0.05 percentage points."
+      ],
+      "kind": "application",
+      "explanation": "The allowance drops from 100 minutes to 50."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "4FxrxLYjvRg",
+      "title": "Stop Cascading Failures  - Circuit Breaker & Bulkhead",
+      "channel": "LearnThatStack",
+      "why": "Trace how a single slow dependency can tie up otherwise healthy callers."
+    },
+    "connections": {
+      "leadership-v06-cascading-failure": "A slow dependency can exhaust the caller’s worker pool even when the caller itself has no defect.",
+      "leadership-v08-deep-dive-cascading-failure": "At a fixed arrival rate, a longer wait holds more slots concurrently and leaves fewer for new arrivals.",
+      "leadership-v08-evidence-lab-cascading-failure": "Compare occupied worker slots and queue growth with dependency response times to test the proposed failure chain."
+    },
+    "problem": "A caller has 60 worker slots. A dependency slows to three seconds per call while 30 calls arrive each second. Can all calls proceed immediately?",
+    "solution": "Steady traffic would need about 30 × 3 = 90 concurrent slots. Sixty slots can finish about 20 calls per second. Bound waiting and apply a tested fallback to prevent the backlog from consuming the caller.",
+    "pitfall": "Immediate retries add demand precisely when spare capacity is scarce.",
+    "check": {
+      "q": "A dependency takes four seconds per call. A caller has 40 slots and receives 15 calls per second. With constant demand and no retries, how fast does the waiting queue grow once all slots are busy?",
+      "options": [
+        "15 calls per second",
+        "5 calls per second",
+        "10 calls per second"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "All arrivals would accumulate only if no call completed.",
+        "The caller finishes 40 ÷ 4 = 10 calls per second, five fewer than arrive.",
+        "Ten is the completion rate, which must be subtracted from arrivals."
+      ],
+      "kind": "application",
+      "explanation": "The caller finishes 40 ÷ 4 = 10 calls per second, five fewer than arrive."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3JdQOExKtUY",
+      "title": "Percentile Tail Latency Explained (95%, 99%) Monitor Backend performance with this metric",
+      "channel": "Hussein Nasser",
+      "why": "Identify which users a median response time can hide."
+    },
+    "connections": {
+      "leadership-v08-deep-dive-latency-distribution": "A slow minority can dominate the upper tail even when most responses are equally fast.",
+      "leadership-v08-evidence-lab-latency-distribution": "Locate the two requested ranks in the sorted measurements before choosing their response times."
+    },
+    "problem": "Of 100 requests, 96 take 100 ms and four take 3,000 ms. What are p95 and p99 using the nearest-rank convention?",
+    "solution": "Sort the durations. Observation 95 falls in the 100 ms group. Observation 99 falls in the 3,000 ms group. A p95 target can therefore pass while some users still wait three seconds.",
+    "pitfall": "A percentile is an ordered observation under this convention. Averaging all durations answers a different question.",
+    "check": {
+      "q": "In 200 sorted responses, 198 take 20 ms and two take 900 ms. Using nearest rank, what is p99?",
+      "options": [
+        "20 ms",
+        "900 ms",
+        "28.8 ms"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Rank 198 is the last response in the fast group.",
+        "The first slow response is rank 199, beyond the p99 position.",
+        "28.8 ms is the arithmetic mean across all 200 responses."
+      ],
+      "kind": "application",
+      "explanation": "Rank 198 is the last response in the fast group."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "muN1FaCE6y4",
+      "title": "Project Management Risk Assessment Template | TeamGantt",
+      "channel": "TeamGantt",
+      "why": "Decide which risks require an override before ranking them by score."
+    },
+    "connections": {
+      "leadership-v08-deep-dive-risk-prioritization": "Check binding deadlines before using likelihood and impact scores to sequence work.",
+      "leadership-v08-evidence-lab-risk-prioritization": "Record the deadline and its consequence so another reviewer can understand a departure from score order.",
+      "leadership-prioritization": "Urgency can justify reserving resources for a lower-scoring issue before the higher-scoring one."
+    },
+    "problem": "Issue A has likelihood 4 and impact 3. Issue B has likelihood 2 and impact 5, plus a binding deadline tomorrow. On a 1–5 scale, how should the team order them?",
+    "solution": "Multiplication gives A a score of 12 and B a score of 10. Check the deadline constraint first. If only B must be completed tomorrow, reserve capacity for it and schedule A as the higher remaining risk.",
+    "pitfall": "An ordinal risk score is a comparison aid. It does not encode deadlines or precise expected loss.",
+    "check": {
+      "q": "Risk A has likelihood 2 and impact 5. Risk B has likelihood 4 and impact 3. Policy requires review of every impact-5 risk before ordinary scoring. Which goes to review first?",
+      "options": [
+        "A, because the impact rule applies.",
+        "B, because its product is 12.",
+        "Both must tie because neither product reaches 15."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The mandatory review threshold applies to A before ranking by the product.",
+        "B has a higher product, but the policy specifies an earlier review rule.",
+        "The policy gives no tie rule based on a product of 15."
+      ],
+      "kind": "application",
+      "explanation": "The mandatory review threshold applies to A before ranking by the product."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "1MBpK_PxEnU",
+      "title": "Types Of Technical Debt And How To Manage Them",
+      "channel": "Modern Software Engineering",
+      "why": "Look for the recurring cost that makes a debt item worth paying down."
+    },
+    "connections": {
+      "leadership-tech-debt": "Comparing cleanup effort with recurring delays makes the cost of postponing each fix visible."
+    },
+    "problem": "A build workaround costs two hours every week and takes 12 hours to eliminate. A second costs one hour per month and takes eight hours to eliminate. Which pays back sooner?",
+    "solution": "The first recovers its cost in six weeks. The second takes eight months. If risks and useful lifetimes are similar, tackle the first and measure whether the weekly delay disappears.",
+    "pitfall": "Ranking only by cleanup effort would favor the smaller fix despite its slower return.",
+    "check": {
+      "q": "A workaround costs 30 minutes per deployment. There are eight deployments per week. A three-week project ends soon, and removing the workaround takes 14 hours now. Can that investment pay back before the project ends?",
+      "options": [
+        "Yes, the team saves 24 hours.",
+        "No, only 12 hours of work remain avoidable.",
+        "Yes, the team saves 14 hours."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Twenty-four is the number of deployments, each costing only half an hour.",
+        "Eight half-hour delays cost four hours each week, or 12 over three weeks.",
+        "Fourteen hours is the cost of removal rather than the attainable saving."
+      ],
+      "kind": "application",
+      "explanation": "Eight half-hour delays cost four hours each week, or 12 over three weeks."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "LhoLuui9gX8",
+      "title": "Building a psychologically safe workplace | Amy Edmondson | TEDxHGSE",
+      "channel": "TEDx Talks",
+      "why": "Notice how a leader can make it easier to report uncertainty."
+    },
+    "connections": {
+      "leadership-psych-safety": "The response to a newly reported gap influences whether someone will raise the next one."
+    },
+    "problem": "A junior engineer notices a test gap during a release meeting but says nothing after a previous concern was dismissed. What could the lead do now?",
+    "solution": "Invite each person to name an unresolved assumption before deciding. Thank the engineer for the concern, assign someone to verify the gap and report the result back to the group. A visible response makes future reporting credible.",
+    "pitfall": "Asking for concerns after announcing a final decision leaves little room to act on them.",
+    "check": {
+      "q": "An engineer openly questions a deployment estimate in a planning meeting. Which response best supports future reporting of uncertainty?",
+      "options": [
+        "Ask the engineer to withdraw the concern until they have proof.",
+        "Say the schedule is final and request concerns after launch.",
+        "Ask which assumption looks fragile and agree on a way to check it."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Requiring proof before a question is raised discourages disclosure of genuine uncertainty.",
+        "Deferring feedback until after launch makes early warnings less useful.",
+        "The response welcomes a specific concern and gives the team a path to resolve it."
+      ],
+      "kind": "application",
+      "explanation": "The response welcomes a specific concern and gives the team a path to resolve it."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MAw0B4DePgg",
+      "title": "[Reshare] The Art, Science, and Importance of Structured Interviewing with Heather Doshay",
+      "channel": "Ashby",
+      "why": "Identify the evidence an interviewer can score consistently across candidates."
+    },
+    "connections": {
+      "leadership-hiring": "A shared scoring guide helps a panel distinguish evidence of verification from confidence in delivery."
+    },
+    "problem": "Two candidates give different accounts of resolving a service failure. How can a panel compare their answers fairly?",
+    "solution": "Ask the same role-relevant question and use predefined criteria such as identifying impact, testing a hypothesis and checking recovery. Have interviewers score evidence independently before discussing discrepancies.",
+    "pitfall": "A polished story can obscure whether the candidate actually verified the result.",
+    "check": {
+      "q": "A hiring panel wants to compare troubleshooting skills across applicants. Which design gives the most comparable evidence?",
+      "options": [
+        "Use the same problem and predefined criteria, then score independently before discussion.",
+        "Discuss candidate rankings before individual scores are recorded.",
+        "Let each interviewer choose any problem and compare overall impressions."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "A common task and rubric establish a shared standard while independent scoring reduces early influence.",
+        "Early rankings can anchor later judgments before panelists record their own evidence.",
+        "Different problems and unspecified criteria make the ratings hard to compare."
+      ],
+      "kind": "application",
+      "explanation": "A common task and rubric establish a shared standard while independent scoring reduces early influence."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "GVv9-tyoS94",
+      "title": "Vendor Evaluation and Selection Matrix",
+      "channel": "NILACONSEIL",
+      "why": "Check whether a mandatory requirement should be screened before calculating a weighted score."
+    },
+    "connections": {
+      "leadership-vendor": "A weighted comparison is meaningful when both vendors have been evaluated against the same criteria."
+    },
+    "problem": "A buyer weights reliability at 60% and support at 40%. Vendor A scores 5 and 2. Vendor B scores 4 and 4. Which ranks higher on the same five-point scale?",
+    "solution": "A scores 0.6 × 5 + 0.4 × 2 = 3.8. B scores 4.0. If both pass mandatory requirements and the scores have evidence, B leads by 0.2. Test whether modest weight changes reverse the result.",
+    "pitfall": "A high weighted score cannot compensate for a missing mandatory capability.",
+    "check": {
+      "q": "Vendor A scores 5 on usability and 2 on reliability. Vendor B scores 3 and 4. Reliability counts for 75%, usability for 25%. Which score is higher?",
+      "options": [
+        "Both with 3.5",
+        "B with 3.75",
+        "A with 4.25"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A simple average discards the stated priorities.",
+        "B gets 0.25 × 3 + 0.75 × 4 = 3.75, versus 2.75 for A.",
+        "A reaches 4.25 only if usability receives the heavier weight."
+      ],
+      "kind": "application",
+      "explanation": "B gets 0.25 × 3 + 0.75 × 4 = 3.75, versus 2.75 for A."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ZFmcrY7PaWw",
+      "title": "Vendor Lock-in: What You Need To Know",
+      "channel": "Ace Cloud Hosting",
+      "why": "Identify one cost that occurs only when leaving a provider."
+    },
+    "connections": {
+      "leadership-vendor-lockin": "The cost of converting records can exceed the entire saving from a short vendor contract."
+    },
+    "problem": "A hosted tool saves $400 per month but requires $8,000 to export and convert records at exit. Would those savings cover an exit after 18 months?",
+    "solution": "Savings total $7,200. The migration would consume the savings and another $800. At the same rate it takes 20 months to cover the conversion alone. Test a sample export before relying on that estimate.",
+    "pitfall": "Comparing only monthly invoices leaves data conversion and retraining outside the decision.",
+    "check": {
+      "q": "A provider saves $250 monthly but requires a $6,000 conversion at exit. Over 30 months, what is the net saving after that conversion alone?",
+      "options": [
+        "$1,500",
+        "$6,000",
+        "$7,500"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Thirty months save $7,500 before the $6,000 exit cost.",
+        "The conversion cost is an expense to subtract from the savings.",
+        "The gross savings still need to cover the conversion."
+      ],
+      "kind": "application",
+      "explanation": "Thirty months save $7,500 before the $6,000 exit cost."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "e1gAyQuIFQo",
+      "title": "Inspect Network Activity - Chrome DevTools 101",
+      "channel": "Chrome for Developers",
+      "why": "Locate the request method, status and timing for one resource in the network panel."
+    },
+    "connections": {
+      "software-api-lifecycle": "The browser’s wait for response bytes includes work along the request path before the handler sends content.",
+      "lab-http-devtools": "Read the waiting and download segments separately in the request timing panel."
+    },
+    "problem": "A product page spends 900 ms waiting for the first byte and 40 ms downloading the response. Where would you investigate first?",
+    "solution": "Waiting accounts for 900 of those 940 ms, about 96%. Compare connection reuse, network round trips and server timing for that request before spending effort shrinking the payload.",
+    "pitfall": "Waiting for the first byte includes more than handler execution. The browser alone cannot identify the slow line of code.",
+    "check": {
+      "q": "A browser reports 60 ms waiting for the first byte and 540 ms receiving a file. Which investigation targets the larger measured interval?",
+      "options": [
+        "Check transfer size, compression and throughput.",
+        "Measure rendering after the file arrives.",
+        "Start by timing server work before the first byte."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The download takes 90% of the two reported intervals together.",
+        "The measured interval tracks receiving response data. Post-download rendering is a separate cost.",
+        "Server work before the response belongs to the shorter interval."
+      ],
+      "kind": "application",
+      "explanation": "The download takes 90% of the two reported intervals together."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "L1DU13XiogA",
+      "title": "REST URLs and HTTP Verbs Explained: GET, POST, PUT, DELETE, HEAD, PATCH",
+      "channel": "Cameron McKenzie",
+      "why": "Compare the intended effect of each verb on a resource."
+    },
+    "connections": {
+      "software-v06-http-delete-semantics": "DELETE asks the service to remove the association between the known URI and its current resource.",
+      "software-http-semantics": "The method communicates the requested operation even when several requests share a document URI.",
+      "software-v06-http-get-semantics": "GET retrieves the selected representation of a document for a reader who needs its content.",
+      "software-v06-http-put-semantics": "A full replacement at a known document URI is a natural use of PUT.",
+      "software-v06-http-head-semantics": "A client can use HEAD to inspect available response headers without transferring the document itself.",
+      "software-v08-deep-dive-http-get": "A download client can ask for a representation of a document without requesting an edit.",
+      "software-v08-evidence-lab-http-get": "Inspect a successful GET response for the expected document bytes and the media type describing them.",
+      "software-v08-deep-dive-http-head": "A HEAD response can omit some fields that would require generating the document body.",
+      "software-v08-evidence-lab-http-head": "Compare HEAD and GET for the same document and check which response carries content.",
+      "software-v08-deep-dive-http-post": "A collection endpoint can accept a POST and choose a URI for the resulting document.",
+      "software-v08-evidence-lab-http-post": "Look for a creation status and a Location header identifying the newly created document when supplied."
+    },
+    "problem": "A client needs to inspect metadata for a document, download it, create a new item with a server-assigned URI, replace a known document and remove it. Which HTTP methods fit?",
+    "solution": "Use HEAD to request metadata without the response content and GET to fetch the document. POST the new item to the collection. PUT the replacement at its known URI and DELETE that resource to request removal.",
+    "pitfall": "Sending a partial update as a replacement can erase fields that the server expects in a full representation.",
+    "check": {
+      "q": "A client knows a document URI and wants its response headers without downloading its contents. Which HTTP method is designed for that request?",
+      "options": [
+        "GET",
+        "DELETE",
+        "HEAD"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "GET normally returns the selected representation, including its content.",
+        "DELETE requests removal of the resource association.",
+        "HEAD requests response metadata without a response body."
+      ],
+      "kind": "application",
+      "explanation": "HEAD requests response metadata without a response body."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Cy2ZJOBgk84",
+      "title": "Deep Dive into HTTP Caching: cache-control, no-cache, no-store, max-age, ETag and etc.",
+      "channel": "Software Developer Diaries",
+      "why": "Find the distinction between storing a response and reusing it without revalidation."
+    },
+    "connections": {
+      "software-v06-http-cache-freshness": "The corrected age already includes time the response spent aging before this cache received it."
+    },
+    "problem": "A shared cache receives a response with max-age=300 and a corrected age of 80 seconds. Ignoring other directives, how much freshness remains after another 150 seconds?",
+    "solution": "The current age is 80 + 150 = 230 seconds. Freshness lasts 300 − 230 = 70 more seconds. At the limit the cache normally needs validation or a new response before reuse.",
+    "pitfall": "Restarting the full lifetime at each cache hop would keep the object fresh too long.",
+    "check": {
+      "q": "A cached response has max-age=120 and a current age of 95 seconds. With no other rules, what is its freshness status after 30 more seconds?",
+      "options": [
+        "Fresh for 25 more seconds",
+        "Fresh for 90 more seconds",
+        "Stale by 5 seconds"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Twenty-five seconds was the remaining lifetime before the additional wait.",
+        "Subtracting only 30 seconds ignores the accumulated age.",
+        "The new age is 125 seconds, five beyond the limit."
+      ],
+      "kind": "application",
+      "explanation": "The new age is 125 seconds, five beyond the limit."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Vzw2k-nmBDM",
+      "title": "HTTP Methods Explained: GET, POST, PUT, PATCH, DELETE & Idempotency",
+      "channel": "Topictrick",
+      "why": "Separate a method’s intended effect from the status returned on a repeat attempt."
+    },
+    "connections": {
+      "software-rest-idempotent": "Repeating a request can produce a different status code while leaving the intended resource state unchanged.",
+      "software-v08-deep-dive-http-safe-methods": "A safe method requests a read-only operation, so replacing saved settings falls outside that category.",
+      "software-v08-evidence-lab-http-safe-methods": "Compare the state the client asks to change with incidental server effects such as request logging.",
+      "software-v08-deep-dive-http-idempotent-methods": "The important question for a retry is whether repeating the intended change adds another effect.",
+      "software-v08-evidence-lab-http-idempotent-methods": "Compare the stored settings and the number of created rows after each delivery of the same request.",
+      "software-v06-lab-test-http-idempotence": "Send the same replacement twice in a test service and compare final resource state as well as both responses."
+    },
+    "problem": "A service accepts PUT /settings/7 with an identical full representation twice. A separate endpoint creates a new row on every POST. Which can be retried after a lost reply without creating another row?",
+    "solution": "The two PUT requests target the same state. Repeating the POST could create a second row unless the service provides deduplication. PUT is idempotent even though it is allowed to change state.",
+    "pitfall": "Idempotence concerns intended effects. A retry may return a different response code or produce another log entry.",
+    "check": {
+      "q": "A DELETE succeeds, but the reply is lost. Repeating the request returns 404 because the item is gone. Does that alone contradict idempotency?",
+      "options": [
+        "Yes, a method that changes state cannot be idempotent.",
+        "No, the intended final state can be the same despite different responses.",
+        "Yes, all repeat responses must have identical status codes."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A state-changing operation can still leave the same result after repetition.",
+        "Both requests leave the item absent, which is the requested effect.",
+        "Idempotency concerns the intended effect of repeated requests rather than identical replies."
+      ],
+      "kind": "application",
+      "explanation": "Both requests leave the item absent, which is the requested effect."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "qmpUfWN7hh4",
+      "title": "HTTP Status Codes Explained In 5 Minutes",
+      "channel": "ByteByteGo",
+      "why": "Group responses by their first digit before deciding on a next step."
+    },
+    "connections": {
+      "software-http-status": "The specific status code helps distinguish a missing record from temporary service unavailability.",
+      "software-v06-http-status-code-classes": "The leading digit groups outcomes broadly, while the remaining digits narrow the meaning."
+    },
+    "problem": "A client receives 201 for creating a record, 404 for reading an old link and 503 for a later request. Which response points to a temporary service problem?",
+    "solution": "201 indicates creation succeeded. 404 means the requested resource was not found or its existence was withheld. 503 reports service unavailability. Check Retry-After if present and consider a bounded retry only when safe.",
+    "pitfall": "Blindly retrying every non-success response treats a stale link like a temporary outage.",
+    "check": {
+      "q": "An API returns 204 after an update. How should the client interpret this response?",
+      "options": [
+        "The update succeeded and the response supplies no content.",
+        "The update was merely accepted for later processing.",
+        "The requested resource was not found."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "204 indicates successful fulfillment with no response content.",
+        "202 is the status for an accepted request whose processing may still be pending.",
+        "A missing resource is commonly indicated by 404."
+      ],
+      "kind": "application",
+      "explanation": "204 indicates successful fulfillment with no response content."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "D6xkbGLQesk",
+      "title": "Introduction to Big O Notation and Time Complexity (Data Structures & Algorithms #7)",
+      "channel": "CS Dojo",
+      "why": "Predict how the work changes when input size doubles."
+    },
+    "connections": {
+      "software-big-o": "Doubling the input reveals the difference between a single pass and a visit to every ordered pair."
+    },
+    "problem": "One loop visits all n items. A second visits every ordered pair, including self-pairs. Compare work when n rises from 500 to 1,000.",
+    "solution": "The first rises from 500 to 1,000 visits. The second rises from 250,000 to 1,000,000. These are linear and quadratic growth respectively, assuming constant work per visit.",
+    "pitfall": "Counting nested loops without checking their bounds can give the wrong growth rate.",
+    "check": {
+      "q": "A routine compares every ordered pair in an input, including self-pairs. If the input triples in size, how does the comparison count change?",
+      "options": [
+        "It becomes nine times as large.",
+        "It becomes three times as large.",
+        "It becomes six times as large."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Replacing n by 3n turns n² into 9n².",
+        "A single pass would scale by three, but both loop dimensions grow.",
+        "The growth factors multiply instead of adding."
+      ],
+      "kind": "application",
+      "explanation": "Replacing n by 3n turns n² into 9n²."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "DBRW8nwZV-g",
+      "title": "Graph Data Structure Intro (inc. adjacency list, adjacency matrix, incidence matrix)",
+      "channel": "freeCodeCamp.org",
+      "why": "Draw the edges before choosing how to store the graph."
+    },
+    "connections": {
+      "software-graph": "Two distinct paths can reach the same destination, so counting paths differs from counting reachable nodes."
+    },
+    "problem": "A directed graph has edges A → B, A → C, B → D and C → D. Which nodes are reachable from A in exactly two edges, and how many distinct two-edge paths get there?",
+    "solution": "A has neighbors B and C. Each has an edge to D. The reachable set after two edges is just D, with two distinct paths through different intermediate nodes.",
+    "pitfall": "Counting visits without tracking distinct destinations confuses the number of paths with the number of nodes.",
+    "check": {
+      "q": "A directed graph contains only A → B, B → C, C → A and B → D. Which nodes can be reached from A in exactly two steps?",
+      "options": [
+        "B and C",
+        "C and D",
+        "A and D"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "B is one step from A and has no self-loop for the second step.",
+        "The first step reaches B, whose outgoing edges reach C and D.",
+        "Returning to A requires three steps through B and C."
+      ],
+      "kind": "application",
+      "explanation": "The first step reaches B, whose outgoing edges reach C and D."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "IJDJ0kBx2LM",
+      "start": 657,
+      "title": "Recursion in Programming - Full Course",
+      "channel": "freeCodeCamp.org",
+      "why": "Identify the stopping condition and how each call approaches it."
+    },
+    "connections": {
+      "software-recursion": "Tracing the call down to zero shows exactly where recursion stops and results begin returning."
+    },
+    "problem": "A function returns zero at n = 0 and otherwise returns n + f(n − 1) for a nonnegative integer n. How many calls and what result does f(4) produce?",
+    "solution": "Calls are made for 4, 3, 2, 1 and 0, so there are five calls including the base case. Unwinding adds 0 + 1 + 2 + 3 + 4 = 10.",
+    "pitfall": "The rule needs a nonnegative integer input or a different stopping condition. Subtracting one from a negative number moves away from zero.",
+    "check": {
+      "q": "A function returns 1 for n = 0 and otherwise returns 2 × f(n − 1). What is f(3)?",
+      "options": [
+        "8",
+        "16",
+        "6"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Three doublings take the base value through 2, 4 and 8.",
+        "The base call contributes 1 without another doubling.",
+        "Multiplying the input by two misses the repeated recursive doubling."
+      ],
+      "kind": "application",
+      "explanation": "Three doublings take the base value through 2, 4 and 8."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "kNheXzNOcm4",
+      "title": "Maps, HashTables, Dictionaries and Collisions Explained | Collision Resolution Techniques | Geekific",
+      "channel": "Geekific",
+      "why": "Trace what happens when two distinct keys select the same bucket."
+    },
+    "connections": {
+      "software-data-structures": "A bucketed table uses extra storage to narrow a lookup to a smaller set of candidate keys.",
+      "software-hash-table": "Two unequal keys can select the same bucket, which makes comparison of the original keys essential."
+    },
+    "problem": "A table has four buckets, uses the remainder after division by four and chains collisions. Insert integer keys 5, 9 and 6. How should a lookup for 9 work?",
+    "solution": "Keys 5 and 9 both select bucket 1. Key 6 selects bucket 2. Search bucket 1 and compare stored keys until 9 is found. With insertion order preserved, that takes two key comparisons.",
+    "pitfall": "Matching a bucket does not establish that the key matches. A crowded bucket can require many comparisons.",
+    "check": {
+      "q": "A chained table assigns positive integer keys to buckets by remainder after division by 5. Which new key shares a bucket with 12?",
+      "options": [
+        "15",
+        "13",
+        "22"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "15 belongs to bucket 0 because it divides evenly by 5.",
+        "13 leaves remainder 3, one bucket beyond 12.",
+        "Both 22 and 12 leave remainder 2."
+      ],
+      "kind": "application",
+      "explanation": "Both 22 and 12 leave remainder 2."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "clrtT_4WBAw",
+      "title": "PostgreSQL Indexing : How, why, and when.",
+      "channel": "PyCon AU",
+      "why": "List the reads an index could help and the writes that must maintain it."
+    },
+    "connections": {
+      "software-database-indexes": "An index can save reads for selective lookups while adding maintenance work to each write.",
+      "software-v06-postgresql-indexes": "PostgreSQL can choose a sequential scan when an account matches a large fraction of the table.",
+      "software-v08-deep-dive-postgresql-index": "An account with only a handful of matching rows is a promising candidate for an indexed lookup.",
+      "software-v08-evidence-lab-postgresql-index": "Compare lookup latency, pages read and insert cost on otherwise identical copies of the table."
+    },
+    "problem": "A million-row table serves frequent lookups by account_id. Most accounts have five rows. How would you evaluate a proposed index?",
+    "solution": "A lookup typically asks for about 0.0005% of the table. Compare representative query plans, reads and latency with and without an account_id index in a test copy. Measure insert overhead and index size before adopting it.",
+    "pitfall": "An index is another structure to maintain. The benefit for a selective lookup may disappear for a query that returns most rows.",
+    "check": {
+      "q": "A PostgreSQL query returns 95% of a wide table and needs columns outside its filter index. Why might a sequential scan be cheaper?",
+      "options": [
+        "The index cannot contain entries for repeated values.",
+        "It can read most pages in order without numerous index-driven row lookups.",
+        "PostgreSQL ignores all indexes above one million rows."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Ordinary nonunique indexes can contain repeated values.",
+        "When nearly every row is required, the index path can add work without avoiding many table pages.",
+        "The planner estimates costs for the query instead of applying that fixed row cutoff."
+      ],
+      "kind": "application",
+      "explanation": "When nearly every row is required, the index path can add work without avoiding many table pages."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "pomxJOFVcQs",
+      "title": "Relational Database ACID Transactions (Explained by Example)",
+      "channel": "Hussein Nasser",
+      "why": "Find the boundary where all updates should become durable together."
+    },
+    "connections": {
+      "software-acid": "Treat the seat adjustment and booking as one unit so a partial reservation cannot survive a rollback.",
+      "software-v08-evidence-lab-database-transaction": "After a simulated insert failure, check both the available-seat count and the absence of a booking."
+    },
+    "problem": "A reservation reduces available seats by one and then records a booking. The booking insert fails. What should a transaction leave behind?",
+    "solution": "Put both changes in one transaction. Roll back after the failure so the seat count returns to its original value and no booking appears. A successful transaction commits the two changes together.",
+    "pitfall": "Committing the seat decrement first leaves a lost seat if the second statement fails.",
+    "check": {
+      "q": "Two updates must either both commit or both roll back. Which ACID property captures this requirement?",
+      "options": [
+        "Atomicity",
+        "Durability",
+        "Isolation"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Atomicity makes the transaction an all-or-nothing unit.",
+        "Durability concerns retention of successfully committed changes.",
+        "Isolation concerns what concurrent transactions can observe."
+      ],
+      "kind": "application",
+      "explanation": "Atomicity makes the transaction an all-or-nothing unit."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "GFQaEYEc8_8",
+      "title": "Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF",
+      "channel": "Decomplexify",
+      "why": "Identify an attribute that depends on a different key from the one identifying the row."
+    },
+    "connections": {
+      "software-normalization": "A customer’s current email depends on the customer identifier even when many orders reference it."
+    },
+    "problem": "An orders table repeats a customer’s current email in every order. One customer has 18 orders. How would you reduce inconsistent updates?",
+    "solution": "Keep the current email once in a customer row keyed by customer ID. Let orders reference that row. A change now requires one update instead of 18. Store historical delivery addresses separately if the business needs a snapshot.",
+    "pitfall": "Moving every repeated field into a live lookup can inadvertently rewrite the meaning of historical records.",
+    "check": {
+      "q": "A catalog repeats the current publisher name on every book. One publisher changes its name. Which design allows one update while preserving book links?",
+      "options": [
+        "Copy the name into a second column on every book.",
+        "Add an index to the repeated name column in books.",
+        "Keep the current name in one publisher row referenced by publisher ID."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A second copy adds another opportunity for inconsistency.",
+        "An index may find duplicates faster but still leaves many copies to edit.",
+        "One authoritative publisher row supplies the current name to each linked book."
+      ],
+      "kind": "application",
+      "explanation": "One authoritative publisher row supplies the current name to each linked book."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Wbg2HoYjLHU",
+      "title": "Andrew Farries - Postgres schema migrations using the expand/contract pattern (PGConf.EU 2024)",
+      "channel": "PostgreSQL Europe",
+      "why": "Mark the period when two application versions need to read compatible data."
+    },
+    "connections": {
+      "software-schema-migrations": "The migration must support both service versions throughout the period when deployments overlap."
+    },
+    "problem": "An old service reads display_name and a new service expects public_name. Both versions must run during a rolling deployment. When can the old column be removed?",
+    "solution": "Add the new column first. Keep writes consistent across versions, backfill existing rows and check for disagreement. Switch reads only when the new values are ready. Remove the old column after old readers and rollback dependencies are gone.",
+    "pitfall": "Renaming the column first can break older instances as soon as the migration runs.",
+    "check": {
+      "q": "A new application reads a replacement column and existing rows have been backfilled. An older rollback version still reads the original column. When is removing the old column safest?",
+      "options": [
+        "After retiring that rollback dependency and verifying all remaining reads use the replacement.",
+        "As soon as the backfill finishes.",
+        "Immediately after the first successful request to the new version."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The old column remains part of the supported interface until the last dependent version is retired.",
+        "Backfilling data does not change which column old code reads.",
+        "One successful request provides no assurance about other active or rollback versions."
+      ],
+      "kind": "application",
+      "explanation": "The old column remains part of the supported interface until the last dependent version is retired."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "4RYkyAp_EpE",
+      "title": "PostgreSQL EXPLAIN ANALYZE: read query plans and fix slow lookups and joins with indexes",
+      "channel": "Prepare-sh",
+      "why": "Compare estimated rows with actual rows at the same plan node."
+    },
+    "connections": {
+      "software-v06-postgresql-explain": "An estimated scan size reflects the planner’s expectations before execution.",
+      "software-v08-deep-dive-postgresql-explain": "The scan node shows how many rows the planner expects its filter to produce.",
+      "software-v08-evidence-lab-postgresql-explain": "Locate the estimate on the same scan node as the observed count before computing the discrepancy.",
+      "software-v08-deep-dive-postgresql-explain-analyze": "EXPLAIN ANALYZE executes the statement and supplies observed row counts alongside the estimates.",
+      "software-v08-evidence-lab-postgresql-explain-analyze": "Check the loop count because the reported actual row count for a repeated node is an average per loop."
+    },
+    "problem": "A PostgreSQL scan estimates 40 rows and reports 8,000 actual rows in one loop. How far off is the estimate, and what should be checked?",
+    "solution": "8,000 ÷ 40 = 200. The planner underestimated the row count by a factor of 200. Inspect data distribution and statistics for the filter, then compare the plan after an appropriate update in a test environment.",
+    "pitfall": "EXPLAIN ANALYZE runs the statement. Use a harmless read-only example when learning to interpret execution plans.",
+    "check": {
+      "q": "A PostgreSQL plan node reports 50 actual rows and 20 loops. How many rows did it emit across all loops if that average is exact?",
+      "options": [
+        "1,000",
+        "2.5",
+        "50"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Actual rows are reported per loop, so multiply 50 by 20.",
+        "Dividing by the loop count would average a value already expressed per loop.",
+        "The 50 describes one average execution of the node."
+      ],
+      "kind": "application",
+      "explanation": "Actual rows are reported per loop, so multiply 50 by 20."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "_uxxtaMw7rw",
+      "title": "SQL JOINS Explained - SQL Tutorial for Beginners with Examples - Inner, Left, Right, Full",
+      "channel": "Data with Baraa",
+      "why": "Trace a left-side row with no partner and one with multiple partners."
+    },
+    "connections": {
+      "software-v06-sql-query-tables-and-joins": "Each matching customer and order pair produces its own row in the joined result.",
+      "software-v08-deep-dive-sql-inner-join": "An inner join excludes customers for whom the join condition never succeeds.",
+      "software-v08-evidence-lab-sql-inner-join": "Group the matched rows by customer to verify that A contributes two and B contributes none.",
+      "software-v08-deep-dive-sql-left-outer-join": "A left join keeps the customer without an order by filling the missing order columns with nulls.",
+      "software-v08-evidence-lab-sql-left-outer-join": "Compare COUNT(*) with COUNT(order_id) for B when matched order IDs are always present.",
+      "software-v06-lab-visualize-sql-joins": "Count the unmatched customer and the two orders belonging to A separately when drawing the result."
+    },
+    "problem": "Customers A, B and C have two, zero and one orders respectively. How many rows result from joining customers to orders with an inner join and a left join?",
+    "solution": "The inner join produces 2 + 0 + 1 = 3 rows. The left join preserves B with null order columns, producing 2 + 1 + 1 = 4. Count matched order IDs to distinguish B from a customer with one order.",
+    "pitfall": "A left join preserves unmatched left rows. It does not require one output row per customer.",
+    "check": {
+      "q": "A left join returns one row for an author without books, with book_id set to null. Within that author’s group, what do COUNT(*) and COUNT(book_id) return respectively?",
+      "options": [
+        "1 and 0",
+        "1 and 1",
+        "0 and 0"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The retained row contributes to COUNT(*), while the null book ID is skipped.",
+        "COUNT(book_id) excludes null values.",
+        "The left join keeps the unmatched author row."
+      ],
+      "kind": "application",
+      "explanation": "The retained row contributes to COUNT(*), while the null book ID is skipped."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "CukolUsPtqc",
+      "title": "How to Make a Cross Join Query with SQL",
+      "channel": "Sean MacKenzie Data Engineering",
+      "why": "Count the combinations before looking at the output rows."
+    },
+    "connections": {
+      "software-v08-deep-dive-sql-cross-join": "A cross join enumerates every possible choice even when some combinations cannot be sold.",
+      "software-v08-evidence-lab-sql-cross-join": "Check the row count after combining sizes with colors before adding the fabric choices."
+    },
+    "problem": "A product has four sizes, three colors and two fabric options. How many rows will a cross join of the three option tables create?",
+    "solution": "Each size combines with all three colors and both fabrics. Four times three times two gives 24 rows. If only 19 variants can be sold, apply a separate availability rule.",
+    "pitfall": "Producing every possible combination does not establish that every combination is valid.",
+    "check": {
+      "q": "A timetable cross joins 6 classrooms, 4 periods and 5 weekdays. Each input table has one row per choice. How many combinations appear before filtering?",
+      "options": [
+        "24",
+        "120",
+        "15"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Twenty-four covers the room-period pairs for only one weekday.",
+        "Each classroom pairs with every period and weekday, giving 6 × 4 × 5 = 120.",
+        "Adding the table sizes counts the input rows instead of the combinations."
+      ],
+      "kind": "application",
+      "explanation": "Each classroom pairs with every period and weekday, giving 6 × 4 × 5 = 120."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "098hXV0q9ps",
+      "title": "SQL GROUP BY, HAVING and aggregate functions, video tutorial - Full SQL course for beginners",
+      "channel": "Learn with video tutorials",
+      "why": "Track the rows remaining after filtering, then compare the groups after aggregation."
+    },
+    "connections": {
+      "software-v08-deep-dive-sql-aggregate-functions": "Summing the amounts of completed sales answers a different question from counting transactions.",
+      "software-v08-evidence-lab-sql-aggregate-functions": "Verify the subtotal using only the eligible amounts from each store.",
+      "software-v08-deep-dive-sql-group-by": "Grouping by store creates a separate set of rows for each subtotal.",
+      "software-v08-evidence-lab-sql-group-by": "Inspect which store owns each completed sale before combining the amounts.",
+      "software-v08-deep-dive-sql-having": "HAVING evaluates the store’s subtotal after the eligible rows have been grouped.",
+      "software-v08-evidence-lab-sql-having": "Compare the grouped totals before and after applying the threshold to isolate the effect of HAVING."
+    },
+    "problem": "Store A has completed sales of 40 and 70 and a canceled sale of 90. Store B has a completed sale of 80. Which stores exceed 100 in completed sales?",
+    "solution": "Use WHERE to retain completed rows. Group by store and sum the amounts to get A = 110 and B = 80. HAVING SUM(amount) > 100 retains A alone.",
+    "pitfall": "Filtering individual amounts above 100 before grouping discards both sales that together qualify A.",
+    "check": {
+      "q": "A report needs departments with at least five active staff. Which sequence gives the correct count when each row represents one employee?",
+      "options": [
+        "Group every employee by department, then apply HAVING COUNT(*) >= 5.",
+        "Filter active rows, group by department, then apply HAVING COUNT(*) >= 5.",
+        "Filter active rows and keep the first five rows across the company."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Including inactive staff can cause an ineligible department to qualify.",
+        "Filtering before grouping ensures only active employees contribute to each department’s threshold.",
+        "A company-wide row limit does not evaluate a per-department condition."
+      ],
+      "kind": "application",
+      "explanation": "Filtering before grouping ensures only active employees contribute to each department’s threshold."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "BJxkfY9ZaJg",
+      "title": "MVCC in PostgreeSQL | PostgreSQL Concurrency with MVCC  | Learnomate Technologies",
+      "channel": "Learnomate Technologies",
+      "why": "Sketch the row versions visible to a reader before and after a writer commits."
+    },
+    "connections": {
+      "software-v08-deep-dive-postgresql-mvcc": "Concurrent readers can use a committed row version while a writer prepares an update.",
+      "software-v08-evidence-lab-postgresql-mvcc": "Record each statement’s start relative to the writer’s commit to explain the two observed prices."
+    },
+    "problem": "A committed row has price 10. Another transaction changes it to 12 without committing. A PostgreSQL Read Committed reader runs a plain SELECT now and another after the writer commits. What prices can it see if nothing else changes?",
+    "solution": "The first statement sees the committed version at 10. The second statement obtains a fresh snapshot after commit and sees 12. Version visibility lets the reader use the prior committed value while the update is pending.",
+    "pitfall": "An uncommitted replacement does not erase the version needed by an existing snapshot.",
+    "check": {
+      "q": "A PostgreSQL Read Committed query starts before another transaction commits a change from price 20 to 25. The plain SELECT reaches that row after the commit. What price does it see if there are no other changes?",
+      "options": [
+        "25",
+        "No row until a new statement begins",
+        "20"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The later commit becomes visible to a subsequent statement under Read Committed.",
+        "The older version is still available to the active snapshot.",
+        "The statement uses the snapshot taken when it began, so it sees the previous committed price."
+      ],
+      "kind": "application",
+      "explanation": "The statement uses the snapshot taken when it began, so it sees the previous committed price."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2CbUVwNSQ6U",
+      "title": "11 - Constraints in SQL | Example | Primary Key | Foreign Key | NOT NULL | Unique | Check | Default",
+      "channel": "CodeEra",
+      "why": "Match each data rule with the constraint that enforces it."
+    },
+    "connections": {
+      "software-v08-deep-dive-sql-foreign-key": "A required foreign key prevents a line item from referring to a nonexistent order.",
+      "software-v08-evidence-lab-sql-foreign-key": "Test one line with an existing order and another with an absent order to isolate the reference check.",
+      "software-v08-deep-dive-sql-unique-constraint": "A composite uniqueness rule lets different orders reuse the same line number.",
+      "software-v08-deep-dive-sql-primary-key": "A line item’s primary key identifies that item independently of its display position within the order.",
+      "software-v08-evidence-lab-sql-primary-key": "Try distinct line numbers with a repeated item ID to test whether the primary key rejects duplicates.",
+      "software-v08-deep-dive-sql-check-constraint": "A positive-quantity check needs a separate presence requirement because a null comparison yields unknown.",
+      "software-v08-evidence-lab-sql-check-constraint": "Test zero, a negative value, a positive value and null to distinguish the range check from the presence rule.",
+      "software-v08-evidence-lab-sql-unique-constraint": "Try the same line number in two orders, then repeat it within one order to test the scope of uniqueness."
+    },
+    "problem": "A line item needs its own ID, a valid existing order, a line number unique within that order and a required positive quantity. How should the rules be expressed?",
+    "solution": "Use a primary key for the item ID, a required foreign key for order_id and a required line_no with UNIQUE(order_id, line_no). Make quantity NOT NULL and add CHECK(quantity > 0).",
+    "pitfall": "A positive-value CHECK by itself can allow null because an unknown test result does not violate the check.",
+    "check": {
+      "q": "A booking table requires non-null room and day values. Different rooms may be booked on the same day, but a room cannot appear twice on one day. Which uniqueness rule fits?",
+      "options": [
+        "UNIQUE(room, day)",
+        "UNIQUE(room)",
+        "UNIQUE(day)"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Only the combination must be unique, so each room can recur on other days.",
+        "Room-only uniqueness would prevent booking that room on any later day.",
+        "Day-only uniqueness would permit just one room across the whole building per day."
+      ],
+      "kind": "application",
+      "explanation": "Only the combination must be unique, so each room can recur on other days."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "noBymQeR710",
+      "title": "Hierarchical Organization Structure with SQL Server using Recursive CTE",
+      "channel": "Data Engineering Toolbox",
+      "why": "Separate the initial rows from the rows discovered by each recursive step."
+    },
+    "connections": {
+      "software-v08-deep-dive-recursive-with-query": "The recursive term discovers the next level by joining the current managers to their direct reports.",
+      "software-v08-evidence-lab-recursive-with-query": "List each newly discovered employee by depth to verify that every reporting link advances one level.",
+      "software-v08-deep-dive-sql-with-query": "A named WITH result can make the starting manager and subsequent reporting levels easier to inspect.",
+      "software-v08-evidence-lab-sql-with-query": "Inspect the initial result alone before checking the rows added by later steps of the query."
+    },
+    "problem": "A manages B and C. B manages D and D manages E. Starting with A at depth zero, which rows are produced at each depth by a recursive CTE?",
+    "solution": "The anchor returns A. Joining each current manager to direct reports yields B and C at depth one, D at two and E at three. The next step is empty, ending recursion.",
+    "pitfall": "A cycle in the input can keep producing rows. A real hierarchy walk needs an explicit cycle policy.",
+    "check": {
+      "q": "A recursive query starts at manager P at depth 0. P manages Q and R, Q manages S and R manages T. How many rows occur at depth 2?",
+      "options": [
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Three counts the root and its immediate reports before reaching depth 2.",
+        "The second expansion returns S and T.",
+        "Five includes the entire hierarchy across all depths."
+      ],
+      "kind": "application",
+      "explanation": "The second expansion returns S and T."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nxeUiRz4G-M",
+      "title": "How to store and query JSON data in Postgres",
+      "channel": "Supabase",
+      "why": "Notice the difference between returning a JSON value and returning text."
+    },
+    "connections": {
+      "software-v08-deep-dive-postgresql-jsonb": "Extracting a JSONB value as text changes how a comparison with another text value would behave.",
+      "software-v08-evidence-lab-postgresql-jsonb": "Inspect the extracted value’s type before and after casting to explain why the count passes a numeric threshold."
+    },
+    "problem": "A PostgreSQL JSONB column called details contains a numeric count of 12. How can a query compare that count numerically with 9 when the data is known to contain a valid integer?",
+    "solution": "Extract the field as text with details ->> 'count', cast the result to an integer, then compare with 9. The row passes because 12 > 9. Validate mixed input before casting in a larger dataset.",
+    "pitfall": "Comparing text can put '12' before '9' lexically. Numeric ordering requires a numeric value.",
+    "check": {
+      "q": "A PostgreSQL JSONB object stores quantity as a valid integer. Which expression extracts the quantity as text and then converts it for numeric comparison?",
+      "options": [
+        "details ->> 'quantity'",
+        "(details ->> 'quantity')::integer",
+        "details -> 'quantity'"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The extracted value remains text without the cast.",
+        "The double arrow yields text and the explicit cast turns it into an integer.",
+        "The single arrow keeps the field as a JSONB value."
+      ],
+      "kind": "application",
+      "explanation": "The double arrow yields text and the explicit cast turns it into an integer."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Sn3NHwn6r2c",
+      "title": "Data Types in PostgreSQL: Array Data Types || PostgreSQL Full Playlist #56",
+      "channel": "Knowledge 360",
+      "why": "Compare testing membership in an array with expanding it into rows."
+    },
+    "connections": {
+      "software-v08-deep-dive-postgresql-arrays": "An array can contain repeated values even when the query returns each matching item only once.",
+      "software-v08-evidence-lab-postgresql-arrays": "Count matching elements after expansion and compare them with the number of qualifying parent rows."
+    },
+    "problem": "An item has tags {red,blue,red}. How many rows does a membership filter return for that item, and how many matching tag rows result after expansion?",
+    "solution": "The condition 'red' = ANY(tags) is true once for the item, so one item row qualifies. Expanding with unnest(tags) yields three rows, two of which contain red.",
+    "pitfall": "An array can contain repeated values. Expanding one array may increase counts unexpectedly.",
+    "check": {
+      "q": "A PostgreSQL array contains [4, 4, 9, 4]. How many rows containing 4 remain after unnest and a filter for 4?",
+      "options": [
+        "4",
+        "1",
+        "3"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The expansion yields four rows before filtering out 9.",
+        "A membership predicate on the original item would qualify that item once.",
+        "Expansion preserves all three occurrences of 4."
+      ],
+      "kind": "application",
+      "explanation": "Expansion preserves all three occurrences of 4."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "G8wDjV0N9tk",
+      "title": "Transaction Isolation Levels With PostgreSQL as an example",
+      "channel": "mkdev",
+      "why": "Mark where a transaction takes a snapshot and whether later statements reuse it."
+    },
+    "connections": {
+      "software-isolation": "A second query inside the same transaction can observe a later commit under Read Committed.",
+      "software-v06-transaction-isolation": "Whether the later balance is visible depends on when the isolation level establishes a snapshot.",
+      "software-v08-deep-dive-transaction-isolation-levels": "Repeatable Read preserves the earlier view for these ordinary reads despite the intervening commit.",
+      "software-v08-evidence-lab-transaction-isolation-levels": "Run the same two-session sequence at each isolation level and record the balance on the second read."
+    },
+    "problem": "A PostgreSQL transaction reads a balance of 50. Another transaction commits a change to 65. The original transaction repeats its plain SELECT without writing. What differs between Read Committed and Repeatable Read?",
+    "solution": "Read Committed uses a new statement snapshot and can see 65. Repeatable Read retains its original snapshot here, so the second read still returns 50. The first transaction began reading before the update committed.",
+    "pitfall": "A transaction boundary alone does not specify how repeated reads behave. The isolation level matters.",
+    "check": {
+      "q": "A PostgreSQL Repeatable Read transaction performs a plain SELECT and sees 12 rows. A different transaction then commits a matching insert. The reader has made no writes. How many rows does its repeated SELECT see?",
+      "options": [
+        "11",
+        "13",
+        "12"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Inserting a row elsewhere cannot remove one of the original visible rows.",
+        "The new row would appear with a fresh statement snapshot under Read Committed.",
+        "The transaction retains the snapshot established by its earlier query."
+      ],
+      "kind": "application",
+      "explanation": "The transaction retains the snapshot established by its earlier query."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xFeOVIIRyvQ",
+      "title": "SQL Window Functions: Explained (with examples)",
+      "channel": "Database Star",
+      "why": "Follow the rows retained by a window calculation and the rows collapsed by grouping."
+    },
+    "connections": {
+      "software-v08-deep-dive-sql-window-functions": "A running sum uses an ordered frame to preserve each sale alongside the accumulated amount.",
+      "software-v08-evidence-lab-sql-window-functions": "Check that the final running sum equals the grouped total while the running result retains three rows."
+    },
+    "problem": "A customer has three sales in order, worth 10, 25 and 5. What should a running sum return compared with a grouped sum?",
+    "solution": "A running sum ordered by a unique sale sequence and using a row frame gives 10, 35 and 40 alongside the three original rows. A grouped sum by customer produces one row containing 40.",
+    "pitfall": "Ordering by a timestamp with ties can make the running total ambiguous. Add a stable tie-breaker and specify the frame.",
+    "check": {
+      "q": "A running sum uses a row frame starting at the first row in each account. The ordered values are A = 6, 4 and B = 7, 3. What running total appears on B’s first row?",
+      "options": [
+        "7",
+        "10",
+        "17"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The account partition restarts the accumulation with B’s first value.",
+        "Ten is the full total of B after both rows are included.",
+        "Seventeen would carry A’s total into B instead of starting a new partition."
+      ],
+      "kind": "application",
+      "explanation": "The account partition restarts the accumulation with B’s first value."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "jZYrxk2WMbY",
+      "title": "CI CD Pipeline Explained in 2 minutes With Animation!",
+      "channel": "Tech Tutorials with Piyush",
+      "why": "Mark which pipeline steps run automatically and which require a release decision."
+    },
+    "connections": {
+      "software-ci-cd": "Parallel checks make the slower test job determine when a successful build is ready for approval."
+    },
+    "problem": "A commit triggers a two-minute build. A five-minute unit test job and an eight-minute integration job run in parallel after the build. Deployment waits for approval. When is the release candidate ready?",
+    "solution": "The build finishes after two minutes. Both test jobs finish eight minutes later, so the candidate is ready at minute ten. Approval still separates a releasable artifact from a production deployment.",
+    "pitfall": "Adding parallel job durations overstates the elapsed time. Passing tests also does not prove an approved release occurred.",
+    "check": {
+      "q": "A pipeline builds for 4 minutes, then runs tests lasting 6 and 9 minutes in parallel. A 2-minute packaging job waits for both. When is the artifact ready, assuming no delays?",
+      "options": [
+        "Minute 15",
+        "Minute 12",
+        "Minute 21"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The longer test sets the critical path, giving 4 + 9 + 2 = 15 minutes.",
+        "This total follows only the faster test and skips the remaining wait.",
+        "Adding every duration treats the tests as sequential."
+      ],
+      "kind": "application",
+      "explanation": "The longer test sets the critical path, giving 4 + 9 + 2 = 15 minutes."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "cxlfPH2QURg",
+      "title": "How Git Really Works — Git Internals Explained (Objects, Trees, Commits & Refs)",
+      "channel": "Beyond Code & Karma",
+      "why": "Trace the reference chain from HEAD to a file’s content."
+    },
+    "connections": {
+      "software-v08-evidence-lab-git-branch": "Compare the docs and main branch tips after committing to verify that only the active branch advanced.",
+      "software-git-objects": "A commit names a tree, the tree associates paths with objects and the branch names the latest commit.",
+      "software-v06-git-commits": "The new commit records a project snapshot and links back to its parent.",
+      "software-v08-evidence-lab-git-commit": "Inspect the parent and changed paths of B to verify that the README edit was recorded on top of A.",
+      "software-v08-deep-dive-git-head": "With a branch checked out, HEAD usually names the branch whose tip advances at commit time.",
+      "software-v08-evidence-lab-git-head": "Check both the branch named by HEAD and the commit reached through that branch."
+    },
+    "problem": "A developer is on branch main at commit A. They create and switch to a new branch called docs and commit a README change as B. What points where now?",
+    "solution": "HEAD refers to docs, docs points to B and main still points to A. Commit B records A as its parent and references a tree containing the new README blob. Unchanged file objects can be reused.",
+    "pitfall": "A branch name is a movable reference. Creating one does not duplicate every stored file.",
+    "check": {
+      "q": "A new Git branch called release points to commit P. The developer stays on main and creates commit Q. Which references move during that commit?",
+      "options": [
+        "Both branches advance to Q.",
+        "Main advances to Q and release stays at P.",
+        "Release advances to Q and main stays at P."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Sharing a starting commit does not link future branch movements.",
+        "A normal commit advances the checked-out branch while the other reference stays fixed.",
+        "Creating a branch alone does not switch the active checkout."
+      ],
+      "kind": "application",
+      "explanation": "A normal commit advances the checked-out branch while the other reference stays fixed."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Q3Hg6PIghws",
+      "title": "What is git cherry pick?",
+      "channel": "Boot dev",
+      "why": "Identify which commit supplies the change and which branch will receive it."
+    },
+    "connections": {
+      "software-v08-evidence-lab-git-cherry-pick": "Compare the release branch before and after the pick to confirm that the layout change stayed behind."
+    },
+    "problem": "A topic branch contains a layout change followed by an independent spelling fix. A release needs only the spelling fix. What would cherry-picking that fix do?",
+    "solution": "On the release branch, apply the change introduced by the spelling commit. In the normal successful case Git records a new commit with the release tip as parent. Inspect the diff and verify the corrected text before sharing.",
+    "pitfall": "A selected patch can still depend on earlier work. Check that it makes sense in the receiving branch.",
+    "check": {
+      "q": "A release branch needs an isolated documentation correction from a longer topic branch. What does a normal successful cherry-pick of that one commit record?",
+      "options": [
+        "A new release-branch commit applying the selected change",
+        "A merge of the complete topic history",
+        "A branch pointer that follows every future topic commit"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The selected patch is applied on the current branch with its own parent history.",
+        "Cherry-picking can transfer one change without merging all ancestors.",
+        "A cherry-pick is a one-time operation and creates no ongoing synchronization."
+      ],
+      "kind": "application",
+      "explanation": "The selected patch is applied on the current branch with its own parent history."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "cjSjlHUmaBU",
+      "title": "Git Merge vs Rebase Explained Visually | Which One Should You Use?",
+      "channel": "ByteMonk",
+      "why": "Draw both histories after the same two branches diverge."
+    },
+    "connections": {
+      "software-git-merge-rebase": "The final files can match even when a merge and a rebase produce different parent relationships.",
+      "software-v08-deep-dive-git-merge": "Merging into the topic branch combines the two histories while retaining both existing tips as ancestors.",
+      "software-v08-evidence-lab-git-merge": "Inspect the new merge commit’s parents to establish which two lines of work were joined.",
+      "software-v06-git-rebase": "Replaying the topic change onto a different parent produces a new commit identity.",
+      "software-v08-deep-dive-git-rebase": "Rebasing the private topic onto B expresses the topic work as if it began from the newer main tip.",
+      "software-v08-evidence-lab-git-rebase": "Compare the patch introduced by C with the patch introduced by its replay before judging equivalence."
+    },
+    "problem": "Main advances from A to B while a private topic advances from A to C. Compare merging main into the topic with rebasing the topic onto main.",
+    "solution": "A normal merge of these divergent histories creates a commit with C and B as parents. Rebasing replays the change from C onto B to produce C′, whose parent is B. The final files can match while the histories differ.",
+    "pitfall": "Rebasing commits that teammates already reference changes identities and can complicate their work.",
+    "check": {
+      "q": "A topic and main have diverged. Both original commit identities must remain ancestors of the integrated result. Which approach directly meets that requirement?",
+      "options": [
+        "Create a merge commit joining the two tips.",
+        "Replay the topic commits onto main with rebase alone.",
+        "Squash all topic changes into one new commit on main."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Both tips become parents of the merge, preserving their ancestry.",
+        "Replayed commits normally receive new identities because their parents change.",
+        "A squashed patch can reproduce file changes without preserving the topic’s original ancestry."
+      ],
+      "kind": "application",
+      "explanation": "Both tips become parents of the merge, preserving their ancestry."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rE2zRhZdjFU",
+      "title": "Beginner Git commands you need to know (WITH EXAMPLES)",
+      "channel": "GitHub",
+      "why": "Draw the local branch, remote-tracking reference and remote branch separately."
+    },
+    "connections": {
+      "software-v08-evidence-lab-git-fetch": "Compare main and origin/main after fetching to identify the remote change that still awaits integration.",
+      "software-v08-evidence-lab-git-pull": "A pull can advance the local branch through integration after it has obtained the remote changes.",
+      "software-v08-evidence-lab-git-push": "Verify the remote branch tip after the teammate’s push before comparing it with your cached view.",
+      "software-v08-deep-dive-git-remote": "A remote name identifies the repository to contact, and origin/main records a locally observed branch position.",
+      "software-v08-evidence-lab-git-remote": "Compare the configured remote with its tracking reference to establish where the fetched update came from."
+    },
+    "problem": "A local main branch and origin/main point to A. A teammate pushes B to the server. What changes when you fetch with the usual remote configuration?",
+    "solution": "Fetching downloads B and advances the remote-tracking origin/main to B. Local main stays at A until you integrate. Pull combines fetching with integration. Push asks the remote to update a reference from your local history.",
+    "pitfall": "Seeing the new commit in origin/main does not imply the checked-out files changed.",
+    "check": {
+      "q": "A teammate updates the server branch. You want to inspect the new commits without integrating them into your current local branch. Which operation fits?",
+      "options": [
+        "Fetch from the remote.",
+        "Push your local branch.",
+        "Pull with merge integration."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Fetching updates the usual remote-tracking references without merging into the checked-out branch.",
+        "Push proposes changes to the remote instead of downloading the teammate’s work.",
+        "Pull requests both a fetch and an integration step."
+      ],
+      "kind": "application",
+      "explanation": "Fetching updates the usual remote-tracking references without merging into the checked-out branch."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "iIaM7j3tMuk",
+      "title": "Git Revert vs Git Reset",
+      "channel": "Boot dev",
+      "why": "Compare what happens to the existing history when a change is undone."
+    },
+    "connections": {
+      "software-v08-deep-dive-git-reset": "Moving the branch pointer back to A would also remove C from that branch’s visible history.",
+      "software-v08-evidence-lab-git-reset": "Compare the commits reachable from A with those reachable from C to identify which work a reset would affect.",
+      "software-v08-deep-dive-git-revert": "A revert records a new change that reverses the selected patch while retaining the shared history.",
+      "software-v08-evidence-lab-git-revert": "Test both the corrected display and the later improvement to check the scope of the inverse patch."
+    },
+    "problem": "A shared main branch contains commits A, B and C in order. B introduced a display bug and C is an unrelated improvement. How can the team undo B while preserving C?",
+    "solution": "Prepare a revert of B on top of C and inspect the inverse patch. Run checks for both the corrected display and the improvement from C. A new commit documents the undo while existing shared commits remain reachable.",
+    "pitfall": "Moving the branch tip back to A would also take C off that branch.",
+    "check": {
+      "q": "A team wants to undo a published commit while retaining its original identity in the shared branch history. Which operation creates an explicit inverse change?",
+      "options": [
+        "Stash the current working changes.",
+        "Reset the local branch to its parent.",
+        "Revert the commit."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A stash saves working changes and leaves the published commit untouched.",
+        "Reset moves a local reference without creating a shared inverse patch.",
+        "A revert records the inverse patch as a new commit."
+      ],
+      "kind": "application",
+      "explanation": "A revert records the inverse patch as a new commit."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "K7-wrGpnqUM",
+      "title": "How to Rescue Your Commits with Git Reflog",
+      "channel": "System Crafters",
+      "why": "Distinguish a record of reference movements from the parent links between commits."
+    },
+    "connections": {
+      "software-v08-deep-dive-git-reflog": "A local reflog can retain a previous branch position after the branch itself moves.",
+      "software-v08-evidence-lab-git-reflog": "Inspect the files at the recorded commit before giving that position a recovery branch."
+    },
+    "problem": "A local branch used to point to C but now points to A. A local reflog entry still names C. How can you inspect the missing work while preserving the current branch?",
+    "solution": "Inspect the reflog entry and confirm the commit and files. Create a separate recovery branch at C so that the commit has a named reference again. Compare it to A before integrating any work.",
+    "pitfall": "A reflog is local and entries can expire. A teammate’s clone may never have recorded that movement.",
+    "check": {
+      "q": "A developer accidentally moved a local branch yesterday. Which record is most likely to contain the recent previous tip even if that commit is no longer an ancestor of the current tip?",
+      "options": [
+        "The current working-tree diff",
+        "The list of configured remote URLs",
+        "The local branch reflog"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The diff describes content differences and may be empty after a branch move.",
+        "Remote addresses identify repositories. The branch positions are separate records.",
+        "A retained reflog entry records the old position of a local reference."
+      ],
+      "kind": "application",
+      "explanation": "A retained reflog entry records the old position of a local reference."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "KLEDKgMmbBI",
+      "title": "Git Tutorial: Using the Stash Command",
+      "channel": "Corey Schafer",
+      "why": "Look for the distinction between applying saved work and discarding its saved copy."
+    },
+    "connections": {
+      "software-v08-deep-dive-git-stash": "An ordinary stash can leave a newly created untracked file outside the saved changes.",
+      "software-v08-evidence-lab-git-stash": "Check the saved entry for both files before assuming it captures the whole task."
+    },
+    "problem": "A developer has edits to a tracked file and an entirely new untracked file. They need both saved before switching tasks. What should they verify?",
+    "solution": "Include untracked files when creating the stash and inspect the saved contents. After returning, apply the stash and verify both files before dropping the saved entry. Resolve any conflicts first.",
+    "pitfall": "A default stash may leave the new untracked file behind.",
+    "check": {
+      "q": "A developer wants to restore an existing stash but keep the saved entry until tests pass. Which operation fits?",
+      "options": [
+        "Drop the stash.",
+        "Apply the stash.",
+        "Pop the stash."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Drop removes the entry without restoring the changes.",
+        "Apply restores the changes without automatically removing the saved entry.",
+        "A successful pop normally removes the entry immediately."
+      ],
+      "kind": "application",
+      "explanation": "Apply restores the changes without automatically removing the saved entry."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "8vsRb2mTBA8",
+      "title": "learn git worktrees in under 5 minutes",
+      "channel": "bashbunni",
+      "why": "Identify which parts of a repository are shared between worktrees."
+    },
+    "connections": {
+      "software-v08-deep-dive-git-worktree": "A second worktree gives the release build a separate checkout while the feature edits remain in place.",
+      "software-v08-evidence-lab-git-worktree": "Compare the active branch and file status in each directory before starting the two builds."
+    },
+    "problem": "A developer needs to compare a release with a feature branch that contains unfinished edits. How can they run both builds without repeatedly switching branches?",
+    "solution": "Keep the existing checkout on the feature branch. Add a second worktree on a separate release branch in another directory and build there. Each worktree has its own files, index and HEAD while sharing the repository’s objects.",
+    "pitfall": "Separate checkouts can still interfere if both builds write to the same external output directory.",
+    "check": {
+      "q": "Two Git worktrees share one repository. A developer stages a change only in the feature worktree. What appears in the release worktree’s previously empty index of staged changes?",
+      "options": [
+        "The same staged change",
+        "No newly staged change",
+        "A new release commit"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Sharing repository objects does not mean the worktrees share an index.",
+        "Worktrees maintain separate indexes, so staging in one leaves the other staging state unchanged.",
+        "Staging alone does not create a commit in either worktree."
+      ],
+      "kind": "application",
+      "explanation": "Worktrees maintain separate indexes, so staging in one leaves the other staging state unchanged."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "id1oaiBEGsk",
+      "title": "Python Dictionary Comprehensions TUTORIAL (Examples with advanced filtering and if/else statements)",
+      "channel": "Brendan Metcalfe",
+      "why": "Predict what happens when two input records produce the same dictionary key."
+    },
+    "connections": {
+      "software-v06-python-dictionaries": "Assigning the same dictionary key twice leaves one entry containing the later value.",
+      "software-v08-deep-dive-python-dictionary-comprehensions": "A dictionary comprehension assigns each computed value to its key in iteration order.",
+      "software-v08-evidence-lab-python-dictionary-comprehensions": "Trace both assignments for A to distinguish replacement from accumulation."
+    },
+    "problem": "A Python dictionary comprehension maps item codes to counts from [('A', 2), ('B', 4), ('A', 7)] in that order. What is the result?",
+    "solution": "Each pair assigns a value to its key. The final assignment for A replaces 2 with 7, giving {'A': 7, 'B': 4}. To preserve a total for A, explicitly accumulate the two values to get 9.",
+    "pitfall": "A dictionary comprehension with repeated keys performs replacement rather than automatic addition.",
+    "check": {
+      "q": "A Python dictionary comprehension assigns each word to the key len(word), iterating over ['red', 'pear', 'sky'] in that order. What value remains at key 3?",
+      "options": [
+        "'red'",
+        "'sky'",
+        "['red', 'sky']"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The first assignment is overwritten when the loop reaches sky.",
+        "The later three-letter word replaces the earlier value at key 3.",
+        "A dictionary comprehension does not automatically collect duplicate-key values into lists."
+      ],
+      "kind": "application",
+      "explanation": "The later three-letter word replaces the earlier value at key 3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-aKFBoZpiqA",
+      "title": "Python Tutorial: Context Managers - Efficiently Managing Resources",
+      "channel": "Corey Schafer",
+      "why": "Trace the cleanup path when a block raises an exception."
+    },
+    "connections": {
+      "software-v06-python-context-managers": "A file context manager closes the file even if parsing leaves the block early.",
+      "software-v08-deep-dive-python-context-managers": "The exit method receives exception information when an error propagates out of the managed block.",
+      "software-v08-evidence-lab-python-context-managers": "Inspect the file’s closed flag in an enclosing handler to verify that cleanup preceded error handling."
+    },
+    "problem": "A file opens successfully in a Python with block. Parsing the second line raises ValueError. What happens to the file and the exception?",
+    "solution": "After successful entry, the context manager’s exit method runs as the block unwinds. The normal file manager closes the file. ValueError continues to an enclosing handler unless code handles it.",
+    "pitfall": "Cleanup does not imply that the rest of the block ran or that the exception was handled.",
+    "check": {
+      "q": "A Python context manager enters successfully. The block raises ValueError and the manager’s __exit__ returns True without raising. What happens to the exception?",
+      "options": [
+        "The exception always propagates beyond the block.",
+        "The manager suppresses it and execution continues after the block.",
+        "The block automatically runs again."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Propagation normally occurs when the exit method returns a false value.",
+        "A truthy exit result signals that the exception has been handled.",
+        "Suppressing an exception does not cause a retry."
+      ],
+      "kind": "application",
+      "explanation": "A truthy exit result signals that the exception has been handled."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hgp3d8RUnsg",
+      "title": "Python Asyncio Explained | Event Loop, Coroutines & Await",
+      "channel": "codeverra",
+      "why": "Mark the point where the running coroutine gives the event loop a chance to schedule other work."
+    },
+    "connections": {
+      "software-v08-evidence-lab-python-coroutine-functions": "Distinguish creating the coroutine object from scheduling it to begin waiting on a timer.",
+      "software-python-asyncio": "The event loop can run the second task while the first is suspended on its timer.",
+      "software-v08-deep-dive-python-await": "Awaiting the first coroutine before starting the second makes the two waits sequential.",
+      "software-v08-deep-dive-python-asyncio-tasks": "Scheduling both tasks before awaiting results allows their independent timer intervals to overlap.",
+      "software-v08-evidence-lab-python-asyncio-tasks": "Record when each task begins waiting to distinguish concurrent scheduling from sequential execution.",
+      "software-v06-asyncio-tasks": "Holding references to both scheduled tasks lets the caller collect both results and account for failures.",
+      "software-v08-evidence-lab-python-await": "Measure elapsed time around both waits to determine whether the second coroutine began before the first finished."
+    },
+    "problem": "Two independent coroutines each spend three seconds awaiting a timer. Compare awaiting them one after another with scheduling both before waiting for their results.",
+    "solution": "Sequential waits take about six seconds. If both tasks are scheduled together and promptly reach their timers, their waits overlap and completion takes about three seconds plus overhead. Retain both results and handle failures.",
+    "pitfall": "An async function doing long synchronous work between awaits can still block other tasks.",
+    "check": {
+      "q": "Two independent asyncio tasks wait on timers lasting 2 and 5 seconds. Both are scheduled immediately, and no other work blocks the loop. Approximately when are both done?",
+      "options": [
+        "After 7 seconds",
+        "After 2 seconds",
+        "After 5 seconds"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Seven seconds describes waiting for the timers sequentially.",
+        "The short task finishes then, but the longer timer is still active.",
+        "The timers overlap and completion waits for the longer one."
+      ],
+      "kind": "application",
+      "explanation": "The timers overlap and completion waits for the longer one."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "7KXINXBckGM",
+      "title": "Python Mutable vs Immutable Types — With Examples | TechARKIT",
+      "channel": "Tech Arkit",
+      "why": "Track the object that each name refers to before and after mutation."
+    },
+    "connections": {
+      "software-v06-python-mutable-and-immutable-types": "Mutating an object through one name changes what every other reference to that object observes.",
+      "software-v08-deep-dive-python-tuples": "A tuple fixes its sequence of references while a list referenced by that tuple can still grow.",
+      "software-v08-evidence-lab-python-tuples": "Check the tuple’s length and the nested list’s length separately after the append.",
+      "software-v08-deep-dive-python-lists": "Assigning one list to a second variable creates another name for the original list.",
+      "software-v08-evidence-lab-python-lists": "Check whether both names refer to the same list before and after appending the new value."
+    },
+    "problem": "In Python, a = [1, 2], b = a and t = (a,). After b.append(3), what do a and t contain?",
+    "solution": "Both a and b name the same list, so a becomes [1, 2, 3]. The tuple still holds that same list and now displays as ([1, 2, 3],). Its single reference has stayed in place.",
+    "pitfall": "Tuple immutability restricts replacing its elements. An element can itself be mutable.",
+    "check": {
+      "q": "In Python, a = [1, 2] and b = a.copy(). After b.append(3), what is a?",
+      "options": [
+        "[3]",
+        "[1, 2]",
+        "[1, 2, 3]"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Append adds to the end of b and never replaces the contents of a.",
+        "The shallow copy creates a separate outer list, so appending to b leaves a unchanged.",
+        "This result would follow from b = a, which aliases the original list."
+      ],
+      "kind": "application",
+      "explanation": "The shallow copy creates a separate outer list, so appending to b leaves a unchanged."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "1bwCstN0pFs",
+      "title": "Python Set COMPREHENSIONS tutorial",
+      "channel": "Programming and Math Tutorials",
+      "why": "Compare the number of input values with the number of distinct outputs."
+    },
+    "connections": {
+      "software-v06-python-sets": "Distinct inputs can produce equal remainders, which a set stores only once.",
+      "software-v08-evidence-lab-python-sets": "Compare the set’s size with the number of input values to measure the effect of duplicate remainders.",
+      "software-v08-deep-dive-python-set-comprehensions": "The set comprehension applies the remainder operation to each input before retaining distinct results.",
+      "software-v08-evidence-lab-python-set-comprehensions": "List the intermediate remainders, then compare their distinct values with the resulting set."
+    },
+    "problem": "What does the Python set comprehension {n % 3 for n in [1, 4, 5, 8, 11]} contain?",
+    "solution": "The remainders are 1, 1, 2, 2 and 2. A set keeps one instance of each distinct result, giving {1, 2} with length two.",
+    "pitfall": "A set does not preserve how many times a value occurred or guarantee a display order.",
+    "check": {
+      "q": "How many elements are in the Python set {x * x for x in [-2, -1, 0, 1, 2]}?",
+      "options": [
+        "3",
+        "2",
+        "5"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The distinct squared values are 0, 1 and 4.",
+        "The set retains zero along with both positive square values.",
+        "There are five inputs, but opposite signs yield duplicate squares."
+      ],
+      "kind": "application",
+      "explanation": "The distinct squared values are 0, 1 and 4."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "PHzm_Iox1mE",
+      "title": "Python Exception Handling Tutorial for Beginners",
+      "channel": "Dave Gray",
+      "why": "Follow the success and exception paths separately, then find the step they share."
+    },
+    "connections": {
+      "software-v06-python-exceptions": "An invalid conversion transfers control to the matching exception handler before cleanup runs.",
+      "software-v08-deep-dive-python-exception-handling": "The else block runs when the conversion completes without raising an exception.",
+      "software-v08-evidence-lab-python-exception-handling": "Compare the event logs for the valid and invalid strings to identify the branch taken by each.",
+      "software-v08-evidence-lab-python-finally-clause": "Check that the final log entry appears on both the successful and handled-error paths."
+    },
+    "problem": "An integer conversion runs in try. Except ValueError records “invalid”, else records “accepted” and finally records “finished”. What is logged for the strings “7” and “x”?",
+    "solution": "The first conversion succeeds, so it logs “accepted” and then “finished”. The second raises ValueError, so it logs “invalid” and then “finished”. Both paths reach the cleanup step.",
+    "pitfall": "A finally block also runs after handled failures. Its execution is no evidence of a successful conversion.",
+    "check": {
+      "q": "A Python try block raises KeyError. The only except clause handles ValueError and the finally block closes a file without raising. What happens?",
+      "options": [
+        "The file closes and KeyError propagates.",
+        "The ValueError handler runs and the error disappears.",
+        "KeyError propagates without closing the file."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Cleanup runs as control leaves the block, even for an unmatched exception.",
+        "KeyError does not match a handler restricted to ValueError.",
+        "The finally block still executes before propagation completes."
+      ],
+      "kind": "application",
+      "explanation": "Cleanup runs as control leaves the block, even for an unmatched exception."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "jTYiNjvnHZY",
+      "title": "Python Tutorial: Iterators and Iterables - What Are They and How Do They Work?",
+      "channel": "Corey Schafer",
+      "why": "Identify which call creates an iterator and which call consumes an item."
+    },
+    "connections": {
+      "software-v06-python-iterators": "Each request for the next item advances the same iterator until it is exhausted.",
+      "software-v08-deep-dive-python-iterator-protocol": "An iterable can supply a fresh iterator even after a previous iterator has run out of values.",
+      "software-v08-evidence-lab-python-iterator-protocol": "Check whether requesting another iterator from the original list starts again at the first item."
+    },
+    "problem": "Given values = [2, 4] and it = iter(values), what happens on three consecutive calls to next(it) with no default?",
+    "solution": "The first two calls return 2 and 4. The third raises StopIteration. Calling iter(values) creates another iterator over the original list and starts again at 2.",
+    "pitfall": "Calling iter on the exhausted iterator itself normally returns that same iterator at its current position.",
+    "check": {
+      "q": "A Python iterator has just yielded its only item. What does next(it, 'done') return on the next call?",
+      "options": [
+        "It raises StopIteration.",
+        "'done'",
+        "The previous item again"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The default handles ordinary exhaustion without exposing StopIteration to the caller.",
+        "The supplied default is returned when the iterator is exhausted.",
+        "A completed iterator does not automatically restart."
+      ],
+      "kind": "application",
+      "explanation": "The supplied default is returned when the iterator is exhausted."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "_6U1XoxyyBY",
+      "title": "Trey Hunner - Using List Comprehensions and Generator Expressions For Data Processing - PyCon 2018",
+      "channel": "PyCon 2018",
+      "why": "Find when the expression actually computes its values."
+    },
+    "connections": {
+      "software-v08-deep-dive-python-list-comprehensions": "A list comprehension finishes building its entire result before the caller can select the first three items.",
+      "software-v08-evidence-lab-python-list-comprehensions": "Count evaluations of the squaring expression before slicing the resulting list.",
+      "software-v08-deep-dive-python-generator-expressions": "A generator expression can defer each square until its consumer asks for the next value.",
+      "software-v08-evidence-lab-python-generator-expressions": "Compare the evaluation count before and after consuming three values from the generator."
+    },
+    "problem": "A list comprehension and a generator expression each square the integers from 0 through 999. Only the first three results are needed. How much work is done if consumption then stops?",
+    "solution": "Building the list evaluates all 1,000 squares immediately. Pulling three items from the generator evaluates only 0², 1² and 2², giving 0, 1 and 4. The remaining squares are never requested.",
+    "pitfall": "Converting the generator to a list before taking the first three results defeats the intended saving.",
+    "check": {
+      "q": "A generator expression doubles the values in [2, 3, 4]. After one next call consumes the first item, what does list(g) return for that same generator g?",
+      "options": [
+        "[6, 8]",
+        "[]",
+        "[4, 6, 8]"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The generator continues from the second input and doubles the two remaining values.",
+        "One next call consumed only one of the three results.",
+        "The first doubled value has already been consumed."
+      ],
+      "kind": "application",
+      "explanation": "The generator continues from the second input and doubles the two remaining values."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "lJUZc3OhU7A",
+      "title": "Python Tutorial - 22. Generators",
+      "channel": "codebasics",
+      "why": "Trace the local state retained at each yield."
+    },
+    "connections": {
+      "software-v08-deep-dive-python-generators-and-yield": "A yield transfers one result to the caller while preserving a place to resume.",
+      "software-v08-evidence-lab-python-generators-and-yield": "Record the values produced by the first two calls and the exception raised by the third.",
+      "software-v08-deep-dive-python-generator-state": "A suspended generator retains its local value of n between requests.",
+      "software-v08-evidence-lab-python-generator-state": "Observe the generator after each yield and again after exhaustion to distinguish suspension from completion."
+    },
+    "problem": "A generator initializes n to 2, yields n, doubles n and yields it again before returning. What do three next calls on one instance do?",
+    "solution": "The first returns 2 and suspends the generator. The second resumes after the first yield and returns 4. The third resumes after the second yield and raises StopIteration.",
+    "pitfall": "Calling the generator function again would create a fresh instance and restart the computation.",
+    "check": {
+      "q": "A Python generator yields 3 and then yields 8. A caller creates a fresh generator twice and calls next once on each instance. Which values appear?",
+      "options": [
+        "3 and 8",
+        "3 and 3",
+        "8 and 8"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Advancing the same instance twice would produce those two values.",
+        "Each new generator begins at its own first yield.",
+        "Neither new instance advances beyond its first yield."
+      ],
+      "kind": "application",
+      "explanation": "Each new generator begins at its own first yield."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "y8RmB8AqBbo",
+      "title": "Improving Python exception chaining with raise-from - Python Bytes",
+      "channel": "Python Bytes Podcast",
+      "why": "Look for the exception a caller should handle and the earlier failure a maintainer needs to inspect."
+    },
+    "connections": {
+      "software-v08-deep-dive-python-exception-chaining": "An explicit cause connects the configuration error to the original conversion failure.",
+      "software-v08-evidence-lab-python-exception-chaining": "Inspect the caught configuration error’s cause to verify that the original exception is still available."
+    },
+    "problem": "A configuration loader catches ValueError while parsing a port and raises ConfigError('invalid port') from the caught exception. What can the caller and maintainer learn?",
+    "solution": "The caller can catch ConfigError at the configuration boundary. Its __cause__ points to the original ValueError, preserving the conversion failure for diagnosis. The explicit chain explains how the two errors are related.",
+    "pitfall": "Catching an overly broad exception could label unrelated programming errors as bad input.",
+    "check": {
+      "q": "A handler catches an OSError as err and raises ImportFailure('read failed') from err. Which attribute of the new exception directly records the explicit cause?",
+      "options": [
+        "__traceback__",
+        "args",
+        "__cause__"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The traceback identifies execution frames rather than serving as the explicit cause reference.",
+        "The argument tuple contains the message supplied to the new exception.",
+        "The raise-from syntax assigns the caught exception as the explicit cause."
+      ],
+      "kind": "application",
+      "explanation": "The raise-from syntax assigns the caught exception as the explicit cause."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Uei2ILcxuPs",
+      "title": "Modules and Packages | Python for Beginners [33 of 44]",
+      "channel": "Microsoft Developer",
+      "why": "Map each dotted name to the package, module and object it refers to."
+    },
+    "connections": {
+      "software-v08-deep-dive-python-modules": "The module containing the function supplies a namespace for related reporting operations.",
+      "software-v08-evidence-lab-python-modules": "Inspect the imported function’s defining module to confirm where Python found it.",
+      "software-v08-deep-dive-python-packages": "The package name supplies the first component of the dotted path to the totals module.",
+      "software-v08-evidence-lab-python-packages": "Check the package directory and its parent’s presence on the import path when tracing resolution."
+    },
+    "problem": "A regular Python package named reports contains __init__.py and totals.py. The module defines summarize. With the package’s parent on the import path, how can a caller import just that function?",
+    "solution": "Use from reports.totals import summarize. The name reports selects the package, totals selects the module and summarize becomes available in the caller’s namespace.",
+    "pitfall": "Importing reports alone does not guarantee that every submodule has been loaded or exposed by the initializer.",
+    "check": {
+      "q": "Python executes import reports.totals in an otherwise empty namespace. The totals module defines summarize. Which expression reaches that function through the import as written?",
+      "options": [
+        "summarize",
+        "totals.summarize",
+        "reports.totals.summarize"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Importing the module does not directly bind the function name in the caller.",
+        "The bare submodule name was not bound as a local name.",
+        "The import binds the package name and exposes the submodule through it."
+      ],
+      "kind": "application",
+      "explanation": "The import binds the package name and exposes the submodule through it."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "5OJRqkYbK-4",
+      "title": "Stack vs Heap Memory - Simple Explanation",
+      "channel": "Alex Hyett",
+      "why": "Distinguish the lifetime of a local reference from the lifetime of the object it names."
+    },
+    "connections": {
+      "software-stack-heap": "Releasing a function’s call frame does not invalidate a heap object still reachable by its caller."
+    },
+    "problem": "In a conventional managed runtime, a function creates a heap object, stores its reference in a local variable and returns that reference to its caller. Can the caller still use the object?",
+    "solution": "Yes. The completed call’s frame can be released while the caller retains a reference to the object. The object remains reachable until the last live reference disappears. Exact placement and reclamation depend on the runtime.",
+    "pitfall": "Returning from a function need not reclaim every object created during that call.",
+    "check": {
+      "q": "A managed runtime uses tracing garbage collection. A function returns an object, and its caller stores the reference in a live list. What happens when the function’s frame is released?",
+      "options": [
+        "The object remains reachable through the list.",
+        "The object is destroyed with the frame.",
+        "The object is copied into every caller’s stack frame."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The live list still provides a path to the object after the function returns.",
+        "A heap object can outlive the frame that created it.",
+        "Passing a reference does not require duplicating the object in each frame."
+      ],
+      "kind": "application",
+      "explanation": "The live list still provides a path to the object after the function returns."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3-Wj2lJLVt0",
+      "title": "Divide and conquer: A systematic approach to troubleshooting issues",
+      "channel": "Florida DrupalCamp",
+      "why": "Choose a repeatable failure signal before dividing the search space."
+    },
+    "connections": {
+      "software-debugging": "A stable pass-or-fail result lets each midpoint test eliminate one half of the revision range."
+    },
+    "problem": "A deterministic regression appears somewhere among 64 ordered revisions after a known good revision. There is one first bad revision and every later revision fails. How many midpoint checks are sufficient?",
+    "solution": "Each check can discard half the candidates. The remaining counts are 32, 16, 8, 4, 2 and 1. Six checks isolate the candidate. Recheck the adjacent good and bad revisions with the same input.",
+    "pitfall": "A flaky test or a regression that disappears and returns breaks the single-boundary assumption.",
+    "check": {
+      "q": "A test sometimes passes and sometimes fails on exactly the same revision. What should a developer address before using one result per revision to bisect a regression?",
+      "options": [
+        "Treat the first passing run as proof the revision is good.",
+        "Make the failure signal reproducible or establish a reliable repeated-test rule.",
+        "Assume all revisions after the first observed failure are broken."
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A flaky revision can pass once even while the defect is present.",
+        "A noisy classification can discard the half that contains the actual regression.",
+        "The observed failures have not established a stable boundary in revision history."
+      ],
+      "kind": "application",
+      "explanation": "A noisy classification can discard the half that contains the actual regression."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "e5nwJKUc3bA",
+      "title": "Exponential Growth and Decay Word Problems & Functions - Algebra & Precalculus",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Identify the multiplier that applies once per interval. What multiplier applies over two intervals?"
+    },
+    "connections": {
+      "math-v08-evidence-lab-exponential-function": "In the sensor data, a constant percentage loss produces a constant ratio between consecutive readings."
+    },
+    "problem": "A sensor starts at 800 counts. Its reading falls by 20% every five minutes. What does the model predict after 15 minutes?",
+    "solution": "Three intervals pass. Each leaves 80% of the previous reading, giving 800 × 0.8³ = 409.6 counts, or about 410 to the nearest count.",
+    "pitfall": "Subtracting 160 three times assumes a fixed drop. The amount lost shrinks as the reading falls.",
+    "check": {
+      "q": "A team starts with 200 test cases and increases the count by 10% each week. How many cases are there after two weeks?",
+      "options": [
+        "240",
+        "220",
+        "242"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Adding 20 both weeks freezes the original base. The second gain is 22.",
+        "This is the count at the end of the first week. Apply the growth factor again.",
+        "The second increase applies to 220, so 200 × 1.1² = 242."
+      ],
+      "kind": "application",
+      "explanation": "The second increase applies to 220, so 200 × 1.1² = 242."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "KyOQhC8ctxc",
+      "title": "Domain and Range Functions & Graphs - Linear, Quadratic, Rational, Logarithmic & Square Root",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Trace permitted inputs along the horizontal axis and attained outputs along the vertical axis."
+    },
+    "connections": {
+      "math-v08-evidence-lab-function-domain": "The panel’s side length is the input, so its manufacturing limits belong on the horizontal axis.",
+      "math-v08-evidence-lab-function-range": "Every allowable side length produces one area, and continuity fills the entire interval between the endpoint areas."
+    },
+    "problem": "A square panel has side length x between 2 and 5 cm inclusive. For A(x) = x², find the domain and range. Could 16 be an output?",
+    "solution": "The domain is [2, 5] cm. Squaring increases throughout that interval, giving the range [4, 25] cm². A side of 4 cm gives 16 cm².",
+    "pitfall": "Rejecting 16 because it exceeds 5 confuses the input constraint with the output range.",
+    "check": {
+      "q": "A printer accepts integer copy counts from 1 through 4 and charges C(n) = 2n + 1 dollars. Which domain and range describe the orders?",
+      "options": [
+        "Domain {3, 5, 7, 9}, range {1, 2, 3, 4}",
+        "Domain {1, 2, 3, 4}, range {3, 5, 7, 9}",
+        "Domain [1, 4], range [3, 9]"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The prices are outputs. Reversing the two sets describes the inverse relation.",
+        "The copy count is the input. Substituting each allowed count gives the four prices.",
+        "Intervals include fractional copy counts and prices the printer cannot produce."
+      ],
+      "kind": "application",
+      "explanation": "The copy count is the input. Substituting each allowed count gives the four prices."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Z5myJ8dg_rM",
+      "title": "Logarithms | Logarithms | Algebra II | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Write each logarithm you see as a question about an exponent."
+    },
+    "connections": {
+      "math-v08-evidence-lab-logarithm": "The base of a logarithm records the multiplier per step in a repeated-growth process.",
+      "math-logarithms": "A logarithm answers a scaling question once the final and starting sizes have been expressed in the same units."
+    },
+    "problem": "A file grows from 3 MB to 96 MB by doubling. Express the number of doublings as a logarithm and evaluate it.",
+    "solution": "Divide the final size by the initial size for a growth factor of 32. Solving 2ⁿ = 32 gives n = log₂(32) = 5 doublings.",
+    "pitfall": "Taking log₂(96) ignores the initial 3 MB and gives the wrong count.",
+    "check": {
+      "q": "Each compression pass reduces a file to one third of its size. How many passes reduce 162 MB to 2 MB?",
+      "options": [
+        "5",
+        "4",
+        "3"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The starting file is the initial state. Counting it as a pass adds one extra reduction.",
+        "The reduction factor is 162/2 = 81. Since 3⁴ = 81, four passes suffice.",
+        "Three passes divide by 27, leaving 6 MB."
+      ],
+      "kind": "application",
+      "explanation": "The reduction factor is 162/2 = 81. Since 3⁴ = 81, four passes suffice."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "7QMoNY6FzvM",
+      "title": "Graphing a parabola in vertex form | Quadratic equations | Algebra I | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Find the vertex and decide from the leading coefficient whether it gives a maximum or a minimum."
+    },
+    "connections": {
+      "math-v08-evidence-lab-quadratic-function": "A fixed perimeter makes one dimension decrease as the other grows, producing a quadratic area function."
+    },
+    "problem": "A rectangular exhibit uses 20 m of edging on all four sides. Its width is x and its area is x(10 − x). What dimensions maximize the area?",
+    "solution": "Complete the square to obtain A = 25 − (x − 5)². The square is smallest at x = 5, leaving length 5 m and area 25 m². The width lies inside the feasible interval 0 < x < 10.",
+    "pitfall": "The roots 0 and 10 describe zero-area rectangles. The maximum lies between them.",
+    "check": {
+      "q": "A toy’s modeled height in meters is h(t) = −2(t − 3)² + 18 for 0 ≤ t ≤ 6 seconds. When does it reach its highest point?",
+      "options": [
+        "6 s",
+        "18 s",
+        "3 s"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "At the right endpoint the height has fallen back to zero.",
+        "The constant 18 is the maximum height in meters. It lies outside the time interval as a time value.",
+        "The squared term vanishes at t = 3. Every other allowed time subtracts a positive amount from 18."
+      ],
+      "kind": "application",
+      "explanation": "The squared term vanishes at t = 3. Every other allowed time subtracts a positive amount from 18."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Q8HJHjARMVs",
+      "title": "Elimination Method - Solving Systems of Equations │Algebra",
+      "channel": "GoTutor Math",
+      "why": "Predict which variable will disappear when two equations are subtracted."
+    },
+    "connections": {
+      "math-v08-evidence-lab-system-of-linear-equations": "A shared pencil price makes it possible to compare two purchases by subtracting their totals."
+    },
+    "problem": "Two notebooks and one pencil cost $11. One notebook and one pencil cost $6. Prices are identical across purchases. Find both prices.",
+    "solution": "Write 2n + p = 11 and n + p = 6. Subtraction gives n = 5. Substitution gives p = 1. Check the first purchase with 2 × 5 + 1 = 11.",
+    "pitfall": "Subtracting on only one side changes the equations. Remove the price of the entire second purchase on both sides.",
+    "check": {
+      "q": "A shop sells eight tickets for $50. Regular tickets cost $7 and student tickets cost $4. How many regular tickets did it sell?",
+      "options": [
+        "2",
+        "7",
+        "6"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Two is the student count. Two regular and six student tickets would total $38.",
+        "Seven regular tickets already cost $49. Adding the remaining student ticket gives $53.",
+        "Eight student tickets would cost $32. Each substitution adds $3, so the $18 difference requires six regular tickets."
+      ],
+      "kind": "application",
+      "explanation": "Eight student tickets would cost $32. Each substitution adds $3, so the $18 difference requires six regular tickets."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "GdRZfemxTFI",
+      "title": "How to Use the Unit Circle in Trigonometry (Precalculus - Trigonometry 7)",
+      "channel": "Professor Leonard",
+      "why": "Trace a point around the unit circle and compare its vertical coordinate with the sine of its angle."
+    },
+    "connections": {
+      "math-trig": "Two locations on a wheel can have equal heights because sine repeats a vertical coordinate on opposite sides of the circle."
+    },
+    "problem": "A wheel has radius 2 m and its center is 3 m above the floor. Measure angles counterclockwise from the rightmost point. Find the height at 30° and 150°.",
+    "solution": "The vertical offset is 2 sin θ. Both sines are 1/2, so each height is 3 + 1 = 4 m. The points have opposite horizontal offsets.",
+    "pitfall": "Cosine gives the horizontal offset here. The height also includes the center’s elevation.",
+    "check": {
+      "q": "A rotating pointer ends at the unit-circle point (−√3/2, 1/2). Which angle, measured counterclockwise from the positive x-axis, could it show?",
+      "options": [
+        "210°",
+        "30°",
+        "150°"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Both coordinates are negative in quadrant III. The required point is above the axis.",
+        "This angle gives the correct vertical coordinate but a positive horizontal coordinate.",
+        "Cosine is negative and sine positive in quadrant II. The reference angle is 30°, giving 180° − 30°."
+      ],
+      "kind": "application",
+      "explanation": "Cosine is negative and sine positive in quadrant II. The reference angle is 30°, giving 180° − 30°."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "H-ybCx8gt-8",
+      "title": "The Chain Rule... How? When? (NancyPi)",
+      "channel": "NancyPi",
+      "why": "Underline the inner function before differentiating the outer one."
+    },
+    "connections": {
+      "math-v06-chain-rule": "Changing the rate of the inner signal rescales the rate of the entire sensor response.",
+      "math-chain-rule": "Writing the response as a composition makes the contribution of each rate visible."
+    },
+    "problem": "The modeled response of a device is R(t) = (2t + 1)⁴. Find the instantaneous rate at t = 1.",
+    "solution": "Take u = 2t + 1. Then dR/du = 4u³ and du/dt = 2. Their product gives 8(2t + 1)³, which is 216 at t = 1.",
+    "pitfall": "Differentiating only the outer power produces 108 and misses the factor 2.",
+    "check": {
+      "q": "A display scales time through f(t) = sin(3t) with angles in radians. What is its slope at t = 0?",
+      "options": [
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Cosine at zero is 1. The inner argument also changes three times as fast as t.",
+        "The inner rate is 3, so f′(0) = 3 cos(0) = 3.",
+        "Zero is the display value at that instant. Its slope uses the derivative of sine."
+      ],
+      "kind": "application",
+      "explanation": "The inner rate is 3, so f′(0) = 3 cos(0) = 3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3KMqU5j7irw",
+      "title": "Continuity at a point | Limits and continuity | AP Calculus AB | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Check the left limit, right limit and assigned value separately."
+    },
+    "connections": {
+      "math-v06-continuity-at-a-point": "At a removable gap, the surrounding calibration data determine which single value restores continuity."
+    },
+    "problem": "A calibration curve is f(x) = (x² − 9)/(x − 3) for x ≠ 3 and f(3) = k. Which value of k makes the curve continuous at 3?",
+    "solution": "For every x ≠ 3 the curve equals x + 3. Both one-sided limits are 6, so k must equal 6.",
+    "pitfall": "Canceling a factor explains values near 3. It cannot determine an independently assigned value at 3.",
+    "check": {
+      "q": "A controller uses f(t) = 2t for t < 1 and f(t) = t + k for t ≥ 1. Which k prevents a jump at 1?",
+      "options": [
+        "2",
+        "0",
+        "1"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Setting k equal to the left limit overlooks the t term. The right side would start at 3.",
+        "The two formulas would approach 2 and 1 respectively, leaving a gap of one unit.",
+        "The left limit is 2. The value and right limit are 1 + k, so k = 1."
+      ],
+      "kind": "application",
+      "explanation": "The left limit is 2. The value and right limit are 1 + k, so k = 1."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ANyVpMS3HL4",
+      "title": "Derivative as slope of a tangent line | Taking derivatives | Differential Calculus | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Follow what happens to the secant slope when the time gap shrinks."
+    },
+    "connections": {
+      "math-v08-deep-dive-derivative": "The instantaneous velocity of a cart is a limit of slopes computed over progressively shorter time gaps.",
+      "math-v08-evidence-lab-derivative": "Shortening a time interval gives a direct way to check a derivative against measured changes in position.",
+      "math-rate-change": "A speed estimate over a long interval can hide how rapidly a cart is changing speed near an endpoint."
+    },
+    "problem": "A cart’s position is x(t) = t² + 2t meters with t in seconds. Compare its average velocity from t = 2 to 3 with its instantaneous velocity at 2.",
+    "solution": "The positions are 8 m and 15 m, giving an average of 7 m/s. The slope over a gap h from 2 is (6h + h²)/h = 6 + h. As h approaches zero it tends to 6 m/s.",
+    "pitfall": "A one-second interval gives a secant slope. It can differ from the tangent slope when velocity changes.",
+    "check": {
+      "q": "A cart follows s(t) = 5t − t² meters, with t in seconds. What does the slope between t = 1 and t = 1 + h approach as h shrinks to zero?",
+      "options": [
+        "2 m/s",
+        "4 m/s",
+        "3 m/s"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This is the slope over the full interval from 1 to 2 s. The requested gap shrinks toward zero.",
+        "The cart’s position at 1 s is 4 m. A position reading is different from its rate of change.",
+        "Subtract s(1) and divide by h to get 3 − h. Its limit is 3 m/s."
+      ],
+      "kind": "application",
+      "explanation": "Subtract s(1) and divide by h to get 3 − h. Its limit is 3 m/s."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "C7ducZoLKgw",
+      "title": "Fundamental theorem of calculus (Part 1) | AP Calculus AB | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Track how a moving upper endpoint changes the amount accumulated under a curve."
+    },
+    "connections": {
+      "math-v08-deep-dive-fundamental-theorem-of-calculus": "Accumulated volume can increase even as its rate of increase falls.",
+      "math-v08-evidence-lab-fundamental-theorem-of-calculus": "A tank’s flow sensor and its volume gauge should agree when the gauge reading is differentiated.",
+      "math-v06-fundamental-theorem-of-calculus": "The upper endpoint of an accumulation integral controls how much of the rate curve has been included."
+    },
+    "problem": "Water enters a tank at r(t) = 3t² + 2 L/min for t in minutes. Let V(x) be the volume added from minute 0 through x. Find V(2) and V′(2).",
+    "solution": "Integrating gives V(x) = x³ + 2x. Thus V(2) = 12 L. The fundamental theorem gives V′(2) = r(2) = 14 L/min because r is continuous.",
+    "pitfall": "Accumulated volume and the current rate have different units. Reporting 14 liters confuses them.",
+    "check": {
+      "q": "A meter reports A(x), the integral of 1 + t² from x to 4. What is A′(2)?",
+      "options": [
+        "5",
+        "−5",
+        "17"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Positive 5 would apply to a moving upper endpoint. Here increasing x shortens the interval from the left.",
+        "The moving lower boundary removes area as it advances. The derivative is −(1 + x²), giving −5.",
+        "The rate depends on the moving boundary at x = 2. The endpoint at 4 stays fixed."
+      ],
+      "kind": "application",
+      "explanation": "The moving lower boundary removes area as it advances. The derivative is −(1 + x²), giving −5."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MEaZ44dkiuE",
+      "title": "Implicit Differentiation - Part 1 - The Circle",
+      "channel": "calcvids",
+      "why": "Watch for the additional derivative factor when a term containing y is differentiated."
+    },
+    "connections": {
+      "math-v08-deep-dive-implicit-differentiation": "Near a point on the upper semicircle, the vertical coordinate depends on the horizontal coordinate.",
+      "math-v08-evidence-lab-implicit-differentiation": "A circle’s radius at a nonvertical tangent provides an independent check because the tangent is perpendicular to the radius."
+    },
+    "problem": "The point (3, 4) lies on x² + y² = 25. Find the tangent slope there without solving for y first.",
+    "solution": "Differentiate with respect to x to get 2x + 2y(dy/dx) = 0. At the stated point the slope is −3/4. Its negative sign agrees with the falling upper arc.",
+    "pitfall": "Writing d(y²)/dx = 2y treats y as the independent variable. Include dy/dx.",
+    "check": {
+      "q": "A design curve satisfies xy = 12. What is the tangent slope at (3, 4)?",
+      "options": [
+        "4/3",
+        "−4/3",
+        "−3/4"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The product must stay fixed. As positive x increases, y decreases, making a positive slope impossible here.",
+        "The product rule gives y + x y′ = 0, so y′ = −4/3.",
+        "This is the reciprocal slope dx/dy. The question asks how y changes with x."
+      ],
+      "kind": "application",
+      "explanation": "The product rule gives y + x y′ = 0, so y′ = −4/3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "V239IIoGVT8",
+      "title": "Relative Extrema, Local Maximum and Minimum, First Derivative Test, Critical Points- Calculus",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Make a sign chart for the derivative on either side of each stationary point."
+    },
+    "connections": {
+      "math-v08-deep-dive-local-extrema": "A local minimum can occur even when the function takes much smaller values far away.",
+      "math-v08-evidence-lab-local-extrema": "A sign change in the derivative distinguishes a turning point from a stationary point where motion continues in the same direction."
+    },
+    "problem": "For f(x) = x³ − 3x, classify the stationary points using the sign of f′.",
+    "solution": "The derivative is 3(x − 1)(x + 1). It is positive for x < −1, negative between −1 and 1, then positive. Thus (−1, 2) is a local maximum and (1, −2) a local minimum.",
+    "pitfall": "A zero derivative identifies a candidate. Classification still requires evidence about the nearby function.",
+    "check": {
+      "q": "A sensor’s response is f(x) = x³. Which classification fits x = 0?",
+      "options": [
+        "Local minimum",
+        "Stationary point with neither a local maximum nor a local minimum",
+        "Local maximum"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "For any negative input close to zero the output is smaller than f(0).",
+        "The derivative 3x² vanishes at zero and is positive on both sides. The response continues increasing.",
+        "Small positive inputs already produce larger outputs than f(0)."
+      ],
+      "kind": "application",
+      "explanation": "The derivative 3x² vanishes at zero and is positive on both sides. The response continues increasing."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "KlE4Zy9zQ4A",
+      "title": "Mean Value Theorem and Rolle's Theorem (Calculus 1)",
+      "channel": "Houston Math Prep",
+      "why": "Check the continuity and differentiability assumptions before matching the two slopes."
+    },
+    "connections": {
+      "math-v08-deep-dive-mean-value-theorem": "For a smooth trip, an average rate over the interval must also occur somewhere inside it.",
+      "math-v08-evidence-lab-mean-value-theorem": "Substituting the proposed interior point into the derivative checks the slope equality required by the theorem."
+    },
+    "problem": "For f(x) = x² on [1, 5], where does the tangent have the same slope as the line joining the endpoints?",
+    "solution": "This polynomial is continuous on [1, 5] and differentiable inside it. The secant slope is (25 − 1)/4 = 6. Set 2c = 6 to obtain c = 3 in the open interval.",
+    "pitfall": "The theorem guarantees at least one suitable interior point. It does not generally place it at the midpoint.",
+    "check": {
+      "q": "A graph follows f(x) = 1/x on [1, 4]. At which interior x does the instantaneous slope equal the average slope over that interval?",
+      "options": [
+        "2",
+        "2.5",
+        "3"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The average slope is (1/4 − 1)/3 = −1/4. Solving −1/x² = −1/4 on the interval gives 2.",
+        "The midpoint need not satisfy the slope equation. Its slope is −0.16.",
+        "The interval length is 3. Substitution gives slope −1/9, different from the average."
+      ],
+      "kind": "application",
+      "explanation": "The average slope is (1/4 − 1)/3 = −1/4. Solving −1/x² = −1/4 on the interval gives 2."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hR3zo3IgZm4",
+      "title": "Quotient Rule Derivatives (Calculus 1)",
+      "channel": "Houston Math Prep",
+      "why": "Keep the numerator and denominator in a fixed order while differentiating their ratio."
+    },
+    "connections": {
+      "math-v08-deep-dive-quotient-rule": "A changing denominator alters how each extra unit in the numerator affects a ratio.",
+      "math-v08-evidence-lab-quotient-rule": "As a normalized reading approaches a horizontal ceiling, its slope should shrink.",
+      "math-v06-quotient-rule": "Differentiating a ratio requires the numerator and denominator to be tracked separately."
+    },
+    "problem": "A normalized reading is s(t) = t/(t + 4) for t ≥ 0. What is its slope at t = 4?",
+    "solution": "Compute s′(t) = [(t + 4) × 1 − t × 1]/(t + 4)² = 4/(t + 4)². At 4 the slope is 4/64 = 1/16.",
+    "pitfall": "Taking the ratio of the derivatives would give 1. The changing denominator also changes the scale of the reading.",
+    "check": {
+      "q": "The changing ratio R(t) = 12/(t + 2) represents a workload per worker. What is R′(1)?",
+      "options": [
+        "−4/3",
+        "0",
+        "4"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Differentiating gives −12/(t + 2)². At t = 1 this is −12/9.",
+        "The numerator is constant, but a growing denominator still changes the ratio.",
+        "Dividing 12 by 3 gives the workload at that instant. Its rate is negative."
+      ],
+      "kind": "application",
+      "explanation": "Differentiating gives −12/(t + 2)². At t = 1 this is −12/9."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "tM4RWc9ryx0",
+      "title": "U-substitution With Definite Integrals",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Check whether both the differential and the bounds have been converted to the new variable."
+    },
+    "connections": {
+      "math-v08-deep-dive-substitution-rule": "An effective substitution replaces the inner expression and accounts for its rate of change.",
+      "math-v08-evidence-lab-substitution-rule": "Converting the endpoints to the new variable lets a definite integral be evaluated without switching back.",
+      "math-v06-u-substitution": "A numerator proportional to the derivative of a denominator is a clue to try logarithmic substitution."
+    },
+    "problem": "Evaluate the integral of 2x/(1 + x²) from x = 0 to x = 2 by substitution.",
+    "solution": "Use u = 1 + x² and du = 2x dx. The bounds become 1 and 5. Integrating 1/u gives ln 5 − ln 1 = ln 5.",
+    "pitfall": "Keeping the old lower bound would incorrectly ask for ln 0. Substitute the endpoints as well as the expression.",
+    "check": {
+      "q": "The integral of x cos(x²) runs from x = 0 to x = √(π/2). What is its value?",
+      "options": [
+        "1/2",
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "For u = x², x dx = du/2. Integrating cos u from 0 to π/2 and multiplying by 1/2 gives 1/2.",
+        "The integral of cos u over the new limits is 1. The substitution also supplies a factor of 1/2.",
+        "Cosine vanishes at the upper endpoint, but the antiderivative needed to evaluate the integral is sine."
+      ],
+      "kind": "application",
+      "explanation": "For u = x², x dx = du/2. Integrating cos u from 0 to π/2 and multiplying by 1/2 gives 1/2."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "0RdI3-8G4Fs",
+      "title": "Introduction to definite integrals",
+      "channel": "Khan Academy",
+      "why": "Distinguish an area below the axis from its contribution to a signed integral."
+    },
+    "connections": {
+      "math-v06-definite-integrals": "Signed area under a velocity graph measures displacement along the chosen axis.",
+      "math-v08-evidence-lab-definite-integral": "Reversing direction is a useful test of whether an integral represents distance or displacement."
+    },
+    "problem": "A robot moves at +3 m/s for 4 s and then −2 m/s for 3 s. Find the integral of velocity and the total distance traveled.",
+    "solution": "The two signed areas are +12 m and −6 m. Their sum gives a displacement of +6 m. The magnitudes sum to a distance of 18 m.",
+    "pitfall": "Integrating velocity directly gives net change. Total distance requires the integral of speed.",
+    "check": {
+      "q": "A tank loses water at 2 L/min for 3 min, then gains water at 1 L/min for 5 min. What is the integral of the signed flow rate over all eight minutes?",
+      "options": [
+        "−1 L",
+        "1 L",
+        "11 L"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The two signed contributions are −6 L and +5 L. Their sum is −1 L.",
+        "The loss exceeds the gain by a liter. The net change must carry a negative sign.",
+        "Adding magnitudes counts all water that crossed the boundary, including both inflow and outflow."
+      ],
+      "kind": "application",
+      "explanation": "The two signed contributions are −6 L and +5 L. Their sum is −1 L."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "riXcZT2ICjA",
+      "title": "Introduction to limits | Limits | Differential Calculus | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Compare what a graph approaches with the actual value marked at the point."
+    },
+    "connections": {
+      "math-v08-evidence-lab-limit": "A limit can be tested using nearby points on both sides even when direct substitution fails.",
+      "math-limits": "An isolated calibration value can differ from the trend of every nearby reading."
+    },
+    "problem": "For x ≠ 2 let g(x) = (x² − 4)/(x − 2). A programmer assigns g(2) = 9. What is the two-sided limit at 2?",
+    "solution": "Factor x² − 4 as (x − 2)(x + 2). Nearby inputs other than 2 give g(x) = x + 2. Both sides approach 4, even though g(2) = 9.",
+    "pitfall": "A single changed output leaves the neighboring values that determine the limit untouched.",
+    "check": {
+      "q": "A device reports x + 2 for x < 1 and 4 − x for x > 1. Its display goes blank at exactly 1. What is the two-sided limit there?",
+      "options": [
+        "1",
+        "3",
+        "The limit does not exist"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "One is the input being approached. The limit describes the neighboring outputs.",
+        "The left expression tends to 1 + 2 and the right to 4 − 1. Both approach 3.",
+        "A blank reading at a single input does not prevent both neighboring trends from agreeing."
+      ],
+      "kind": "application",
+      "explanation": "The left expression tends to 1 + 2 and the right to 4 − 1. Both approach 3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "h78GdGiRmpM",
+      "title": "Product rule | Taking derivatives | Differential Calculus | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Name the factor held fixed in each term of the product rule."
+    },
+    "connections": {
+      "math-v08-evidence-lab-product-rule": "An expanding rectangle gains area through changes in both width and length.",
+      "math-v06-product-rule": "Changing both dimensions contributes two first-order terms to a rectangle’s area change."
+    },
+    "problem": "A rectangle has width t + 1 cm and length t² cm for t in seconds. How quickly is its area growing at t = 2?",
+    "solution": "The area derivative is 1 × t² + (t + 1) × 2t. At 2 the contributions are 4 and 12, totaling 16 cm²/s. Expanding t³ + t² gives the same result.",
+    "pitfall": "Multiplying the two rates ignores the current dimensions and has the wrong units for area per second.",
+    "check": {
+      "q": "A batch has t² units, each worth t + 3 credits. For total value V(t) = t²(t + 3), what is V′(2)?",
+      "options": [
+        "24",
+        "20",
+        "4"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The derivative is 2t(t + 3) + t². At 2 the two contributions are 20 and 4.",
+        "This accounts only for growth in the unit count. Existing units also change value.",
+        "The term t² captures the change in price applied to existing units. The changing count contributes another 20."
+      ],
+      "kind": "application",
+      "explanation": "The derivative is 2t(t + 3) + t². At 2 the two contributions are 20 and 4."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "W3qoQIlfG0E",
+      "title": "Related Rates - The Ladder Problem",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Translate the geometric constraint into an equation before inserting the measurements."
+    },
+    "connections": {
+      "math-v08-evidence-lab-related-rates": "A rigid ladder forces the motion of its top and foot to obey a shared geometric constraint."
+    },
+    "problem": "A 5 m ladder rests against a wall. The foot moves away at 0.4 m/s. How fast is the top moving when the foot is 3 m from the wall?",
+    "solution": "With horizontal distance x and height y, x² + y² = 25. At x = 3, y = 4. Differentiate to obtain x x′ + y y′ = 0. Thus y′ = −3(0.4)/4 = −0.3 m/s, downward.",
+    "pitfall": "Substituting every number before differentiating hides the changing lengths. Only the ladder length is fixed.",
+    "check": {
+      "q": "A circular ripple expands at 3 cm/s. How fast is its enclosed area increasing when its radius is 4 cm?",
+      "options": [
+        "16π cm²/s",
+        "24π cm²/s",
+        "8π cm²/s"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The area itself is 16π cm². Its growth rate depends on how fast the radius changes.",
+        "Differentiate A = πr² with respect to time. The rate is 2π × 4 × 3 = 24π cm²/s.",
+        "This is the area derivative with respect to radius. Multiply by the radial speed to obtain a time rate."
+      ],
+      "kind": "application",
+      "explanation": "Differentiate A = πr² with respect to time. The rate is 2π × 4 × 3 = 24π cm²/s."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "TEB2z7ZlRAw",
+      "title": "Why the gradient is the direction of steepest ascent",
+      "channel": "Khan Academy",
+      "why": "Distinguish a gradient vector from the unit direction along it."
+    },
+    "connections": {
+      "math-gradient": "For coordinates measured in the same length units, the gradient gives both the ascent direction and the maximum local rate."
+    },
+    "problem": "The temperature field is T(x,y) = x² + 4y with both axes measured in meters. At (1, 2), which unit direction gives the fastest rise and what is that rate?",
+    "solution": "The gradient is (2x, 4), hence (2, 4) at the point. Its length is 2√5. Divide by that length for the unit direction (1/√5, 2/√5). The maximum rate is 2√5 temperature units per meter.",
+    "pitfall": "The gradient points the right way but usually has length other than one. Compare directions using unit vectors.",
+    "check": {
+      "q": "A terrain model gives elevation h(x,y) = 3x − 4y. Both horizontal axes have equal scale. Which unit direction gives the fastest climb?",
+      "options": [
+        "(4/5, 3/5)",
+        "(−3/5, 4/5)",
+        "(3/5, −4/5)"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The dot product with the gradient is zero, so moving that way maintains elevation.",
+        "This is the negative gradient direction. It gives the steepest descent.",
+        "The gradient is (3, −4), of length 5. Dividing by 5 produces the unit direction of maximum ascent."
+      ],
+      "kind": "application",
+      "explanation": "The gradient is (3, −4), of length 5. Dividing by 5 produces the unit direction of maximum ascent."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "UiUBJxjnApQ",
+      "title": "Calculus - The laws of limits",
+      "channel": "MySecretMathTutor",
+      "why": "Identify when the quotient law is valid and check its denominator first."
+    },
+    "connections": {
+      "math-v06-limit-laws": "The denominator’s limit is the decisive check before dividing two convergent expressions."
+    },
+    "problem": "As x approaches 3, f(x) approaches 4 and g(x) approaches −1. Find the limit of [2f(x) + g(x)]/[f(x) − g(x)].",
+    "solution": "The numerator approaches 2 × 4 − 1 = 7 and the denominator approaches 4 − (−1) = 5. Since 5 is nonzero, the quotient tends to 7/5.",
+    "pitfall": "A denominator tending to zero invalidates this use of the quotient law, even if both individual limits exist.",
+    "check": {
+      "q": "Two sensor functions f and g each tend to 0 at the same input. The ratio f/g is defined nearby. What can the separate limits alone establish about the ratio?",
+      "options": [
+        "More information about their relative rates is needed",
+        "The ratio must tend to 0",
+        "The ratio must tend to 1"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "If f = g = x near zero the ratio tends to 1. If f = x² and g = x, it tends to 0.",
+        "The numerator shrinks, but the denominator shrinks too. Equal nonzero readings nearby would give a ratio of 1.",
+        "Equal limiting values do not imply equal rates of approach. For example, f = 2x and g = x give a ratio of 2."
+      ],
+      "kind": "application",
+      "explanation": "If f = g = x near zero the ratio tends to 1. If f = x² and g = x, it tends to 0."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "AXqhWeUEtQU",
+      "title": "Partial derivatives, introduction",
+      "channel": "Khan Academy",
+      "why": "Write down which quantity must stay fixed for each partial derivative."
+    },
+    "connections": {
+      "math-partial-derivatives": "A marginal cost describes a controlled change in one input while every other input remains fixed."
+    },
+    "problem": "A model gives cost C(x,y) = 3x²y + y². At (2, 5), compare the marginal costs of increasing x alone and increasing y alone.",
+    "solution": "Holding y fixed gives Cₓ = 6xy = 60. Holding x fixed gives Cᵧ = 3x² + 2y = 22. These are local rates per unit of the corresponding input.",
+    "pitfall": "A term constant in x can change with y. The y² term contributes zero to Cₓ and 2y to Cᵧ.",
+    "check": {
+      "q": "A battery model uses B(x,y) = xy² + 4x. With x held at 3, what is the partial rate of change with respect to y at y = 2?",
+      "options": [
+        "8",
+        "16",
+        "12"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The expression y² + 4 is the partial derivative with respect to x instead.",
+        "Adding 4 treats 4x as though it depends on y. With x fixed, that term contributes zero.",
+        "Holding x fixed gives ∂B/∂y = 2xy. Substitution gives 2 × 3 × 2 = 12."
+      ],
+      "kind": "application",
+      "explanation": "Holding x fixed gives ∂B/∂y = 2xy. Substitution gives 2 × 3 × 2 = 12."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "tFnRejyO_bs",
+      "title": "Difference Between Permutations and Combinations | Discrete Math Exercises",
+      "channel": "Wrath of Math",
+      "why": "Decide whether swapping two chosen people creates a different outcome before selecting a counting rule."
+    },
+    "connections": {
+      "math-combinatorics": "A team count changes when the same pair of volunteers can exchange distinct responsibilities."
+    },
+    "problem": "A lab has eight volunteers. How many two-person teams are possible? How many choices are there if each team needs a designated lead and recorder?",
+    "solution": "Two distinct roles give 8 × 7 = 56 assignments. Each unordered team appears in two orders, so there are 56/2 = 28 teams.",
+    "pitfall": "Dividing by two in the role assignment removes distinct outcomes. Exchanging the lead and recorder changes who does each task.",
+    "check": {
+      "q": "Five projects are eligible for three distinct awards. No project may win twice. How many assignments are possible?",
+      "options": [
+        "10",
+        "60",
+        "125"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This counts unordered groups of three winners and ignores which project gets which award.",
+        "The first award has 5 choices, the second 4 and the third 3. The product is 60.",
+        "Using five choices at every step would allow the same project to win multiple awards."
+      ],
+      "kind": "application",
+      "explanation": "The first award has 5 choices, the second 4 and the third 3. The product is 60."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "10Bg_-GYi1c",
+      "title": "Sets & Set Operations (Examples)",
+      "channel": "Houston Math Prep",
+      "why": "Translate “both,” “either” and “only” into membership conditions."
+    },
+    "connections": {
+      "math-sets-logic": "The word “both” describes the overlap of two sets, while “only” excludes that overlap."
+    },
+    "problem": "Station A supports tasks {1, 2, 4} and station B supports {2, 3, 4, 5}. Which tasks can run on either station interchangeably? Which require B?",
+    "solution": "Interchangeable tasks must belong to both sets. The intersection is {2, 4}. Removing all tasks supported by A from B leaves {3, 5} for B alone.",
+    "pitfall": "The union includes tasks that only one station supports. It describes total coverage, not interchangeability.",
+    "check": {
+      "q": "A device passes test A if its ID is in {1, 2, 3} and test B if it is in {2, 3, 4}. Which IDs pass exactly one test?",
+      "options": [
+        "{2, 3}",
+        "{1, 2, 3, 4}",
+        "{1, 4}"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Both of these IDs pass both tests, so they belong to the intersection.",
+        "The union includes devices that passed both tests, which the condition excludes.",
+        "Only 1 appears solely in A and only 4 appears solely in B. These form the symmetric difference."
+      ],
+      "kind": "application",
+      "explanation": "Only 1 appears solely in A and only 4 appears solely in B. These form the symmetric difference."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "EmTvdKkAUtE",
+      "title": "Evaluating with function notation | Functions and their graphs | Algebra II | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Distinguish the function’s name from the expression that supplies its input."
+    },
+    "connections": {
+      "math-functions": "Evaluating a calibration at a given reading and recovering an input from a target output are inverse tasks."
+    },
+    "problem": "A sensor’s calibration is f(x) = 3x − 2. What is f(4), and what input gives the output 4?",
+    "solution": "Substituting x = 4 yields 3 × 4 − 2 = 10. For the reverse question solve 3x − 2 = 4. This gives x = 2, confirmed by f(2) = 4.",
+    "pitfall": "The expression f(4) fixes the input. The equation f(x) = 4 fixes the output.",
+    "check": {
+      "q": "A converter uses f(x) = 2x + 5. An upstream sensor sends the value t − 1. What formula does the converter output?",
+      "options": [
+        "2t − 1",
+        "2t + 4",
+        "2t + 3"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The scale factor applies to both terms of the input, and the converter then adds 5.",
+        "Subtracting 1 from the output applies the adjustment after conversion. The sensor adjusts the input first.",
+        "Replace the entire input with t − 1. Expanding 2(t − 1) + 5 gives 2t + 3."
+      ],
+      "kind": "application",
+      "explanation": "Replace the entire input with t − 1. Expanding 2(t − 1) + 5 gives 2t + 3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "YTKQswb60Pw",
+      "title": "Riemann Sums - Left Endpoints and Right Endpoints",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Compare the left and right endpoints on the same increasing graph."
+    },
+    "connections": {
+      "math-v06-lab-approximate-an-integral": "For an increasing curve, comparing left and right rectangle sums brackets the exact integral."
+    },
+    "problem": "Estimate the integral of x² from 0 to 2 using four equal rectangles, once with left endpoints and once with right endpoints.",
+    "solution": "Each width is 0.5. The left heights sum to 0 + 0.25 + 1 + 2.25 = 3.5. The right heights sum to 0.25 + 1 + 2.25 + 4 = 7.5. Multiplication by 0.5 gives bounds of 1.75 and 3.75 because x² increases here.",
+    "pitfall": "A sum of heights alone omits the width. The bounds reverse for a decreasing function.",
+    "check": {
+      "q": "A flow rate r(t) = 6 − t liters per minute decreases on [0, 4]. Which estimate uses two equal right-endpoint rectangles?",
+      "options": [
+        "12 L",
+        "20 L",
+        "6 L"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Each width is 2 min. At the right endpoints 2 and 4 the rates are 4 and 2, giving 2(4 + 2) = 12 L.",
+        "The values 6 and 4 come from the left endpoints. That sum overestimates this decreasing rate.",
+        "The two sampled rates add to 6 L/min. Multiplying by the interval width supplies the volume."
+      ],
+      "kind": "application",
+      "explanation": "Each width is 2 min. At the right endpoints 2 and 4 the rates are 4 and 2, giving 2(4 + 2) = 12 L."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "yLi8RxqfowA",
+      "title": "❖ Linear Independence and Linear Dependence, Ex 1 ❖",
+      "channel": "Patrick J",
+      "why": "Look for a nonzero coefficient combination that produces the zero vector."
+    },
+    "connections": {
+      "math-v06-lab-test-linear-independence": "An explicit dependence relation identifies a redundant motion control.",
+      "math-v08-deep-dive-linear-independence": "Independence means that returning to zero displacement requires every coefficient to be zero.",
+      "math-v08-evidence-lab-linear-independence": "A nontrivial combination producing zero is directly checkable evidence of dependence.",
+      "math-linear-independence": "Two nonparallel moves in the plane are enough to specify every displacement uniquely."
+    },
+    "problem": "Three moves are u = (1, 2), v = (2, 1) and w = (3, 3). Are the moves linearly independent? Which two could still reach every point in the plane with real coefficients?",
+    "solution": "Since u + v − w = (0, 0), the three moves are dependent. The determinant of the two columns u and v is 1 − 4 = −3. It is nonzero, so those two span the plane independently.",
+    "pitfall": "Distinct vectors can still be dependent. Test combinations of the whole set, not just whether two vectors point in the same direction.",
+    "check": {
+      "q": "Two commands move a plotter by u = (2, 1) and v = (−4, −2). Which calculation directly proves linear dependence?",
+      "options": [
+        "0u + 0v = (0, 0)",
+        "2u + v = (0, 0)",
+        "u + v = (−2, −1)"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "All vectors satisfy this trivial relation, including independent sets.",
+        "The nonzero coefficients 2 and 1 produce zero displacement. This is a dependence relation.",
+        "One combination giving a nonzero result says nothing about whether a nontrivial combination can vanish."
+      ],
+      "kind": "application",
+      "explanation": "The nonzero coefficients 2 and 1 produce zero displacement. This is a dependence relation."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "sD2LkPM_PPM",
+      "title": "Linear algebra: Basis and dimension",
+      "channel": "Math for Thought",
+      "why": "Check both spanning and uniqueness when a coordinate system is chosen."
+    },
+    "connections": {
+      "math-v08-deep-dive-basis": "A basis provides a unique coordinate description for every point in the space it spans.",
+      "math-v08-evidence-lab-basis": "Reconstructing a plotted point from its basis coordinates verifies the change of coordinates."
+    },
+    "problem": "A plotter uses basis vectors b₁ = (1, 1) and b₂ = (1, −1). Which coordinates in this basis reach (5, 1)?",
+    "solution": "Writing a b₁ + b b₂ = (5, 1) gives a + b = 5 and a − b = 1. Thus a = 3 and b = 2. The determinant −2 is nonzero, so these coordinates are unique.",
+    "pitfall": "The pair (5, 1) refers to the standard axes. Coefficients change when the basis changes.",
+    "check": {
+      "q": "A machine uses basis vectors b₁ = (1, 0) and b₂ = (1, 2). Which basis coordinates place its tool at (4, 6)?",
+      "options": [
+        "(4, 6)",
+        "(3, 1)",
+        "(1, 3)"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Those are standard coordinates. Using them as basis coefficients reaches (10, 12).",
+        "The order of coefficients matters. Three copies of b₁ and one of b₂ reach (4, 2).",
+        "The vertical equation gives 2b = 6, so b = 3. The horizontal equation then gives a = 4 − 3 = 1."
+      ],
+      "kind": "application",
+      "explanation": "The vertical equation gives 2b = 6, so b = 3. The horizontal equation then gives a = 4 − 3 = 1."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "k7RM-ot2NWY",
+      "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+      "channel": "3Blue1Brown",
+      "why": "Predict the shape swept out by all combinations of two vectors before seeing the result."
+    },
+    "connections": {
+      "math-v08-deep-dive-linear-combination": "Real coefficients let the same control vector point in the reverse direction or scale to a different length.",
+      "math-v08-deep-dive-span": "If every available move lies on the same line, no combination reaches a point off that line.",
+      "math-v08-evidence-lab-linear-combination": "A reachable point can have many settings when two controls duplicate the same direction.",
+      "math-v08-evidence-lab-span": "A target outside the span of the control vectors remains unreachable regardless of the chosen coefficients."
+    },
+    "problem": "Two controls each add a multiple of a vector. The available vectors are (2, 1) and (4, 2). Can real settings reach (6, 3) and (6, 4)?",
+    "solution": "The second vector is twice the first. Every reachable output has the form (2t, t). Using both controls at 1 gives (6, 3). No t satisfies both 2t = 6 and t = 4, so (6, 4) is unreachable.",
+    "pitfall": "Two controls need not give two independent directions. Their shared span here is a line.",
+    "check": {
+      "q": "A controller combines any real multiples of (1, 3) and (−2, −6). Which target is unreachable?",
+      "options": [
+        "(−3, −9)",
+        "(2, 3)",
+        "(0, 0)"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This point is reachable by multiplying the first control by −3.",
+        "Every reachable point satisfies y = 3x. At x = 2 that would require y = 6.",
+        "Setting both control coefficients to zero reaches the origin."
+      ],
+      "kind": "application",
+      "explanation": "Every reachable point satisfies y = 3x. At x = 2 that would require y = 6."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "eEUK_ThrHuQ",
+      "title": "Formula for 2x2 inverse | Matrix transformations | Linear Algebra | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Verify that applying the inverse after a matrix transformation returns the original input."
+    },
+    "connections": {
+      "math-v08-deep-dive-matrix-inverse": "An invertible mixing matrix lets two independent sensor readings recover the original inputs uniquely.",
+      "math-v08-evidence-lab-matrix-inverse": "Recovering the original device readings by forward multiplication tests a proposed inverse."
+    },
+    "problem": "A device reports u = 2x + y and v = x + y. Recover x and y when (u, v) = (11, 7).",
+    "solution": "The coefficient matrix has determinant 2 × 1 − 1 × 1 = 1. Its inverse has rows (1, −1) and (−1, 2). Multiplication gives x = 11 − 7 = 4 and y = −11 + 14 = 3. Substitution recovers both readings.",
+    "pitfall": "Taking reciprocals of entries separately does not undo the mixing between channels.",
+    "check": {
+      "q": "A two-channel mixer produces u = x + 2y and v = 2x + 4y. What happens when the readings are u = 5 and v = 10?",
+      "options": [
+        "No input pair fits",
+        "Exactly one input pair fits",
+        "Infinitely many input pairs fit"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The ratio v = 2u agrees with both readings. The mixer is singular but these readings are consistent.",
+        "Two readings would determine a unique pair only if the two equations were independent.",
+        "The second equation doubles the first. Both (5, 0) and (3, 1) fit, as does every pair with x = 5 − 2y."
+      ],
+      "kind": "application",
+      "explanation": "The second equation doubles the first. Both (5, 0) and (3, 1) fit, as does every pair with x = 5 − 2y."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-n8QFEgnLk4",
+      "title": "Linear Algebra Example Problems - Matrix Multiplication #1",
+      "channel": "Adam Panagos",
+      "why": "Track the input and output dimensions before multiplying the first row and column."
+    },
+    "connections": {
+      "math-v08-deep-dive-matrix-multiplication": "Each row in a resource matrix gives a separate total for the same product order.",
+      "math-v08-evidence-lab-matrix-multiplication": "The units of each resource row provide a check on the order of the matrix product."
+    },
+    "problem": "A two-product order contains 3 units of A and 4 of B. A resource matrix has rows (2, 1) for labor hours and (1, 5) for kilograms of material. What are the totals?",
+    "solution": "Multiply the 2 × 2 matrix by the column (3, 4). The labor row gives 2 × 3 + 1 × 4 = 10 h. The material row gives 1 × 3 + 5 × 4 = 23 kg.",
+    "pitfall": "Interchanging the two factors changes the meaning and can invalidate the dimensions. Each row here belongs to one resource.",
+    "check": {
+      "q": "A matrix has rows (1, 2, 0) and (−1, 0, 3). What is its product with the column vector (2, 4, 1)?",
+      "options": [
+        "(10, 1)",
+        "(2, 8, 0)",
+        "(10, 5)"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The row products are 1 × 2 + 2 × 4 = 10 and −1 × 2 + 3 × 1 = 1.",
+        "These are the separate products in row one. Summing within each row gives two outputs.",
+        "The second row starts with −1. Using +1 instead reverses its first contribution."
+      ],
+      "kind": "application",
+      "explanation": "The row products are 1 × 2 + 2 × 4 = 10 and −1 × 2 + 3 × 1 = 1."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "cSj82GG6MX4",
+      "title": "How to Find the Rank of a Matrix (with echelon form) | Linear Algebra",
+      "channel": "Wrath of Math",
+      "why": "Count pivots after reduction and identify which equation adds no new constraint."
+    },
+    "connections": {
+      "math-v08-deep-dive-matrix-rank": "Rank counts independent constraints, which can be fewer than the number of readings.",
+      "math-v08-evidence-lab-matrix-rank": "Counting pivots after row elimination reveals how many measurements add genuinely new information."
+    },
+    "problem": "A matrix has rows (1, 2, 0), (2, 4, 0) and (0, 1, 1). What is its rank? Can it uniquely determine three unknowns?",
+    "solution": "Subtract twice row one from row two to get zero. The other two rows have pivots in columns one and two. Rank is 2. With three unknowns there is one free variable whenever the system is consistent.",
+    "pitfall": "Counting nonzero rows before elimination can overstate rank because a row can repeat another constraint.",
+    "check": {
+      "q": "A measurement matrix has rows (1, 0, 1), (0, 1, 1) and (1, 1, 2). How many independent measurements does it supply?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The first two rows cannot be scalar multiples because only the first has a nonzero first entry.",
+        "The third row is the sum of the first two. The first two are independent because their first two entries have pivots in different columns.",
+        "Counting rows misses the redundancy of the third measurement."
+      ],
+      "kind": "application",
+      "explanation": "The third row is the sum of the first two. The first two are independent because their first two entries have pivots in different columns."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xS-gdFgZel0",
+      "title": "Addition of Vectors By Means of Components - Physics",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Choose positive axes and keep horizontal components separate from vertical components."
+    },
+    "connections": {
+      "math-v08-deep-dive-vector": "The order of vector coordinates fixes which move counts as east and which counts as north.",
+      "math-v08-evidence-lab-vector": "The final point of a two-leg trip can be checked by adding the horizontal and vertical columns independently.",
+      "lab-vector-playground": "Head-to-tail addition and component addition should lead to the same endpoint.",
+      "math-vectors": "A displacement’s angle needs its quadrant as well as the ratio of its components."
+    },
+    "problem": "A surveyor moves (5, −1) m and then (−2, 5) m in east–north coordinates. What single displacement replaces those moves?",
+    "solution": "Add corresponding components to obtain (3, 4) m. Its magnitude is √(3² + 4²) = 5 m. The direction is arctan(4/3) ≈ 53.1° north of east.",
+    "pitfall": "Adding the two path lengths gives distance traveled. Opposing components can cancel in displacement.",
+    "check": {
+      "q": "A rover travels 6 m west, then 8 m north. Which displacement connects its starting and ending points?",
+      "options": [
+        "10 m in the northeast quadrant",
+        "10 m in the northwest quadrant",
+        "14 m in the northwest quadrant"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The magnitude is right, but the first component points west.",
+        "The signed components are (−6, 8) m, with length √(36 + 64) = 10 m in the northwest quadrant.",
+        "Fourteen meters is the route length. The straight displacement is shorter."
+      ],
+      "kind": "application",
+      "explanation": "The signed components are (−6, 8) m, with length √(36 + 64) = 10 m in the northwest quadrant."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "WNuIhXo39_k",
+      "title": "Vector dot product and vector length | Vectors and spaces | Linear Algebra | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Observe how the dot product of a vector with itself gives a squared length."
+    },
+    "connections": {
+      "math-v08-deep-dive-vector-norm": "The Euclidean norm combines mutually perpendicular error components into a single physical distance.",
+      "math-v08-evidence-lab-vector-norm": "Spherical tolerance can be checked without square roots by comparing squared length with squared radius."
+    },
+    "problem": "A tracking error is e = (2, −3, 6) millimeters. Is it inside a spherical tolerance of radius 6.5 mm?",
+    "solution": "For the Euclidean norm, e · e = 4 + 9 + 36 = 49 mm². Taking the square root gives 7 mm. The error exceeds the radius by 0.5 mm.",
+    "pitfall": "Checking each coordinate against 6.5 mm tests a box. A spherical tolerance constrains the combined length.",
+    "check": {
+      "q": "A device reports a three-axis error (−4, 0, 3) mm. What is the smallest spherical tolerance radius that includes this reading?",
+      "options": [
+        "5 mm",
+        "4 mm",
+        "7 mm"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Its Euclidean distance from zero is √(16 + 0 + 9) = 5 mm. A sphere of that radius contains it on the boundary.",
+        "The largest single coordinate magnitude gives a box tolerance and misses the third-axis contribution.",
+        "Adding the absolute errors gives a different norm from the Euclidean distance used for a sphere."
+      ],
+      "kind": "application",
+      "explanation": "Its Euclidean distance from zero is √(16 + 0 + 9) = 5 mm. A sphere of that radius contains it on the boundary."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "n-S63_goDFg",
+      "title": "Determinant and area of a parallelogram | Matrix transformations | Linear Algebra | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Compare the signed determinant with the ordinary area of a transformed square."
+    },
+    "connections": {
+      "math-determinant": "A transformation can enlarge a region while reversing the orientation of its boundary."
+    },
+    "problem": "The unit square maps to a parallelogram with edge vectors (1, 3) and (2, 1), in that order. Find its area and decide whether orientation reverses.",
+    "solution": "The determinant is 1 × 1 − 2 × 3 = −5. The parallelogram covers 5 square units and the negative sign indicates reversal of orientation.",
+    "pitfall": "Only the magnitude is an area. Dropping the sign too early loses the orientation information.",
+    "check": {
+      "q": "A linear transformation stretches the x-coordinate by 3 and multiplies the y-coordinate by −2. What happens to a region of area 4 square units?",
+      "options": [
+        "Area 24, orientation reversed",
+        "Area 24, orientation preserved",
+        "Area 6, orientation reversed"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The determinant is 3 × (−2) = −6. Its magnitude scales area by six, and the sign reverses orientation.",
+        "The negative vertical factor flips one axis, which changes orientation.",
+        "Six is the area multiplier for a unit square. The original region covers four square units."
+      ],
+      "kind": "application",
+      "explanation": "The determinant is 3 × (−2) = −6. Its magnitude scales area by six, and the sign reverses orientation."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2k-sjNwfiT4",
+      "title": "Ex: Find a Component of a Vector So Two Vectors are Orthogonal (Dot Product)",
+      "channel": "Mathispower4u",
+      "why": "Write the perpendicularity condition before solving for an unknown component."
+    },
+    "connections": {
+      "math-orthogonality": "For nonzero Euclidean vectors, perpendicularity can be checked without calculating an angle."
+    },
+    "problem": "A line has direction (3, −2). A crossbar has direction (4, k). Which k makes the crossbar perpendicular?",
+    "solution": "Both vectors are nonzero. With the usual Euclidean dot product the condition is 3 × 4 − 2k = 0. This gives k = 6. The component products then cancel exactly.",
+    "pitfall": "Perpendicular directions need not have matching lengths. Only the inner product must vanish here.",
+    "check": {
+      "q": "A rail runs in direction (2, 5). Which direction is perpendicular to it?",
+      "options": [
+        "(5, −2)",
+        "(−2, −5)",
+        "(5, 2)"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The dot product is 2 × 5 + 5 × (−2) = 0.",
+        "This reverses the rail direction by 180°, leaving a parallel line.",
+        "Swapping entries without changing a sign gives a dot product of 20."
+      ],
+      "kind": "application",
+      "explanation": "The dot product is 2 × 5 + 5 × (−2) = 0."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "PZRI1IfStY0",
+      "title": "Floating Point Numbers - Computerphile",
+      "channel": "Computerphile",
+      "why": "Watch where a finite number of binary digits forces a rounding decision."
+    },
+    "connections": {
+      "math-numerical-error": "A tiny rounding difference can change a program’s equality test even when the answer meets the engineering tolerance."
+    },
+    "problem": "In ordinary binary64 arithmetic, a calculation returns 0.30000000000000004 instead of 0.3. The allowed absolute error is 10⁻¹². Should this result pass, and should a comparison using exact equality pass?",
+    "solution": "The binary64 values differ by about 5.55 × 10⁻¹⁷. This lies below the stated tolerance, so the numerical check passes. Their stored values differ, so exact equality fails.",
+    "pitfall": "A universal tolerance can hide meaningful differences at small scales. Use an error budget suited to the quantity and units.",
+    "check": {
+      "q": "A computed distance is 12.00004 m. The reference is 12.00000 m and the allowed absolute error is 0.00005 m. Which check correctly applies that requirement?",
+      "options": [
+        "Accept because the difference is 0.00004 m",
+        "Reject because exact equality fails",
+        "Accept every value that rounds to 12.00 m"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The magnitude of the error is smaller than the allowed 0.00005 m. Comparing the difference directly implements the requirement.",
+        "Exact equality would reject permitted deviations, including this one.",
+        "Rounding to centimeters is too coarse. Even 12.004 m would pass that shortcut."
+      ],
+      "kind": "application",
+      "explanation": "The magnitude of the error is smaller than the allowed 0.00005 m. Comparing the difference directly implements the requirement."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "sDv4f4s2SB8",
+      "title": "Gradient Descent, Step-by-Step",
+      "channel": "StatQuest with Josh Starmer",
+      "why": "Predict the direction of the next step from the derivative’s sign, then check the loss."
+    },
+    "connections": {
+      "math-lab-gradient-descent": "Comparing the loss before and after a proposed step reveals whether that step helped."
+    },
+    "problem": "Minimize L(x) = (x − 3)² from x = 7. Take one gradient descent step with learning rate 0.25. Compare the loss before and after.",
+    "solution": "The derivative is 2(x − 3), giving 8 at the start. Subtract 0.25 × 8 to reach x = 5. Loss falls from 16 to 4. The minimum at 3 is still two units away.",
+    "pitfall": "Moving in the direction of a positive derivative raises the loss locally. The update subtracts the gradient.",
+    "check": {
+      "q": "A loss L(x) = x² starts at x = 2. What happens after one gradient descent step with learning rate 1.5?",
+      "options": [
+        "The loss rises from 4 to 16",
+        "The loss stays at 4",
+        "The loss falls to 0"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The gradient is 4. Subtracting 1.5 × 4 gives x = −4. Squaring shows the step overshot the minimum.",
+        "A step to −2 would preserve the squared distance. With the stated rate the update goes farther.",
+        "Landing at zero requires a step of length 2. This update moves six units."
+      ],
+      "kind": "application",
+      "explanation": "The gradient is 4. Subtracting 1.5 × 4 gives x = −4. Squaring shows the step overshot the minimum."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "D6Xo2YiGKvk",
+      "title": "Ex: Find Conditional Probability Using a Table",
+      "channel": "Mathispower4u",
+      "why": "Identify the row or column that defines the new denominator after conditioning."
+    },
+    "connections": {
+      "math-v08-deep-dive-conditional-probability": "A conditional probability restricts attention to shipments that satisfy the given condition.",
+      "math-v08-evidence-lab-conditional-probability": "Reversing a condition can change the denominator even when the same deliveries satisfy both events."
+    },
+    "problem": "Of 80 deliveries, 20 go by rail. Six rail deliveries and nine road deliveries arrive late. Find the probability of a delay given rail and the probability of rail given a delay.",
+    "solution": "Among the 20 rail shipments, 6 are late, giving 6/20 = 30%. Of 15 late shipments overall, 6 traveled by rail, giving 6/15 = 40%.",
+    "pitfall": "The same six shipments appear in both numerators. Reversing the condition changes which total belongs underneath.",
+    "check": {
+      "q": "A team reviewed 30 reports. Twelve had diagrams, and nine of those passed. Eighteen reports passed overall. Among passing reports, what fraction had diagrams?",
+      "options": [
+        "3/4",
+        "3/10",
+        "1/2"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Nine out of twelve is the chance of passing given a diagram, reversing the requested condition.",
+        "Nine out of thirty measures the joint event among all reports rather than within the passing group.",
+        "The condition restricts the sample to the 18 passes. Nine of them had diagrams, so the fraction is 9/18."
+      ],
+      "kind": "application",
+      "explanation": "The condition restricts the sample to the 18 passes. Nine of them had diagrams, so the fraction is 9/18."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "qafPcWNUiM8",
+      "title": "Mean (expected value) of a discrete random variable | AP Statistics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Pair each possible value with its probability before adding any terms."
+    },
+    "connections": {
+      "math-v08-deep-dive-expected-value": "Expected waiting time weighs every possible delay by how frequently it occurs.",
+      "math-v08-evidence-lab-expected-value": "Adding a zero-wait outcome still affects the mean because it carries probability mass.",
+      "math-v06-expected-value": "The mean delay helps estimate the aggregate wait over many independent runs of the same process."
+    },
+    "problem": "A support queue adds 0 minutes with probability 0.5, 4 minutes with probability 0.3 and 12 minutes with probability 0.2. Find its expected delay.",
+    "solution": "The probabilities sum to 1. The weighted sum is 0 × 0.5 + 4 × 0.3 + 12 × 0.2 = 3.6 minutes. This is a long-run average under the stated model.",
+    "pitfall": "A single wait can never equal 3.6 minutes in this model. An expectation need not be an attainable outcome.",
+    "check": {
+      "q": "A machine produces 10 usable parts per run with probability 0.8 and 5 otherwise. What is the expected output per run?",
+      "options": [
+        "7.5 parts",
+        "9 parts",
+        "8 parts"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "A simple midpoint assumes both production outcomes are equally likely.",
+        "Weighting each outcome gives 10 × 0.8 + 5 × 0.2 = 9 parts.",
+        "This counts only the high-output runs. The remaining runs contribute one part on average."
+      ],
+      "kind": "application",
+      "explanation": "Weighting each outcome gives 10 × 0.8 + 5 × 0.2 = 9 parts."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xSc4oLA9e8o",
+      "title": "Compound probability of independent events | Probability and Statistics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Identify which assumption makes multiplication of the two marginal probabilities valid."
+    },
+    "connections": {
+      "math-v08-deep-dive-independent-events": "If two sensors operate independently, knowing the first result leaves the second sensor’s detection probability unchanged.",
+      "math-v08-evidence-lab-independent-events": "The complement of at least one detection is the event that every sensor misses."
+    },
+    "problem": "Independent sensors detect a test pulse with probabilities 0.9 and 0.8. What is the probability at least one sensor detects it?",
+    "solution": "The miss probabilities are 0.1 and 0.2. Independence gives a joint miss probability of 0.02. Subtract from 1 to obtain 0.98.",
+    "pitfall": "A common power failure could make misses dependent. Multiplying the individual miss probabilities then needs further justification.",
+    "check": {
+      "q": "Two independent components work with probabilities 0.95 and 0.80. A device needs both. What is its probability of working?",
+      "options": [
+        "0.99",
+        "0.80",
+        "0.76"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This is the chance that at least one works. The device needs both components.",
+        "The less reliable component sets an upper bound. The other component can still fail independently.",
+        "Independence makes the joint success probability 0.95 × 0.80 = 0.76."
+      ],
+      "kind": "application",
+      "explanation": "Independence makes the joint success probability 0.95 × 0.80 = 0.76."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2egl_5c8i-g",
+      "title": "Variance and standard deviation of a discrete random variable | AP Statistics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Compare the squared deviations with their probability weights."
+    },
+    "connections": {
+      "math-v08-deep-dive-variance": "Squaring deviations gives disproportionate weight to observations far from the mean.",
+      "math-v08-evidence-lab-variance": "Variance has squared units, which helps distinguish it from a typical deviation measured in seconds.",
+      "math-v06-variance": "Standard deviation restores the original measurement units after calculating variance."
+    },
+    "problem": "A random delay is 2 s with probability 0.75 and 6 s otherwise. Find the population variance and standard deviation.",
+    "solution": "The mean is 0.75 × 2 + 0.25 × 6 = 3 s. The variance is 0.75 × (2 − 3)² + 0.25 × (6 − 3)² = 3 s². The standard deviation is √3 ≈ 1.73 s.",
+    "pitfall": "Averaging signed deviations would give zero. Squaring prevents opposite deviations from canceling.",
+    "check": {
+      "q": "A delivery takes either 4 or 8 minutes with equal probability. What is the variance of its duration?",
+      "options": [
+        "4 min²",
+        "16 min²",
+        "2 min²"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The mean is 6 minutes. Both squared deviations are 4, so their weighted mean is 4 min².",
+        "Squaring the full range uses the distance between outcomes. Variance uses their distances from the mean.",
+        "Two minutes is the standard deviation. The variance averages squared deviations."
+      ],
+      "kind": "application",
+      "explanation": "The mean is 6 minutes. Both squared deviations are 4, so their weighted mean is 4 min²."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "cqK3uRoPtk0",
+      "title": "Constructing a probability distribution for random variable | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Check whether different underlying outcomes produce the same value of a random variable."
+    },
+    "connections": {
+      "math-v08-evidence-lab-random-variable": "Different coin sequences can produce the same count of heads.",
+      "math-distributions": "A distribution records both the possible outputs and how probability is divided among them.",
+      "math-random-variable": "A random variable gives one numerical result for each outcome of the underlying experiment."
+    },
+    "problem": "Toss two independent fair coins. Let X count heads. Construct the distribution of X and find the chance of at least one head.",
+    "solution": "The four equally likely outcomes are TT, TH, HT and HH. They map to 0, 1, 1 and 2 heads. The probabilities are 1/4, 1/2 and 1/4. Adding the last two gives 3/4.",
+    "pitfall": "The three possible values of X are not equally likely. Two underlying outcomes give one head.",
+    "check": {
+      "q": "A fair six-sided die pays 2 points on multiples of 3 and 0 otherwise. What is the distribution of the score X?",
+      "options": [
+        "P(X = 0) = 5/6 and P(X = 2) = 1/6",
+        "P(X = 0) = 2/3 and P(X = 2) = 1/3",
+        "P(X = 0) = 1/2 and P(X = 2) = 1/2"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Both 3 and 6 are multiples of 3. Counting only one winning face halves the winning probability.",
+        "Faces 3 and 6 earn two points. Four of six faces earn zero, giving probabilities 4/6 and 2/6.",
+        "The two scores arise from different numbers of equally likely faces."
+      ],
+      "kind": "application",
+      "explanation": "Faces 3 and 6 earn two points. Four of six faces earn zero, giving probabilities 4/6 and 2/6."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "SkidyDQuupA",
+      "title": "Introduction to Probability, Basic Overview - Sample Space, & Tree Diagrams",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Decide which items belong to the sample space and whether they are equally likely."
+    },
+    "connections": {
+      "math-probability": "Fair selection of physical objects does not imply equal chances for labels attached to those objects."
+    },
+    "problem": "A bag contains four red, three blue and one green counter. One counter is selected uniformly. What is the chance of a color other than blue?",
+    "solution": "The elementary outcomes are the eight physical counters. Five are red or green, so the probability is 5/8. The complement check gives 1 − 3/8 = 5/8.",
+    "pitfall": "Counting two acceptable colors out of three assumes a uniform draw over colors. The draw here is over counters.",
+    "check": {
+      "q": "A spinner has four equal sectors labeled A, A, B and C. What is the probability of A or C on one spin?",
+      "options": [
+        "1/2",
+        "3/4",
+        "2/3"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Two A sectors account for half the spinner before the C sector is included.",
+        "Two sectors give A and one gives C, for three favorable sectors out of four.",
+        "The three printed labels have different probabilities because A appears twice."
+      ],
+      "kind": "application",
+      "explanation": "Two sectors give A and one gives C, for three favorable sectors out of four."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "lj_X9JVSF8k",
+      "title": "Arithmetic Sequences: A Formula for the ' n - th ' Term",
+      "channel": "Patrick J",
+      "why": "Count the gaps from the first term to the requested term."
+    },
+    "connections": {
+      "math-v06-arithmetic-sequences": "The number of increments is the difference between the final and initial row numbers.",
+      "math-v08-deep-dive-arithmetic-sequence": "Subtracting consecutive seat counts tests whether a seating plan has constant growth by addition.",
+      "math-v08-evidence-lab-arithmetic-sequence": "An arithmetic formula can be checked against the first row and one later measured row."
+    },
+    "problem": "A theater has 18 seats in row 1 and adds 3 seats per row. How many seats are in row 12? Which row first has 60 seats?",
+    "solution": "Use aₙ = 18 + 3(n − 1). Row 12 has 18 + 33 = 51 seats. Solving 18 + 3(n − 1) = 60 gives n = 15.",
+    "pitfall": "Row 1 already contains 18 seats. Adding twelve increments gives the count for row 13.",
+    "check": {
+      "q": "Shelf 4 holds 31 books and each successive shelf holds 6 more. How many books fit on shelf 9?",
+      "options": [
+        "85",
+        "61",
+        "67"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Adding nine increments treats the known count as the value at shelf zero.",
+        "There are 9 − 4 = 5 increments. Add 5 × 6 to 31 to obtain 61.",
+        "Counting both endpoint shelves gives six shelves but only five gaps."
+      ],
+      "kind": "application",
+      "explanation": "There are 9 − 4 = 5 increments. Add 5 × 6 to 31 to obtain 61."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "JeUSzYwS76M",
+      "title": "Learn how to determine the nth term of a geometric sequence",
+      "channel": "Brian McLogan",
+      "why": "Find the common ratio and count how many multiplications separate two terms."
+    },
+    "connections": {
+      "math-v08-deep-dive-geometric-sequence": "The ratio between successive nonzero amplitudes identifies a geometric model.",
+      "math-v08-evidence-lab-geometric-sequence": "Dividing two successive stage readings tests whether the same attenuation factor still applies.",
+      "math-v06-geometric-sequences": "Repeated percentage changes accumulate through powers of a common ratio."
+    },
+    "problem": "A signal has amplitude 160 mV at stage 1. Each following stage preserves 75% of the previous amplitude. Predict stage 5.",
+    "solution": "There are four transitions, so a₅ = 160 × 0.75⁴ = 50.625 mV. The sequence 160, 120, 90, 67.5, 50.625 confirms the index.",
+    "pitfall": "A fixed fractional loss acts on a changing base. Subtracting 40 mV at every step would describe a different process.",
+    "check": {
+      "q": "A display shows 5 items at stage 2 and triples the count at every later stage. What is the count at stage 5?",
+      "options": [
+        "14",
+        "405",
+        "135"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Adding three per stage models a fixed increment. Tripling uses multiplication.",
+        "Four multiplications would reach stage 6. The value at stage 2 is already supplied.",
+        "From stage 2 to stage 5 there are three transitions. The count reaches 5 × 3³ = 135."
+      ],
+      "kind": "application",
+      "explanation": "From stage 2 to stage 5 there are three transitions. The count reaches 5 × 3³ = 135."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ngOC4eUQl8Y",
+      "title": "Capacitance | Circuits | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Identify which ratio stays constant as an ideal capacitor’s voltage changes."
+    },
+    "connections": {
+      "physics-v06-capacitance": "An ideal capacitor’s capacitance tells you the charge magnitude on either plate per volt between the plates.",
+      "physics-v08-deep-dive-capacitance": "For a fixed linear capacitor, changing the applied voltage changes the plate charge in the same proportion.",
+      "physics-v08-evidence-lab-capacitance": "One check on a capacitance estimate is whether it predicts a second charge measurement at a different voltage."
+    },
+    "problem": "An ideal capacitor stores 18 μC on its positive plate at 6 V. What is its capacitance, and what charge would that plate hold at 4 V?",
+    "solution": "The ratio Q/V is 18 μC ÷ 6 V = 3 μF. With unchanged geometry and dielectric, Q = CV gives 3 μF × 4 V = 12 μC.",
+    "pitfall": "The plates carry equal and opposite charges. Adding their signed charges would give zero even when the capacitor is charged.",
+    "check": {
+      "q": "An ideal 5 μF capacitor has 15 μC on its positive plate. If that charge doubles while the capacitance stays fixed, what is the new voltage?",
+      "options": [
+        "1.5 V",
+        "3 V",
+        "6 V"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The charge appears in the numerator of V = Q/C. Increasing charge therefore raises voltage.",
+        "This is the original voltage. Doubling the charge doubles the voltage at fixed capacitance.",
+        "The new plate charge is 30 μC. Dividing by 5 μF gives 6 V."
+      ],
+      "kind": "application",
+      "explanation": "The new plate charge is 30 μC. Dividing by 5 μF gives 6 V."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "SIU_9SMd5q0",
+      "title": "Energy of a capacitor | Circuits | Physics | Khan Academy",
+      "channel": "khanacademymedicine",
+      "why": "Compare the area under a voltage-versus-charge graph with a rectangle of the same height and width."
+    },
+    "connections": {
+      "physics-capacitance": "Stored energy is the area under the capacitor’s voltage-versus-charge curve."
+    },
+    "problem": "In a model, a 4 μF capacitor charges from zero to 5 V. How much energy is stored? What happens if its final voltage doubles?",
+    "solution": "For a linear capacitor, U = ½CV². Substitution gives ½ × 4 × 25 = 50 μJ. At 10 V the energy becomes 200 μJ, four times as large.",
+    "pitfall": "Using Q times the final voltage treats the voltage as constant throughout charging. It rises from zero, so its average is half the final value.",
+    "check": {
+      "q": "An ideal capacitor stores 36 μJ. Its voltage is reduced to one third with capacitance unchanged. How much energy remains?",
+      "options": [
+        "4 μJ",
+        "32 μJ",
+        "12 μJ"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Energy scales with voltage squared. Multiplying by (1/3)² leaves 36/9 = 4 μJ.",
+        "Thirty-two microjoules is the energy removed, while the question asks for the remainder.",
+        "One third is the new charge fraction. The energy fraction is its square."
+      ],
+      "kind": "application",
+      "explanation": "Energy scales with voltage squared. Multiplying by (1/3)² leaves 36/9 = 4 μJ."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MsINeZMeTMQ",
+      "title": "Coulomb's law | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Separate the sign of each charge from the magnitude of the force."
+    },
+    "connections": {
+      "physics-v08-deep-dive-coulomb-force": "The product of two point charges determines whether the force is attractive or repulsive.",
+      "physics-v08-evidence-lab-coulomb-force": "Doubling the separation of two point charges isolates the distance dependence when both charges stay fixed."
+    },
+    "problem": "Two point charges of +2 μC and −3 μC are 0.30 m apart in vacuum. Use k ≈ 9.0 × 10⁹ N·m²/C². Find the force magnitude and its change at twice the distance.",
+    "solution": "Multiply k by the product of the charge magnitudes, 6 × 10⁻¹² C², then divide by 0.30² m². The force is 0.60 N and attractive. Doubling the distance divides it by four, giving 0.15 N.",
+    "pitfall": "The distance enters as a square. Halving the force when distance doubles misses the inverse-square relationship.",
+    "check": {
+      "q": "Two positive point charges repel with force F. One charge doubles and their separation triples. What is the new force?",
+      "options": [
+        "2F/9, repulsive",
+        "2F/3, repulsive",
+        "2F/9, attractive"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The charge product doubles and the squared distance grows by nine. The signs still match.",
+        "Coulomb’s force uses the square of the separation. Tripling distance multiplies the denominator by nine.",
+        "A magnitude change without a sign change cannot turn this repulsion into attraction."
+      ],
+      "kind": "application",
+      "explanation": "The charge product doubles and the squared distance grows by nine. The signs still match."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "D2Lh7Dlqn1o",
+      "title": "Electric fields (part 1) | AP Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Predict the force on a negative test charge after identifying the field direction."
+    },
+    "connections": {
+      "physics-v08-deep-dive-electric-field": "Dividing the force on a positive test charge by that charge separates the field from the probe’s size.",
+      "physics-electric-field": "The field direction follows the force on a positive test charge, so a negative probe responds in the opposite direction.",
+      "physics-v08-evidence-lab-electric-field": "Changing the sign and size of a probe tests whether the underlying field estimate remains consistent."
+    },
+    "problem": "A +2 μC test charge experiences a 0.006 N eastward force. Assuming the field is undisturbed, what force acts on a −1 μC charge at the same location?",
+    "solution": "The field is 0.006/(2 × 10⁻⁶) = 3,000 N/C east. Multiplying by −1 × 10⁻⁶ C yields a 0.003 N force west.",
+    "pitfall": "Reversing the sign of the test charge reverses its force, while the external field keeps its direction.",
+    "check": {
+      "q": "A −3 μC test charge feels a 0.012 N force toward the north. Which electric field produces it?",
+      "options": [
+        "4,000 N/C south",
+        "4,000 N/C north",
+        "4 N/C south"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Divide the force by the magnitude 3 × 10⁻⁶ C and reverse direction for a negative probe.",
+        "Negative charges experience a force opposite the field direction.",
+        "That magnitude treats microcoulombs as millicoulombs, missing a factor of 1,000."
+      ],
+      "kind": "application",
+      "explanation": "Divide the force by the magnitude 3 × 10⁻⁶ C and reverse direction for a negative probe."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Fj_G5tN84Eg",
+      "title": "Electric potential | AP Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Distinguish a potential difference in volts from an energy difference in joules."
+    },
+    "connections": {
+      "physics-v08-deep-dive-electric-potential-difference": "The potential difference between endpoints determines energy change once the moving charge is specified.",
+      "physics-v06-electric-potential-difference": "The same pair of endpoints gives different energy changes for different charge magnitudes.",
+      "physics-v08-evidence-lab-electric-potential-difference": "Checking the sign of the work done by the field provides an independent test of the potential energy calculation."
+    },
+    "problem": "A charge of −2 μC moves from a point at 3 V to one at 8 V. What is the change in its electric potential energy?",
+    "solution": "Final minus initial potential is +5 V. The energy change is qΔV = (−2 μC)(5 V) = −10 μJ. The electric field does +10 μJ of work.",
+    "pitfall": "A rising potential increases energy only for positive charge. Keep the sign of q in the calculation.",
+    "check": {
+      "q": "A +5 μC charge loses 20 μJ of electric potential energy on its way to a point at 2 V. What was the starting potential?",
+      "options": [
+        "4 V",
+        "6 V",
+        "−2 V"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Four volts is the size of the drop. The endpoint is still 2 V above the reference.",
+        "The potential change is −20 μJ/5 μC = −4 V. Adding 4 V back to the final value gives 6 V.",
+        "Going from −2 V to 2 V would increase the energy of a positive charge."
+      ],
+      "kind": "application",
+      "explanation": "The potential change is −20 μJ/5 μC = −4 V. Adding 4 V back to the final value gives 6 V."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "Q39xQUlTGew",
+      "title": "Kirchhoff's Current Law, Junction Rule, KCl Circuits - Physics Problems",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Draw current arrows before writing the balance equation for a junction."
+    },
+    "connections": {
+      "physics-v08-deep-dive-kirchhoff-junction-rule": "A steady junction must have equal entering and leaving currents because its charge stays constant.",
+      "physics-v08-evidence-lab-kirchhoff-junction-rule": "A guessed current arrow can be tested by solving the junction balance and inspecting the sign.",
+      "physics-v06-kirchhoff-junction-rule": "Treating a missing branch current as an unknown turns charge conservation into a measurement tool."
+    },
+    "problem": "In a steady circuit 2.4 A enters a junction and 0.9 A and 1.1 A leave. A fourth branch is labeled with an inward arrow. What signed current should it show?",
+    "solution": "Conservation gives 2.4 + I = 0.9 + 1.1. Thus I = −0.4 A. The actual current is 0.4 A outward, restoring equal totals of 2.4 A.",
+    "pitfall": "A negative result signals a direction opposite to the chosen arrow. Erasing the sign would make the junction accumulate charge.",
+    "check": {
+      "q": "At a steady junction, 600 mA and 0.25 A flow in. One branch carries 0.4 A out. Which current balances the remaining branch?",
+      "options": [
+        "0.20 A out",
+        "0.45 A out",
+        "0.45 A in"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This subtracts 0.4 A from 0.6 A and omits the second incoming branch.",
+        "The incoming total is 0.60 + 0.25 = 0.85 A. Another 0.45 A must leave to match it.",
+        "An additional incoming current increases the imbalance. The listed arrivals already exceed the known departure."
+      ],
+      "kind": "application",
+      "explanation": "The incoming total is 0.60 + 0.25 = 0.85 A. Another 0.45 A must leave to match it."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "6F_rmZ1nXFQ",
+      "title": "Kirchhoff's Voltage Law - KVL Circuits, Loop Rule & Ohm's Law - Series Circuits, Physics",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Choose a loop direction and write a plus or minus sign for each change in potential."
+    },
+    "connections": {
+      "physics-v08-deep-dive-kirchhoff-loop-rule": "A closed path in a simple battery and resistor circuit returns to the same potential after all rises and drops.",
+      "physics-v08-evidence-lab-kirchhoff-loop-rule": "Reversing a loop traversal should reverse every voltage change while preserving the zero sum."
+    },
+    "problem": "A simulated loop has a 12 V supply and two resistors. Following the current, one resistor drops 7 V. Find the other drop and check by tracing the loop backward.",
+    "solution": "One complete loop gives +12 − 7 − V = 0, so V = 5 V. In reverse, +5 + 7 − 12 = 0. Both walks return to the same potential.",
+    "pitfall": "Reversing only the source sign while leaving the resistor signs unchanged mixes two traversal conventions.",
+    "check": {
+      "q": "Moving around a simple loop, you cross a 10 V rise, a 3 V drop and then a 2 V rise. What final voltage change returns to the starting potential?",
+      "options": [
+        "A 9 V rise",
+        "A 5 V drop",
+        "A 9 V drop"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Another rise would double the accumulated difference rather than return to the starting value.",
+        "This treats the second rise as another drop. Its sign is positive in the stated direction.",
+        "The changes so far sum to 10 − 3 + 2 = 9 V, so a change of −9 V closes the loop."
+      ],
+      "kind": "application",
+      "explanation": "The changes so far sum to 10 − 3 + 2 = 9 V, so a change of −9 V closes the loop."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "FuIn1L3qeqI",
+      "title": "Ohm's law | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Use two points on a voltage-versus-current graph to test for a constant resistance."
+    },
+    "connections": {
+      "physics-v08-deep-dive-ohm-law": "In the ohmic regime, a voltage-versus-current graph through the origin has slope equal to resistance.",
+      "physics-v08-evidence-lab-ohm-law": "Agreement of two voltage-to-current ratios is evidence for a constant resistance across those readings.",
+      "physics-v06-resistance-and-ohm-s-law": "A current prediction is meaningful only for the voltage range and physical conditions where the resistance model holds.",
+      "physics-electricity": "One volt per ampere corresponds to one ohm, so a current reading in milliamps needs a consistent unit conversion."
+    },
+    "problem": "A component passes 20 mA at 3 V and 40 mA at 6 V. Do these readings agree with a single resistance? Predict the current at 4.5 V under that model.",
+    "solution": "The two ratios are 3/0.020 = 150 Ω and 6/0.040 = 150 Ω. Both fit the same model. Then 4.5 V ÷ 150 Ω = 0.030 A, or 30 mA.",
+    "pitfall": "Two matching readings support the model at these points. They cannot establish linear behavior at every voltage or temperature.",
+    "check": {
+      "q": "A simulated resistor draws 15 mA at 6 V. What current should it draw at 10 V if its resistance remains constant?",
+      "options": [
+        "25 mA",
+        "19 mA",
+        "9 mA"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The resistance is 6/0.015 = 400 Ω. At 10 V the current is 0.025 A, or 25 mA.",
+        "Adding the numerical change in volts to the current in milliamps ignores the resistance linking their units.",
+        "Scaling current inversely with voltage would imply a changing resistance here."
+      ],
+      "kind": "application",
+      "explanation": "The resistance is 6/0.015 = 400 Ω. At 10 V the current is 0.025 A, or 25 mA."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ZRLXDiiUv8Q",
+      "title": "Current | Introduction to electrical engineering | Electrical engineering | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Track how much charge crosses a fixed boundary during a measured interval."
+    },
+    "connections": {
+      "physics-v06-electric-current": "Current through a boundary can vary even if the total charge crossing it over a longer interval is known."
+    },
+    "problem": "A simulated detector counts 0.36 C crossing a boundary in 0.12 s, then 0.12 C in 0.08 s in the same direction. What is the average current over both intervals?",
+    "solution": "The total charge is 0.48 C over 0.20 s, giving 2.4 A. The separate currents are 3 A and 1.5 A, sustained for different lengths of time.",
+    "pitfall": "An unweighted mean of 3 and 1.5 gives 2.25 A. The longer interval must count more.",
+    "check": {
+      "q": "A detector measures a constant 0.20 A for 15 s, followed by zero current for 5 s. How much charge passes in the 20 s interval?",
+      "options": [
+        "0.15 C",
+        "3 C",
+        "4 C"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The numerical value 0.15 is the average current in amperes, not the accumulated charge.",
+        "Only the first interval contributes. Charge is 0.20 C/s × 15 s = 3 C.",
+        "Using the full 20 seconds assumes current continued during the idle period."
+      ],
+      "kind": "application",
+      "explanation": "Only the first interval contributes. Charge is 0.20 C/s × 15 s = 3 C."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "AnuLW0ZX7-Q",
+      "title": "Introduction to Conservation of Mechanical Energy with Demonstrations",
+      "channel": "Flipping Physics",
+      "why": "Choose a reference height and specify which effects could transfer energy out of the mechanical system."
+    },
+    "connections": {
+      "physics-v06-conservation-of-mechanical-energy": "Mechanical energy bookkeeping lets a cart’s change in height predict its speed without knowing the shape of the track.",
+      "physics-v06-potential-energy": "Changing the zero of gravitational potential energy shifts both endpoint energies equally and leaves their difference unchanged."
+    },
+    "problem": "A frictionless cart starts from rest 5.0 m above a valley. How fast is it when it is 1.8 m above the valley? Use g = 9.8 m/s².",
+    "solution": "It descends 3.2 m. Equating lost gravitational energy mgΔh to ½mv² cancels m. Thus v = √(2 × 9.8 × 3.2) ≈ 7.92 m/s.",
+    "pitfall": "Using the entire 5.0 m drop would predict the speed at the bottom. Some potential energy remains at 1.8 m.",
+    "check": {
+      "q": "A frictionless cart moving at 6 m/s climbs a ramp. Use g = 10 m/s². How far vertically can it rise before stopping?",
+      "options": [
+        "0.6 m",
+        "1.8 m",
+        "3.6 m"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Dividing speed by g gives a time in seconds. It cannot by itself yield a height.",
+        "At the turning point the initial kinetic energy has become gravitational energy. Thus h = 6²/(2 × 10) = 1.8 m.",
+        "The kinetic energy is half the mass times speed squared. Dropping the half doubles the predicted rise."
+      ],
+      "kind": "application",
+      "explanation": "At the turning point the initial kinetic energy has become gravitational energy. Thus h = 6²/(2 × 10) = 1.8 m."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "TcIMFGLqt44",
+      "title": "Introduction to Kinetic Energy with Example Problem",
+      "channel": "Flipping Physics",
+      "why": "Compare how a change in mass and a change in speed affect kinetic energy."
+    },
+    "connections": {
+      "physics-v08-deep-dive-kinetic-energy": "The square of speed makes a change in speed particularly influential in kinetic energy comparisons.",
+      "physics-v08-evidence-lab-kinetic-energy": "Comparing two carts with equal momentum tests how their different masses affect kinetic energy.",
+      "physics-v06-kinetic-energy": "The direction of motion drops out of the kinetic energy because the formula uses speed squared."
+    },
+    "problem": "Cart A has mass 4 kg and speed 3 m/s. Cart B has mass 2 kg and speed 6 m/s. Which has more kinetic energy?",
+    "solution": "The energies are ½ × 4 × 3² = 18 J and ½ × 2 × 6² = 36 J. B has twice the energy because doubling speed quadruples the speed factor while mass halves.",
+    "pitfall": "Both momentum magnitudes equal 12 kg·m/s. Equal momentum magnitudes do not imply equal kinetic energy when masses differ.",
+    "check": {
+      "q": "A cart’s mass doubles while its speed halves. What happens to its kinetic energy?",
+      "options": [
+        "It stays the same",
+        "It halves",
+        "It falls to a quarter"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Mass times speed stays constant, but kinetic energy includes another factor of speed.",
+        "The mass factor is 2 and the speed-squared factor is 1/4. Their product is 1/2.",
+        "The speed change alone gives a quarter. The doubled mass raises that fraction to one half."
+      ],
+      "kind": "application",
+      "explanation": "The mass factor is 2 and the speed-squared factor is 1/4. Their product is 1/2."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "p9938IIEhXU",
+      "title": "Work Done By a Force - Incline Planes & Dot Product Formula - Physics",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Draw the component of the applied force parallel to the displacement."
+    },
+    "connections": {
+      "physics-v08-deep-dive-work": "For a constant force, projecting the force onto the path gives the part that transfers mechanical energy.",
+      "physics-v08-evidence-lab-work": "The perpendicular component of a pull can be checked by asking how far the object moves in that direction.",
+      "physics-v06-work-by-a-force": "The angle in the work formula is measured between the force and the actual displacement."
+    },
+    "problem": "A steady 20 N pull makes an angle of 60° above the horizontal. A sled travels 3 m horizontally. How much work does the pull do?",
+    "solution": "The parallel component is 20 cos 60° = 10 N. Multiplying by the 3 m displacement gives 30 J. The vertical component contributes zero because the sled has no vertical displacement.",
+    "pitfall": "Using 20 N × 3 m assumes the force and displacement point in the same direction.",
+    "check": {
+      "q": "A crate slides 5 m east while a steady 8 N force acts west. How much work does that force do?",
+      "options": [
+        "40 J",
+        "0 J",
+        "−40 J"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The magnitude is correct, but a force acting opposite the displacement removes mechanical energy.",
+        "Zero work would follow from a perpendicular force. This force acts along the line of motion.",
+        "The force opposes displacement, giving 8 × 5 × cos 180° = −40 J."
+      ],
+      "kind": "application",
+      "explanation": "The force opposes displacement, giving 8 × 5 × cos 180° = −40 J."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "BYkxKrbETb4",
+      "title": "Work-energy theorem example | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Add the work of every force before converting the result into a speed change."
+    },
+    "connections": {
+      "physics-v08-deep-dive-work-energy-theorem": "The work of all forces together determines the change from initial to final kinetic energy.",
+      "physics-v08-evidence-lab-work-energy-theorem": "A predicted final speed can be tested by reconstructing the kinetic energy change and comparing it with the net work.",
+      "physics-energy": "A force that removes energy makes a negative contribution to the work total."
+    },
+    "problem": "A 2 kg cart starts at 3 m/s. A motor adds 20 J of work and friction does −4 J. All other forces do zero work. Find the final speed.",
+    "solution": "Initial kinetic energy is ½ × 2 × 3² = 9 J. Net work is 16 J, so final kinetic energy is 25 J. Solving ½ × 2 × v² = 25 gives 5 m/s.",
+    "pitfall": "Net work is the change in kinetic energy. Setting the final energy equal to 16 J discards the initial motion.",
+    "check": {
+      "q": "A cart starts with 45 J of kinetic energy. After a push and 12 J lost to friction, its kinetic energy is 53 J. What work did the push do if all other forces do zero work?",
+      "options": [
+        "−4 J",
+        "8 J",
+        "20 J"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Subtracting the friction loss again gives the wrong sign. The push must exceed the observed net gain.",
+        "This is the work of all forces combined. The push also compensates for friction.",
+        "The net gain is 8 J. The push must supply that gain plus the 12 J lost, totaling 20 J."
+      ],
+      "kind": "application",
+      "explanation": "The net gain is 8 J. The push must supply that gain plus the 12 J lost, totaling 20 J."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hnK3t6ax5hY",
+      "title": "Introduction to Resistors in Series and Parallel | Physics",
+      "channel": "Chegg",
+      "why": "Look for the quantity shared by every resistor along a single series path."
+    },
+    "connections": {
+      "physics-v06-lab-build-a-series-circuit": "A series circuit offers two checks on a solution, one shared current and voltage drops that add to the source voltage."
+    },
+    "problem": "An ideal 9 V source drives a simulated series loop with 100 Ω and 200 Ω resistors. Find the current and each voltage drop.",
+    "solution": "Series resistance is 300 Ω. The common current is 9/300 = 0.030 A. Multiplying by each resistance gives 3 V and 6 V. Their sum matches the source.",
+    "pitfall": "Splitting the voltage equally ignores the different resistances. The larger resistance takes the larger drop.",
+    "check": {
+      "q": "In an ideal 10 V series circuit, two resistors are 2 Ω and 3 Ω. What voltage appears across the 3 Ω resistor?",
+      "options": [
+        "4 V",
+        "6 V",
+        "5 V"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This is the drop across the 2 Ω resistor. Both components carry the same 2 A.",
+        "The series current is 10/(2 + 3) = 2 A. The larger resistor drops 2 × 3 = 6 V.",
+        "Equal voltage division requires equal resistances along this series path."
+      ],
+      "kind": "application",
+      "explanation": "The series current is 10/(2 + 3) = 2 A. The larger resistor drops 2 × 3 = 6 V."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "UEPNWzV83zc",
+      "title": "Centripetal Force and Centripetal Acceleration | 7.2 General Physics",
+      "channel": "Chad's Prep",
+      "why": "Notice how the direction of velocity changes even when its magnitude stays fixed."
+    },
+    "connections": {
+      "physics-v06-lab-centripetal-acceleration": "Keeping the track radius fixed isolates the squared dependence of inward acceleration on speed.",
+      "physics-circular-motion": "Uniform circular motion has a changing velocity vector even when a speedometer reading stays fixed."
+    },
+    "problem": "A model train takes a circular turn of radius 8 m at 4 m/s. Find its acceleration and predict the effect of doubling speed on the same curve.",
+    "solution": "For uniform circular motion, a = v²/r = 16/8 = 2 m/s² toward the center. At 8 m/s it becomes 64/8 = 8 m/s² inward.",
+    "pitfall": "Constant speed eliminates tangential acceleration. The continuously turning velocity vector still requires inward acceleration.",
+    "check": {
+      "q": "A cart travels on a circular track. Its speed doubles as the radius increases by a factor of four. How does the magnitude of centripetal acceleration change?",
+      "options": [
+        "It halves",
+        "It quadruples",
+        "It stays the same"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Using v/r would give a factor of one half. The centripetal acceleration formula squares speed.",
+        "This accounts for the higher speed alone. The larger track radius offsets the increase.",
+        "In v²/r the numerator grows by four and the denominator also grows by four."
+      ],
+      "kind": "application",
+      "explanation": "In v²/r the numerator grows by four and the denominator also grows by four."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "LDOa7UdfcMQ",
+      "title": "Faraday's Law of Electromagnetic Induction, Magnetic Flux & Induced EMF - Physics & Electromagnetism",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Track flux per turn separately from the number of turns in the coil."
+    },
+    "connections": {
+      "physics-v08-deep-dive-faraday-law": "The induced emf depends on how rapidly the magnetic flux changes through each turn.",
+      "physics-v08-evidence-lab-faraday-law": "A flux change stated in milliwebers must be converted to webers before dividing by seconds to obtain volts.",
+      "physics-v06-faraday-s-law": "The minus sign in Faraday’s law ties the polarity of the induced emf to the direction of flux change.",
+      "physics-faraday": "A coil can have nonzero magnetic flux and zero induced emf whenever that flux is constant."
+    },
+    "problem": "A 50-turn coil has flux per turn falling uniformly from 6 mWb to 2 mWb in 0.10 s. What is the magnitude of the induced emf?",
+    "solution": "The flux changes by −0.004 Wb per turn. Its rate is −0.040 Wb/s. Multiplying the magnitude by 50 gives 2.0 V. The induced response opposes the decrease in flux.",
+    "pitfall": "Using the final flux instead of its change would predict an emf even for a steady flux.",
+    "check": {
+      "q": "Flux through each turn of a 20-turn coil increases uniformly by 0.030 Wb over 0.50 s. What is the induced emf magnitude?",
+      "options": [
+        "1.2 V",
+        "0.30 V",
+        "0.060 V"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Each turn contributes 0.030/0.50 = 0.060 V. Twenty turns give 1.2 V.",
+        "Multiplying by elapsed time reverses the rate calculation. A slower change reduces the induced emf.",
+        "That is the emf per turn. All twenty turns contribute to the total."
+      ],
+      "kind": "application",
+      "explanation": "Each turn contributes 0.030/0.50 = 0.060 V. Twenty turns give 1.2 V."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "URPKNQ69XdA",
+      "title": "Magnetic Fields and Magnetic Forces on Moving Charges",
+      "channel": "Flipping Physics",
+      "why": "Identify the angle between the velocity and the magnetic field before using the force equation."
+    },
+    "connections": {
+      "physics-v08-deep-dive-magnetic-force-on-moving-charge": "A magnetic force perpendicular to the velocity can turn a charged particle without changing its kinetic energy.",
+      "physics-v08-evidence-lab-magnetic-force-on-moving-charge": "Testing parallel and perpendicular motion gives the two limiting values of the magnetic force for a fixed speed.",
+      "physics-v06-magnetic-force-on-a-charge": "A positive charge and a negative charge moving identically experience opposite magnetic forces of equal magnitude if their charge magnitudes match.",
+      "physics-magnetic-force": "The magnetic force responds only to the component of velocity across the field."
+    },
+    "problem": "A +2 μC particle travels at 3,000 m/s through a 0.5 T field. Compare the magnetic force magnitudes for motion perpendicular and parallel to the field.",
+    "solution": "Use the charge magnitude times vB sin θ. For 90° this gives 2 × 10⁻⁶ × 3,000 × 0.5 = 0.003 N. For parallel motion sin 0° = 0, so the force vanishes.",
+    "pitfall": "Only velocity perpendicular to the field contributes to this force. The full speed applies only at right angles.",
+    "check": {
+      "q": "A charged particle keeps its speed fixed while the angle between its velocity and a uniform magnetic field changes from 90° to 30°. How does the force magnitude change?",
+      "options": [
+        "It stays unchanged",
+        "It falls to about 87%",
+        "It falls to one half"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Only the speed stays fixed. The change in direction alters the perpendicular component.",
+        "Cos 30° measures the parallel fraction of velocity. That component does not contribute to the magnetic force.",
+        "The perpendicular fraction changes from sin 90° = 1 to sin 30° = 0.5."
+      ],
+      "kind": "application",
+      "explanation": "The perpendicular fraction changes from sin 90° = 1 to sin 30° = 0.5."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "oikyr1UbpsY",
+      "title": "Kinematic Equations Constant Acceleration Examples",
+      "channel": "Greg Clements",
+      "why": "Check which motion equations require a constant acceleration throughout the interval."
+    },
+    "connections": {
+      "physics-v06-constant-acceleration-kinematics": "For constant acceleration, averaging the initial and final velocities gives the exact time-average velocity."
+    },
+    "problem": "A cart moving forward at 2 m/s accelerates forward at 3 m/s² for 4 s. Find its final velocity and displacement.",
+    "solution": "The final velocity is 2 + 3 × 4 = 14 m/s. Constant acceleration makes the average velocity (2 + 14)/2 = 8 m/s. Thus displacement is 8 × 4 = 32 m.",
+    "pitfall": "Multiplying final velocity by the full duration assumes the cart already traveled at 14 m/s at the start.",
+    "check": {
+      "q": "A cart slows uniformly from 12 m/s to rest over 3 s. How far does it travel in that interval?",
+      "options": [
+        "0 m",
+        "36 m",
+        "18 m"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The final speed vanishes only at the end. The cart moves during the preceding interval.",
+        "Using the initial speed throughout ignores the slowing motion.",
+        "Uniform deceleration gives mean speed (12 + 0)/2 = 6 m/s, so the distance is 6 × 3 = 18 m."
+      ],
+      "kind": "application",
+      "explanation": "Uniform deceleration gives mean speed (12 + 0)/2 = 6 m/s, so the distance is 6 × 3 = 18 m."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "JSPwCtIPfQw",
+      "title": "Acceleration | AP Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Write signed velocities on the same axis before calculating their difference."
+    },
+    "connections": {
+      "physics-v08-deep-dive-acceleration": "A reversal of motion can make the magnitude of the velocity change larger than either endpoint speed.",
+      "physics-v08-evidence-lab-acceleration": "Checking that the average acceleration times the elapsed interval reproduces the signed velocity change catches a lost minus sign."
+    },
+    "problem": "Take east as positive. A trolley changes velocity from +6 m/s to −2 m/s in 4 seconds. Find the average acceleration.",
+    "solution": "The velocity change is −2 − 6 = −8 m/s. Dividing by 4 s gives −2 m/s², directed west. The two endpoint velocities alone establish the average.",
+    "pitfall": "Subtracting speed magnitudes gives only −4 m/s and loses the reversal in direction.",
+    "check": {
+      "q": "Choose east as positive. A sled’s velocity changes from −9 m/s to −3 m/s over 2 s. What is its average acceleration?",
+      "options": [
+        "+6 m/s²",
+        "−3 m/s²",
+        "+3 m/s²"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Six is the change in velocity in meters per second. Divide by the two-second duration.",
+        "The sled is heading west but slowing down. Its acceleration points east.",
+        "The signed change is −3 − (−9) = +6 m/s. Dividing by 2 s gives +3 m/s²."
+      ],
+      "kind": "application",
+      "explanation": "The signed change is −3 − (−9) = +6 m/s. Dividing by 2 s gives +3 m/s²."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "I16utd8d6JM",
+      "title": "Introduction to Velocity and Speed and the differences between the two.",
+      "channel": "Flipping Physics",
+      "why": "Ask what returns to zero after a round trip and what continues to accumulate."
+    },
+    "connections": {
+      "physics-v08-deep-dive-average-velocity": "The elapsed time in average velocity includes every leg of a trip, including any pauses.",
+      "physics-v08-evidence-lab-average-velocity": "Comparing distance and displacement on a trip with a return leg tests whether the average velocity uses the right numerator."
+    },
+    "problem": "A walker travels 80 m east and 50 m west over 65 s. Find average velocity and average speed.",
+    "solution": "Net displacement is 30 m east, giving 30/65 ≈ 0.462 m/s east. Total distance is 130 m, giving a mean speed of 2 m/s.",
+    "pitfall": "Using 130 m for the velocity numerator ignores the return leg’s direction.",
+    "check": {
+      "q": "A walker goes 60 m east in 20 s, rests for 10 s and returns to the starting point in 30 s. What are the average velocity and average speed for the whole trip?",
+      "options": [
+        "0 m/s and 2 m/s",
+        "0 m/s and 2.4 m/s",
+        "2 m/s east and 2 m/s"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The displacement is zero. The 120 m path over 60 s gives average speed 2 m/s.",
+        "A speed of 2.4 m/s omits the ten-second rest from the elapsed time.",
+        "The return leg cancels the outward displacement even though it adds to distance."
+      ],
+      "kind": "application",
+      "explanation": "The displacement is zero. The 120 m path over 60 s gives average speed 2 m/s."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "nUb7xfkc0Ac",
+      "title": "Velocity Time Graphs, Acceleration & Position Time Graphs - Physics",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Read position from graph height and velocity from its slope. Compare adjacent segments."
+    },
+    "connections": {
+      "physics-v08-deep-dive-displacement": "The two endpoint positions are sufficient to calculate displacement even on a route that reverses direction.",
+      "physics-v08-evidence-lab-displacement": "Adding the signed changes from separate segments should give the same displacement as subtracting endpoint positions.",
+      "physics-v06-displacement-velocity-and-acceleration": "Successive slopes on a position graph reveal whether velocity stays constant or changes direction."
+    },
+    "problem": "A robot’s position graph connects (0 s, 2 m), (3 s, 11 m) and (5 s, 7 m) with straight lines. Find total displacement and both segment velocities.",
+    "solution": "The displacement is 7 − 2 = 5 m. The first slope is (11 − 2)/3 = 3 m/s. The second is (7 − 11)/2 = −2 m/s. The idealized corner represents an abrupt change in velocity.",
+    "pitfall": "A positive position does not guarantee a positive velocity. The second segment slopes down while staying above zero.",
+    "check": {
+      "q": "A robot moves from position −4 m to +7 m and then stops at +1 m. What is the total signed displacement?",
+      "options": [
+        "+5 m",
+        "+17 m",
+        "+1 m"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Final minus initial position is 1 − (−4) = +5 m. The intermediate position cancels.",
+        "Adding the travel lengths 11 m and 6 m gives distance. The second leg points in the negative direction.",
+        "This is the final coordinate. The robot began four meters below the origin."
+      ],
+      "kind": "application",
+      "explanation": "Final minus initial position is 1 − (−4) = +5 m. The intermediate position cancels."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "MaabUHLIIXA",
+      "title": "Types of forces and free body diagrams | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Choose a single object and draw only the forces exerted on that object."
+    },
+    "connections": {
+      "physics-v08-deep-dive-free-body-diagram": "Isolating the crate reveals which objects supply its vertical support.",
+      "physics-v08-evidence-lab-free-body-diagram": "A correct vertical force diagram for the stationary crate predicts zero net force even while the rope carries part of its weight.",
+      "physics-freebody": "The floor’s contact force adjusts when a second support shares the load."
+    },
+    "problem": "A 5 kg crate stays on a horizontal floor while a rope pulls upward with 12 N. Find the normal force using g = 9.8 m/s².",
+    "solution": "Gravity acts downward with 49 N. The floor and rope act upward. With no vertical acceleration, N + 12 − 49 = 0. The floor therefore supplies 37 N.",
+    "pitfall": "Automatically setting the normal force equal to the weight would ignore the rope’s upward pull.",
+    "check": {
+      "q": "A 30 N block rests on a level table. A hand pushes straight down on it with 8 N. Which vertical force does the table exert on the block?",
+      "options": [
+        "22 N upward",
+        "38 N upward",
+        "30 N upward"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "An upward pull would reduce the support required. The hand pushes downward here.",
+        "The block has no vertical acceleration. Support must balance 30 N of weight and 8 N of applied force.",
+        "Balancing only the weight leaves the hand’s 8 N unopposed."
+      ],
+      "kind": "application",
+      "explanation": "The block has no vertical acceleration. Support must balance 30 N of weight and 8 N of applied force."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-CVe2ArC2VI",
+      "title": "Slope of the tangent gives us instantaneous velocity | Motion in 1-D | Physics | Khan Academy",
+      "channel": "Khan Academy India - English",
+      "why": "Compare the slope of a tangent with the slope between two widely separated points."
+    },
+    "connections": {
+      "physics-v08-deep-dive-instantaneous-velocity": "A horizontal tangent on a position graph identifies an instant of zero velocity.",
+      "physics-v08-evidence-lab-instantaneous-velocity": "Comparing slopes immediately before and after a horizontal tangent reveals whether the motion reverses."
+    },
+    "problem": "The position of a glider is x(t) = 12t − 2t² meters for time in seconds. Find its velocity at t = 3 s and explain what happens just afterward.",
+    "solution": "The tangent slope is v(t) = 12 − 4t. At 3 s it is zero and immediately afterward it is negative. The glider reverses direction at x = 18 m.",
+    "pitfall": "A zero instantaneous velocity need not mean permanent rest. The slope on either side shows whether the glider turns around.",
+    "check": {
+      "q": "A smooth position graph has a tangent at t = 2 s that passes through the points (1 s, 9 m) and (4 s, 3 m). What is the instantaneous velocity at 2 s?",
+      "options": [
+        "−6 m/s",
+        "+2 m/s",
+        "−2 m/s"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The tangent drops 6 m across three seconds. Divide by the elapsed time for velocity.",
+        "The position decreases along the tangent as time increases, so its slope must be negative.",
+        "The tangent slope is (3 − 9)/(4 − 1) = −2 m/s. Its constant slope gives the instantaneous rate at contact."
+      ],
+      "kind": "application",
+      "explanation": "The tangent slope is (3 − 9)/(4 − 1) = −2 m/s. Its constant slope gives the instantaneous rate at contact."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "rjkQcfw5fkM",
+      "title": "Newton's first law | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Look for an example where several forces act but their vector sum is zero."
+    },
+    "connections": {
+      "physics-v08-deep-dive-newton-first-law": "Balanced forces permit steady motion in an inertial frame even without a continuing push.",
+      "physics-v08-evidence-lab-newton-first-law": "A constant position increment over every equal time interval is evidence for steady velocity.",
+      "physics-v06-newton-s-first-law": "A moving disk would need an unbalanced force to change its velocity, including to bring it to rest."
+    },
+    "problem": "A disk glides east at 2.5 m/s on a level air track. Both vertical forces balance and horizontal forces are negligible. Where is it relative to its starting point after 6 s?",
+    "solution": "In an inertial frame the net force is zero, so velocity remains 2.5 m/s east. Its displacement is 2.5 × 6 = 15 m east.",
+    "pitfall": "Zero net force keeps velocity constant. That velocity can have any initial value, including a nonzero one.",
+    "check": {
+      "q": "A probe coasts at 7 m/s north in an inertial frame. Its engines are off and the net external force is zero. What is its velocity 10 s later?",
+      "options": [
+        "70 m/s north",
+        "0 m/s",
+        "7 m/s north"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Seventy meters is the displacement over ten seconds. Velocity has no reason to increase.",
+        "Stopping would require a net impulse opposite the initial motion.",
+        "With zero net force the velocity remains unchanged in magnitude and direction."
+      ],
+      "kind": "application",
+      "explanation": "With zero net force the velocity remains unchanged in magnitude and direction."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "l_rw0RfS5x4",
+      "title": "Newton's second law | Middle school physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Separate the largest applied force from the sum of all external forces."
+    },
+    "connections": {
+      "physics-v08-deep-dive-newton-second-law": "Once each force has a sign, the net force determines the direction of the acceleration.",
+      "physics-v08-evidence-lab-newton-second-law": "Multiplying the predicted acceleration by the cart’s mass should reproduce the sum of the applied forces."
+    },
+    "problem": "A 4 kg cart is pulled right with 18 N while resistance acts left with 6 N. Vertical forces balance. Find its acceleration.",
+    "solution": "Choose rightward as positive. Net force is 18 − 6 = 12 N, giving a = 12/4 = 3 m/s² rightward. A different initial velocity would leave that acceleration unchanged.",
+    "pitfall": "Using the pulling force alone would give 4.5 m/s². Resistance also acts on the cart.",
+    "check": {
+      "q": "A 6 kg cart accelerates east at 2 m/s² while a resistive force of 5 N acts west. What eastward drive force produces this motion?",
+      "options": [
+        "7 N",
+        "12 N",
+        "17 N"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Subtracting resistance from the net requirement counts its effect in the wrong direction.",
+        "Twelve newtons is the net requirement. Resistance would reduce a 12 N drive to 7 N net.",
+        "The required net force is 6 × 2 = 12 N east. Drive must exceed the 5 N resistance by 12 N."
+      ],
+      "kind": "application",
+      "explanation": "The required net force is 6 × 2 = 12 N east. Drive must exceed the 5 N resistance by 12 N."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "J8mLQQZeIH8",
+      "title": "Newton's third law | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Label each interaction by the object exerting the force and the object receiving it."
+    },
+    "connections": {
+      "physics-v08-deep-dive-newton-third-law": "The force on one cart and the reaction on the other form a single interaction between two bodies.",
+      "physics-v08-evidence-lab-newton-third-law": "Multiplying each cart’s signed acceleration by its mass checks whether the interaction forces cancel in the combined system.",
+      "physics-v06-newton-s-third-law": "Two objects can exert forces of equal magnitude on each other and experience very different accelerations."
+    },
+    "problem": "During contact, cart A pushes cart B east with 12 N. A has mass 2 kg and B has mass 3 kg. Ignoring other horizontal forces, compare their accelerations.",
+    "solution": "B pushes A west with the same 12 N. A accelerates west at 12/2 = 6 m/s². B accelerates east at 12/3 = 4 m/s².",
+    "pitfall": "Equal and opposite interaction forces act on different carts. They cancel in the total force on the pair, while each cart can accelerate.",
+    "check": {
+      "q": "A swimmer’s hand pushes water backward with a force of 35 N. Which force is the paired reaction?",
+      "options": [
+        "The water pushes the hand forward with 35 N",
+        "The water pushes the hand forward with less than 35 N",
+        "Gravity pulls the swimmer downward with 35 N"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The two forces arise from the same interaction, have opposite directions and act on different objects.",
+        "The swimmer’s acceleration can depend on other forces, but the interaction pair has equal magnitudes.",
+        "Gravity involves Earth and the swimmer. It is a separate interaction from hand and water."
+      ],
+      "kind": "application",
+      "explanation": "The two forces arise from the same interaction, have opposite directions and act on different objects."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "sk9BUMBK6hU",
+      "title": "Dimensional Analysis in Detail | Physics",
+      "channel": "Physics Tutoring Hub",
+      "why": "Check the dimensions of each term before trusting a proposed equation."
+    },
+    "connections": {
+      "physics-dimensions": "A dimensional check can reject a faulty equation but cannot determine a missing pure number."
+    },
+    "problem": "Two candidates for a travel time are d/v and √(d/a), where d is distance, v speed and a acceleration. Can dimensional analysis rule either out?",
+    "solution": "Length divided by length per time gives time. Length divided by length per time squared gives time squared, and its square root gives time. Both pass. Constant speed favors d/v. Constant acceleration from rest requires √(2d/a).",
+    "pitfall": "Dimensional agreement cannot determine a dimensionless factor such as √2 or select the correct motion model.",
+    "check": {
+      "q": "For speed v and acceleration magnitude a, which expression has the dimensions of distance?",
+      "options": [
+        "v/a",
+        "v²/a",
+        "a/v²"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The length factors cancel, leaving units of time.",
+        "Dividing length²/time² by length/time² leaves length.",
+        "This reverses the required ratio and gives inverse length."
+      ],
+      "kind": "application",
+      "explanation": "Dividing length²/time² by length/time² leaves length."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ZA_D4O6l1lo",
+      "title": "Static and kinetic friction example | Forces and Newton's laws of motion | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Distinguish the friction required to keep an object still from the maximum static friction available."
+    },
+    "connections": {
+      "physics-v06-friction-forces": "Before using a friction coefficient, decide whether the contact surfaces are stationary relative to each other or sliding."
+    },
+    "problem": "A box rests on a surface with normal force 100 N, static friction coefficient 0.40 and kinetic coefficient 0.30. Compare friction under a 25 N pull and a 50 N pull once sliding.",
+    "solution": "Maximum static friction is 40 N. Under 25 N the box can remain still with 25 N opposing friction. A 50 N pull exceeds the limit, and while sliding friction is 30 N, leaving 20 N forward.",
+    "pitfall": "Static friction adjusts to the demand up to its limit. Assigning 40 N to the first pull would predict spontaneous backward motion.",
+    "check": {
+      "q": "A box starts at rest with normal force 60 N and static friction coefficient 0.5. A horizontal pull rises slowly from 0 to 18 N. What is the friction magnitude at 18 N?",
+      "options": [
+        "0 N",
+        "30 N",
+        "18 N"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Static friction can act even though the box remains still. It keeps the horizontal forces balanced.",
+        "This is the maximum available static friction. It need not act at its maximum.",
+        "The static limit is 30 N. Below that limit, friction can balance the full 18 N pull."
+      ],
+      "kind": "application",
+      "explanation": "The static limit is 30 N. Below that limit, friction can balance the full 18 N pull."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "jmSWImPs6fQ",
+      "title": "Horizontally launched projectile | Two-dimensional motion | Physics | Khan Academy",
+      "channel": "Khan Academy Physics",
+      "why": "Find the flight time from vertical motion before predicting horizontal range."
+    },
+    "connections": {
+      "physics-lab-projectile": "In a horizontal launch, the release height sets the flight time while the launch speed determines the range for that time."
+    },
+    "problem": "A ball leaves a platform horizontally at 6 m/s from a height of 4.9 m. Ignore drag and use g = 9.8 m/s². Where does it land relative to the edge?",
+    "solution": "The vertical drop is ½gt². Solving 4.9 = 4.9t² gives a flight time of 1 s. Constant horizontal speed then gives 6 m from the edge.",
+    "pitfall": "The launch speed is horizontal. Using it as the initial downward speed would shorten the predicted flight incorrectly.",
+    "check": {
+      "q": "Two balls leave the same horizontal platform at the same time with horizontal speeds 3 m/s and 9 m/s. Ignore drag. How do their landing times and ranges compare?",
+      "options": [
+        "Same time, faster ball travels nine times as far",
+        "Same time, faster ball travels three times as far",
+        "Faster ball lands in one third the time, same range"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Horizontal range scales linearly with horizontal launch speed at fixed height.",
+        "Their vertical motions are identical. Horizontal range is horizontal speed times that common flight time.",
+        "Horizontal speed cannot shorten the time required to fall from the shared height."
+      ],
+      "kind": "application",
+      "explanation": "Their vertical motions are identical. Horizontal range is horizontal speed times that common flight time."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "u1SOrLcHtVA",
+      "title": "Linear momentum and impulse | AP Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Pick a positive direction and attach signs to the individual momenta before adding them."
+    },
+    "connections": {
+      "physics-momentum": "Adding momenta requires one sign convention for every object in the system.",
+      "physics-v08-deep-dive-linear-momentum": "With a chosen axis, momentum carries the sign of the velocity because ordinary mass is positive.",
+      "physics-v08-evidence-lab-linear-momentum": "A negative total momentum indicates motion of the center of mass opposite to the chosen positive direction.",
+      "physics-v06-linear-momentum": "A system’s total momentum can point in the direction of the lighter cart if its speed is sufficiently high."
+    },
+    "problem": "Cart A of mass 3 kg moves east at 2 m/s. Cart B of mass 2 kg moves west at 4 m/s. Find their combined momentum.",
+    "solution": "With east positive, A contributes +6 kg·m/s and B contributes −8 kg·m/s. Their sum is −2 kg·m/s, directed west.",
+    "pitfall": "Adding magnitudes gives 14 kg·m/s and loses the cancellation between opposing directions.",
+    "check": {
+      "q": "A 0.50 kg cart has momentum +3 kg·m/s. What velocity must a 1.5 kg second cart have for the pair to have zero total momentum?",
+      "options": [
+        "+2 m/s",
+        "−2 m/s",
+        "−6 m/s"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "This adds another positive momentum of 3 kg·m/s instead of canceling it.",
+        "The second momentum must be −3 kg·m/s. Dividing by 1.5 kg gives −2 m/s.",
+        "This reverses the first cart’s velocity but ignores the second cart’s greater mass."
+      ],
+      "kind": "application",
+      "explanation": "The second momentum must be −3 kg·m/s. Dividing by 1.5 kg gives −2 m/s."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "iTRxuBxttj8",
+      "title": "De Broglie wavelength  | Physics | Khan Academy",
+      "channel": "Khan Academy Physics",
+      "why": "Track how the wavelength changes when momentum is scaled."
+    },
+    "connections": {
+      "physics-v06-de-broglie-wavelength": "Planck’s constant divided by momentum has units of length, as a wavelength must.",
+      "physics-debroglie": "A comparison of two matter wavelengths can use the inverse ratio of their momenta without knowing Planck’s constant."
+    },
+    "problem": "A particle has momentum magnitude 3.313 × 10⁻²⁴ kg·m/s. Find its de Broglie wavelength using h = 6.626 × 10⁻³⁴ J·s. What happens if momentum triples?",
+    "solution": "Use λ = h/p. The ratio is 2.00 × 10⁻¹⁰ m, or 0.200 nm. Tripling momentum divides wavelength by three, giving about 0.0667 nm.",
+    "pitfall": "Wavelength varies inversely with momentum. Treating the two as directly proportional reverses the trend.",
+    "check": {
+      "q": "Two particles have equal momentum magnitudes, but one has twice the mass of the other. What is the ratio of their de Broglie wavelengths?",
+      "options": [
+        "The heavier particle has half the wavelength",
+        "1 to 1",
+        "The heavier particle has twice the wavelength"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "That result would follow at equal nonrelativistic speeds. Here momentum is held fixed.",
+        "The relation λ = h/p depends on momentum magnitude, which is identical for both particles.",
+        "Mass alone supplies no wavelength multiplier when both particles have the same momentum."
+      ],
+      "kind": "application",
+      "explanation": "The relation λ = h/p depends on momentum magnitude, which is identical for both particles."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "3T8T7u2-aVY",
+      "title": "Photon Energy and the Planck Constant - IB Physics",
+      "channel": "IB Physics - Andy Masley",
+      "why": "Compare changing the frequency of one photon with changing how many photons arrive."
+    },
+    "connections": {
+      "physics-v08-deep-dive-photon-energy": "Multiplying the frequency of one photon by Planck’s constant gives the energy carried by that photon.",
+      "physics-v08-evidence-lab-photon-energy": "Comparing the energy of a group of identical photons with that of one photon checks the linear scaling with photon count.",
+      "physics-v06-photon-energy": "Doubling frequency at fixed photon count doubles the energy of the light in the model.",
+      "physics-photons": "Light of one frequency carries energy in discrete amounts whose size is set by that frequency."
+    },
+    "problem": "Light has frequency 5.0 × 10¹⁴ Hz. Using h = 6.626 × 10⁻³⁴ J·s, compare the energy in one photon and in 1,000 such photons.",
+    "solution": "One photon carries hf = 3.313 × 10⁻¹⁹ J. A thousand carry 3.313 × 10⁻¹⁶ J. Doubling the frequency instead would double the energy of each photon.",
+    "pitfall": "Increasing the number of photons at fixed frequency changes the total energy while each photon retains the same energy.",
+    "check": {
+      "q": "A light pulse contains N photons at frequency f. A second pulse has 2N photons at frequency f/4. How does its total energy compare?",
+      "options": [
+        "Twice the first pulse’s energy",
+        "Half the first pulse’s energy",
+        "A quarter of the first pulse’s energy"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Doubling photon count would double the total only if each photon retained its energy.",
+        "The second energy is 2N × h × f/4 = Nhf/2.",
+        "One photon now has a quarter of its old energy. The new pulse contains twice as many."
+      ],
+      "kind": "application",
+      "explanation": "The second energy is 2N × h × f/4 = Nhf/2."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2BVGig1LXLs",
+      "title": "Time dilation | Special relativity | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Identify the clock present at both events whose time separation is measured."
+    },
+    "connections": {
+      "physics-special-relativity": "The clock present at both events records the proper time, which fixes the starting point for a time dilation calculation."
+    },
+    "problem": "A spacecraft clock ticks twice 6 μs apart in its own frame. The craft moves at 0.8c relative to a laboratory. What time separates those events in the lab frame?",
+    "solution": "Both ticks occur at the same place in the spacecraft frame, so 6 μs is proper time. The Lorentz factor is 1/√(1 − 0.8²) = 5/3. The lab interval is 10 μs.",
+    "pitfall": "Exchanging proper and coordinate time would give the wrong factor. This calculation concerns event times rather than the arrival times of light signals.",
+    "check": {
+      "q": "A laboratory measures 15 μs between two events at the same position aboard a moving craft. The Lorentz factor between frames is 1.5. What interval does the onboard clock measure?",
+      "options": [
+        "15 μs",
+        "22.5 μs",
+        "10 μs"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "The two frames have a Lorentz factor greater than one, so they assign different time intervals here.",
+        "Multiplying again treats the lab time as proper time. The events share a position in the craft frame.",
+        "The onboard clock measures proper time. The lab interval equals 1.5 times that proper interval, so divide 15 by 1.5."
+      ],
+      "kind": "application",
+      "explanation": "The onboard clock measures proper time. The lab interval equals 1.5 times that proper interval, so divide 15 by 1.5."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "j6xElg_RT5U",
+      "title": "Momentum and Impulse | 6.1 General Physics",
+      "channel": "Chad's Prep",
+      "why": "Compare the area of a force pulse to the change it produces in signed momentum."
+    },
+    "connections": {
+      "physics-v08-deep-dive-impulse-momentum-theorem": "A force acting briefly can produce the same impulse as a smaller average force sustained for longer.",
+      "physics-v08-evidence-lab-impulse-momentum-theorem": "The geometric area under a net-force pulse can be compared directly with the measured change in momentum.",
+      "physics-v06-impulse-momentum-theorem": "The area under a force-versus-time graph accounts for every part of a varying force pulse."
+    },
+    "problem": "A 2 kg cart starts at +1 m/s. A positive triangular net-force pulse lasts 0.40 s and peaks at 30 N. What is its final velocity?",
+    "solution": "Impulse is the triangle area ½ × 0.40 × 30 = 6 N·s. Initial momentum is 2 kg·m/s, so final momentum is 8 kg·m/s. Divide by 2 kg for +4 m/s.",
+    "pitfall": "Using the peak force for the whole interval doubles the impulse of a triangular pulse.",
+    "check": {
+      "q": "A 0.20 kg ball moves at +5 m/s and rebounds at −3 m/s. What signed net impulse acts on it?",
+      "options": [
+        "−0.6 N·s",
+        "−0.4 N·s",
+        "−1.6 N·s"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "This is the final momentum. The positive initial momentum must also be subtracted.",
+        "Subtracting speed magnitudes omits the reversal of direction.",
+        "Impulse is m(vf − vi) = 0.20 × (−3 − 5) = −1.6 N·s."
+      ],
+      "kind": "application",
+      "explanation": "Impulse is m(vf − vi) = 0.20 × (−3 − 5) = −1.6 N·s."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "C1XuwHLacao",
+      "title": "Inelastic Collision Physics Problems In One Dimension - Conservation of Momentum",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Mark the system boundary and decide which quantity remains conserved when two objects stick."
+    },
+    "connections": {
+      "physics-v08-deep-dive-momentum-conservation": "An external impulse changes the combined momentum, so the system boundary matters in any collision calculation.",
+      "physics-v08-evidence-lab-momentum-conservation": "Checking momentum both before and after impact tests the assumption of negligible external impulse."
+    },
+    "problem": "A 2 kg cart moving at 3 m/s sticks to a stationary 1 kg cart. External impulse is negligible. Find their shared velocity and the change in kinetic energy.",
+    "solution": "Initial momentum is 6 kg·m/s. Divide by the combined 3 kg to get 2 m/s. Kinetic energy falls from 9 J to 6 J, a 3 J decrease in organized motion.",
+    "pitfall": "Momentum conservation permits conversion of kinetic energy into deformation, thermal energy or sound.",
+    "check": {
+      "q": "A stationary 6 kg assembly separates into a 2 kg piece moving east at 3 m/s and a 4 kg piece. External impulse is negligible. What is the second piece’s velocity?",
+      "options": [
+        "1.5 m/s east",
+        "1.5 m/s west",
+        "3 m/s west"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Both pieces would then carry eastward momentum, requiring a net external impulse.",
+        "Initial momentum was zero. The first piece carries 6 kg·m/s east, so the second needs 6 kg·m/s west. Dividing by 4 kg gives 1.5 m/s.",
+        "Equal opposite velocities would conserve momentum only for equal masses in this separation."
+      ],
+      "kind": "application",
+      "explanation": "Initial momentum was zero. The first piece carries 6 kg·m/s east, so the second needs 6 kg·m/s west. Dividing by 4 kg gives 1.5 m/s."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "PZUZgOUOOIU",
+      "title": "Ch 8: Why is probability equal to amplitude squared? | Maths of Quantum Mechanics",
+      "channel": "Quantum Sense",
+      "why": "Separate probability amplitudes from observed frequencies over many identical preparations."
+    },
+    "connections": {
+      "physics-quantum-measurement": "Measurement probabilities come from squared amplitude magnitudes in the chosen basis and must add to one."
+    },
+    "problem": "A normalized two-outcome state has real amplitudes 0.6 and −0.8 in the measurement basis. How often should the second result occur in 500 independent preparations on average?",
+    "solution": "The probabilities are the squared magnitudes 0.36 and 0.64. They sum to 1. The expected second-outcome count is 500 × 0.64 = 320, with ordinary sampling variation.",
+    "pitfall": "A negative amplitude does not imply negative probability. Its sign can matter for interference in another basis.",
+    "check": {
+      "q": "A normalized state has amplitudes 1/√2 and i/√2 in a chosen measurement basis, where i² = −1. What probability does the second outcome have?",
+      "options": [
+        "1/2",
+        "1/√2",
+        "−1/2"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The magnitude of i is 1. Squaring the magnitude of i/√2 gives 1/2.",
+        "This is the amplitude magnitude. The probability is its square.",
+        "Squaring the complex amplitude directly loses the conjugation needed for a probability."
+      ],
+      "kind": "application",
+      "explanation": "The magnitude of i is 1. Squaring the magnitude of i/√2 gives 1/2."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "TQKELOE9eY4",
+      "title": "What is the Heisenberg Uncertainty Principle? - Chad Orzel",
+      "channel": "TED-Ed",
+      "why": "Listen for how localization and momentum spread relate to the shape of a wave packet."
+    },
+    "connections": {
+      "physics-uncertainty": "A narrower position distribution raises the minimum allowed momentum spread across identically prepared systems."
+    },
+    "problem": "An ensemble has position standard deviation 2.0 × 10⁻¹⁰ m. Use Δx Δp ≥ ℏ/2 and ℏ ≈ 1.055 × 10⁻³⁴ J·s. What lower bound follows for the momentum spread?",
+    "solution": "Divide ℏ by twice Δx to get Δp ≥ 2.64 × 10⁻²⁵ kg·m/s, approximately. Halving the position spread doubles this lower bound.",
+    "pitfall": "The inequality bounds the momentum standard deviation. It does not specify the momentum of any single particle or guarantee equality.",
+    "check": {
+      "q": "A preparation has momentum spread exactly at the lower bound ℏ/(2Δx). If its position spread is reduced to one third, what can be said about the new momentum spread?",
+      "options": [
+        "It must be at least three times the original spread",
+        "It must equal exactly three times the original spread",
+        "It may fall to one third of the original spread"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The lower bound varies inversely with position spread. The initial state saturated it, so the new minimum is three times the original value.",
+        "The new preparation need not saturate the inequality. A larger value is allowed.",
+        "Narrowing both spreads from an initial minimum would violate the position–momentum bound."
+      ],
+      "kind": "application",
+      "explanation": "The lower bound varies inversely with position spread. The initial state saturated it, so the new minimum is three times the original value."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "oGzQflqf1VA",
+      "title": "Conservation of Angular Momentum Introduction and Demonstrations",
+      "channel": "Flipping Physics",
+      "why": "Identify the axis and decide whether an external torque can change angular momentum about it."
+    },
+    "connections": {
+      "physics-v08-deep-dive-angular-momentum": "For rotation about a fixed axis, a reduction in moment of inertia can increase angular speed while preserving angular momentum.",
+      "physics-v08-evidence-lab-angular-momentum": "Comparing the products of inertia and angular speed before and after a rider moves tests the negligible-torque assumption."
+    },
+    "problem": "A rotating platform and rider have moment of inertia 6 kg·m² and angular speed 2 rad/s. The rider moves inward, reducing the total inertia to 4 kg·m². Find the new speed if external torque is negligible.",
+    "solution": "Initial angular momentum about the fixed axis is Iω = 12 kg·m²/s. Keeping that value constant gives ω = 12/4 = 3 rad/s.",
+    "pitfall": "Rotational energy can increase as the rider does work. Assuming both energy and angular momentum stay fixed would overconstrain the motion.",
+    "check": {
+      "q": "A turntable spins at 5 rad/s. Moving weights outward doubles the total moment of inertia about its axis. With negligible external torque, what is its new angular speed?",
+      "options": [
+        "5 rad/s",
+        "10 rad/s",
+        "2.5 rad/s"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "A fixed angular speed would increase angular momentum when the weights move outward.",
+        "Doubling both factors would quadruple the angular momentum without an external torque.",
+        "The product Iω stays fixed. Doubling I therefore halves the angular speed."
+      ],
+      "kind": "application",
+      "explanation": "The product Iω stays fixed. Doubling I therefore halves the angular speed."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "D6mLuwjiAcc",
+      "title": "Introductory Angular Velocity Problem - A Turning Bike Tire",
+      "channel": "Flipping Physics",
+      "why": "Convert a full revolution to radians before comparing rotation with linear motion."
+    },
+    "connections": {
+      "physics-v08-deep-dive-angular-velocity": "A full turn corresponds to 2π radians, so a rate in turns per minute needs both an angle and a time conversion.",
+      "physics-v08-evidence-lab-angular-velocity": "The distance covered by a rim point in one revolution provides a check on a calculated tangential speed."
+    },
+    "problem": "A wheel makes 90 revolutions per minute. Its radius is 0.20 m. Find angular speed and the speed of a point on its rim relative to the axle.",
+    "solution": "The rotation rate is 90/60 = 1.5 turns per second. Multiplying by 2π gives 3π rad/s. The rim speed is rω = 0.6π ≈ 1.88 m/s.",
+    "pitfall": "A point closer to the axle shares the angular speed but travels a shorter arc each second.",
+    "check": {
+      "q": "A wheel spins at 2 revolutions per second. What is the speed of a point 0.50 m from the axle relative to the axle?",
+      "options": [
+        "2π m/s",
+        "1 m/s",
+        "4π m/s"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "One revolution covers a circumference of π m for that point. Two turns each second give 2π m/s.",
+        "Multiplying turns per second by radius misses the factor of 2π radians per turn.",
+        "The angular speed is 4π rad/s. The linear speed also includes the radius of 0.50 m."
+      ],
+      "kind": "application",
+      "explanation": "One revolution covers a circumference of π m for that point. Two turns each second give 2π m/s."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "o1qO6TWzwmU",
+      "title": "Torque | 8.1 General Physics",
+      "channel": "Chad's Prep",
+      "why": "Trace the shortest distance from the pivot to the force’s line of action."
+    },
+    "connections": {
+      "physics-v08-deep-dive-torque": "The lever arm is the perpendicular distance between the pivot and the force’s line of action.",
+      "physics-v08-evidence-lab-torque": "Moving a force’s line of action through the pivot removes its torque about that pivot.",
+      "physics-v06-torque": "Resolving a force into components along and across a lever isolates the component that causes rotation about the pivot."
+    },
+    "problem": "A horizontal lever extends 0.30 m to the right of a pivot. A 40 N force acts at its tip 30° above the lever. Find torque about the pivot.",
+    "solution": "The upward component is 40 sin 30° = 20 N. It produces 0.30 × 20 = 6 N·m counterclockwise. The horizontal component passes through the pivot.",
+    "pitfall": "Using the full 40 N assumes a perpendicular force. The angle here is measured from the lever.",
+    "check": {
+      "q": "A horizontal beam extends 0.40 m left of a pivot. A 15 N force acts downward at its left end. Which torque does it create?",
+      "options": [
+        "6 N·m counterclockwise",
+        "0 N·m",
+        "6 N·m clockwise"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The arm and force are perpendicular, so the magnitude is 0.40 × 15 = 6 N·m. Pushing the left end down turns the beam counterclockwise.",
+        "The line of action is 0.40 m from the pivot, so the lever arm is nonzero.",
+        "The rotation would be clockwise if the same downward force acted on the right side of the pivot."
+      ],
+      "kind": "application",
+      "explanation": "The arm and force are perpendicular, so the magnitude is 0.40 × 15 = 6 N·m. Pushing the left end down turns the beam counterclockwise."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "O7HwhkYt6YU",
+      "title": "The First Law of Thermodynamics: Internal Energy, Heat, and Work",
+      "channel": "Professor Dave Explains",
+      "why": "Write the convention for work before assigning a sign to expansion or compression."
+    },
+    "connections": {
+      "physics-v08-deep-dive-first-law-of-thermodynamics": "An energy ledger for a gas must count heat transfer and mechanical work using a consistent sign convention.",
+      "physics-v08-evidence-lab-first-law-of-thermodynamics": "An adiabatic compression can raise internal energy even though the heat term in the energy balance is zero."
+    },
+    "problem": "A closed gas sample absorbs 120 J as heat and does 45 J of expansion work. Then it is compressed by 20 J of work with no heat exchange. Find the overall internal energy change.",
+    "solution": "Using ΔU = Q − W with W positive for work by the gas, the first step adds 120 − 45 = 75 J. Compression makes W = −20 J, adding 20 J. Total change is +95 J.",
+    "pitfall": "Counting compression as energy leaving the gas reverses the second step’s sign.",
+    "check": {
+      "q": "A closed gas sample releases 30 J of heat while its surroundings perform 50 J of work on it. What is the internal energy change?",
+      "options": [
+        "+80 J",
+        "+20 J",
+        "−80 J"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Heat is leaving the gas, so the two energy transfers have opposite signs.",
+        "Compression supplies 50 J and heat transfer removes 30 J. The net change is +20 J.",
+        "Work done on the gas adds energy. Counting it as a loss reverses the work sign."
+      ],
+      "kind": "application",
+      "explanation": "Compression supplies 50 J and heat transfer removes 30 J. The net change is +20 J."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "hC_NKgHF1MM",
+      "title": "Heat Capacity and Specific Heat | Doc Physics",
+      "channel": "Doc Schuster",
+      "why": "Separate the heat capacity of an entire object from the specific heat of its material."
+    },
+    "connections": {
+      "physics-v08-deep-dive-heat": "The heat needed for a chosen temperature increase scales with both sample mass and specific heat.",
+      "physics-v08-evidence-lab-heat": "Dividing the measured heat input by the temperature rise estimates the heat capacity of the entire sample."
+    },
+    "problem": "A 0.50 kg block absorbs 900 J, warming from 18°C to 22°C. Assume no phase change or losses. Find the specific heat and the block’s heat capacity.",
+    "solution": "The temperature rise is 4 K. The block has heat capacity 900/4 = 225 J/K. Divide by 0.50 kg for a specific heat of 450 J/(kg·K).",
+    "pitfall": "Using the final temperature as ΔT would make the answer depend on the arbitrary zero of the scale.",
+    "check": {
+      "q": "Two blocks of the same material begin at the same temperature. One has twice the mass of the other. Each absorbs 600 J without a phase change. How do the temperature rises compare if specific heat is constant?",
+      "options": [
+        "Both warm by the same amount",
+        "The heavier block warms by half as much",
+        "The heavier block warms twice as much"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The blocks share a specific heat, but their total heat capacities differ.",
+        "From ΔT = Q/(mc), doubling mass with the same Q and c halves the temperature change.",
+        "More mass means more energy is needed for the same temperature rise. Available energy is fixed."
+      ],
+      "kind": "application",
+      "explanation": "From ΔT = Q/(mc), doubling mass with the same Q and c halves the temperature change."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "-7Gl-yKF6Y4",
+      "title": "Thermal energy, temperature, and heat | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Compare what a thermometer measures with what passes between two bodies in thermal contact."
+    },
+    "connections": {
+      "physics-v08-deep-dive-temperature": "Temperature is an intensive property, so the equilibrium reading depends on the thermal capacities of the samples being mixed.",
+      "physics-v08-evidence-lab-temperature": "The predicted equilibrium temperature must fall between the initial temperatures for this isolated mixing model.",
+      "physics-heat-temp": "Heat is energy crossing a boundary because of a temperature difference, while a thermometer measures a state of the sample."
+    },
+    "problem": "Two samples of the same liquid, 1 kg at 60°C and 3 kg at 20°C, are mixed in an insulated container of negligible heat capacity. Assume constant specific heat. Find the final temperature.",
+    "solution": "Set energy lost by the hot liquid equal to energy gained by the cool liquid. Cancel the common specific heat to obtain 1(60 − T) = 3(T − 20), giving T = 30°C.",
+    "pitfall": "An unweighted average gives 40°C and ignores that the cooler sample has three times the heat capacity.",
+    "check": {
+      "q": "A large pot and a small cup contain water at the same temperature. They can exchange heat only with each other. What net transfer occurs because of temperature difference?",
+      "options": [
+        "No net heat transfer",
+        "Heat flows from the larger pot to the cup",
+        "Heat flows from the smaller cup to the pot"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Equal temperatures mean thermal equilibrium for this exchange, regardless of how much water each contains.",
+        "A larger amount of water can store more internal energy. Its size alone does not produce a temperature difference.",
+        "The cup’s smaller heat capacity affects its response to added energy. It does not determine the direction of heat transfer."
+      ],
+      "kind": "application",
+      "explanation": "Equal temperatures mean thermal equilibrium for this exchange, regardless of how much water each contains."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xJf6pHqLzs0",
+      "title": "Entropy intuition | Thermodynamics | Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Distinguish a single microscopic arrangement from the number of arrangements consistent with an observation."
+    },
+    "connections": {
+      "physics-entropy": "Entropy differences for equally accessible microstates depend on a ratio of multiplicities."
+    },
+    "problem": "At equal energy, one macrostate has 8 equally accessible microstates and another has 32. For S = kᵦ ln Ω, what is the entropy difference from the first to the second?",
+    "solution": "Subtract the logarithms to get ΔS = kᵦ ln(32/8) = kᵦ ln 4 ≈ 1.386 kᵦ. The second macrostate has the higher entropy.",
+    "pitfall": "Four times as many accessible microstates produces an additive logarithmic increase in entropy. It does not multiply entropy by four.",
+    "check": {
+      "q": "A system’s accessible microstate count falls from 90 to 30. Using S = kᵦ ln Ω, what is the entropy change of the system?",
+      "options": [
+        "−60kᵦ",
+        "−kᵦ ln 3",
+        "+kᵦ ln 3"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The entropy difference uses the logarithm of the count ratio rather than the difference in counts.",
+        "Subtracting logarithms gives kᵦ ln(30/90) = kᵦ ln(1/3) = −kᵦ ln 3.",
+        "This uses the ratio of initial to final counts, reversing the change."
+      ],
+      "kind": "application",
+      "explanation": "Subtracting logarithms gives kᵦ ln(30/90) = kᵦ ln(1/3) = −kᵦ ln 3."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "zA9PyKEDXY8",
+      "title": "The Ideal Gas Law: pV = nRT - IB Physics",
+      "channel": "IB Physics - Andy Masley",
+      "why": "Record which variables remain constant before simplifying the gas equation."
+    },
+    "connections": {
+      "physics-ideal-gas": "A rigid sealed vessel lets the pressure response to a temperature change be isolated from changes in volume and gas amount."
+    },
+    "problem": "An ideal gas at 300 K and 100 kPa absolute pressure occupies a rigid sealed vessel. What is its pressure at 360 K?",
+    "solution": "Amount and volume are fixed, so P/T = nR/V stays constant. The new pressure is 100 × 360/300 = 120 kPa absolute.",
+    "pitfall": "Temperature ratios require an absolute scale. A ratio formed from Celsius readings would give a different result.",
+    "check": {
+      "q": "An ideal gas occupies 2 L at 150 kPa absolute pressure. It expands to 5 L at constant temperature with no change in amount. What is the final pressure?",
+      "options": [
+        "60 kPa",
+        "150 kPa",
+        "375 kPa"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "At constant amount and temperature PV stays fixed. Divide 150 × 2 by 5 to get 60 kPa.",
+        "Holding temperature constant still allows pressure to fall during expansion.",
+        "Increasing pressure in proportion to volume would increase PV. Here the product stays fixed."
+      ],
+      "kind": "application",
+      "explanation": "At constant amount and temperature PV stays fixed. Divide 150 × 2 by 5 to get 60 kPa."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "OYpmGL6vRZE",
+      "title": "Simple Harmonic Motion - Complete Review of the Mass-Spring System",
+      "channel": "Physics Ninja",
+      "why": "Identify how the restoring acceleration depends on displacement from equilibrium."
+    },
+    "connections": {
+      "physics-v08-deep-dive-simple-harmonic-motion": "For an ideal spring with a fixed mass, the ratio of acceleration to nonzero displacement is a negative constant.",
+      "physics-v08-evidence-lab-simple-harmonic-motion": "Doubling a spring’s displacement doubles the magnitude of its restoring acceleration within the linear regime.",
+      "physics-shm": "A spring’s stiffness-to-mass ratio sets the angular frequency, and the sign of the acceleration points back toward equilibrium."
+    },
+    "problem": "A 0.50 kg mass oscillates on an ideal spring of stiffness 8 N/m. Find its period and acceleration at displacement +0.10 m.",
+    "solution": "The angular frequency is √(k/m) = 4 rad/s, giving period 2π/4 ≈ 1.57 s. The acceleration is −(k/m)x = −1.6 m/s², toward equilibrium.",
+    "pitfall": "The angular frequency in rad/s differs from cycles per second by a factor of 2π.",
+    "check": {
+      "q": "A mass on an ideal spring is replaced by one four times as heavy. The spring stiffness stays fixed. How does the oscillation period change?",
+      "options": [
+        "It halves",
+        "It doubles",
+        "It quadruples"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The frequency halves. Since the period is the reciprocal of frequency, it doubles.",
+        "The period is proportional to √(m/k). A factor of four in mass gives a factor of two in period.",
+        "The mass enters through a square root, so the period scales more slowly than mass."
+      ],
+      "kind": "application",
+      "explanation": "The period is proportional to √(m/k). A factor of four in mass gives a factor of two in period."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "qVP4iCt-FLg",
+      "title": "Wave Speed Equation - GCSE Physics",
+      "channel": "Physics Online",
+      "why": "Look for the distance a wave pattern advances during one full cycle."
+    },
+    "connections": {
+      "physics-v08-deep-dive-wave-speed-frequency-wavelength": "Wave speed converts a cycle rate into the spatial distance separating identical phases of successive cycles.",
+      "physics-waves": "At a fixed wave speed, increasing the frequency decreases the distance between adjacent crests.",
+      "lab-wave-sound": "Changing the oscillator’s frequency alters pitch, while changing amplitude alone leaves the cycle rate unchanged.",
+      "physics-v06-traveling-wave-speed": "One wavelength passes a fixed point during each period of a periodic traveling wave."
+    },
+    "problem": "A traveling wave has frequency 5 Hz and wavelength 0.80 m. What is its speed? What wavelength results at 8 Hz if the medium maintains that speed?",
+    "solution": "The pattern travels 0.80 m per cycle for 5 cycles each second, giving 4 m/s. At 8 Hz the wavelength is 4/8 = 0.50 m.",
+    "pitfall": "Frequency alone does not set wave speed. In this fixed-speed model, changing the frequency changes the wavelength.",
+    "check": {
+      "q": "A wave enters a medium where its speed changes from 12 m/s to 8 m/s. Its frequency remains 4 Hz. What is the new wavelength?",
+      "options": [
+        "2 m",
+        "3 m",
+        "0.5 m"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Divide the new speed by frequency to obtain 8 m/s ÷ 4 Hz = 2 m.",
+        "This uses the speed in the first medium. The new medium carries each cycle a shorter distance.",
+        "Dividing frequency by speed yields cycles per meter, the reciprocal of wavelength."
+      ],
+      "kind": "application",
+      "explanation": "Divide the new speed by frequency to obtain 8 m/s ÷ 4 Hz = 2 m."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "8kcvyoHsXrw",
+      "title": "12. Maxwell's Equation, Electromagnetic Waves",
+      "channel": "MIT OpenCourseWare",
+      "why": "Identify the directions of both fields and of propagation for a plane wave."
+    },
+    "connections": {
+      "physics-em-waves": "The electric and magnetic fields of a plane electromagnetic wave in vacuum oscillate along mutually perpendicular directions."
+    },
+    "problem": "A plane electromagnetic wave travels through vacuum at 3.00 × 10⁸ m/s and has frequency 100 MHz. Its electric field oscillates vertically. Find the wavelength and describe the magnetic field’s orientation.",
+    "solution": "The frequency is 1.00 × 10⁸ Hz. Dividing speed by frequency gives 3.00 m. The magnetic field oscillates perpendicular to both the electric field and the direction of travel.",
+    "pitfall": "The oscillating fields are transverse. Treating either field as parallel to propagation gives the wrong geometry for a plane wave in vacuum.",
+    "check": {
+      "q": "An electromagnetic plane wave in vacuum travels east. At one instant its electric field points north. Use east, north and up as right-handed axes. Which way must its magnetic field point for E × B to point along the direction of travel?",
+      "options": [
+        "East",
+        "Up",
+        "Down"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The magnetic field of this wave must be transverse. An eastward field would lie along the propagation direction.",
+        "North crossed with up points east, and both fields are perpendicular to propagation.",
+        "North crossed with down points west, reversing the stated propagation direction."
+      ],
+      "kind": "application",
+      "explanation": "North crossed with up points east, and both fields are perpendicular to propagation."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "WiTQxNaKAYA",
+      "title": "How To Solve Doppler Effect Physics Problems",
+      "channel": "The Organic Chemistry Tutor",
+      "why": "Draw successive wavefronts in front of a moving source and compare their spacing with the spacing behind it."
+    },
+    "connections": {
+      "physics-v08-evidence-lab-doppler-effect": "An observed frequency above the emitted frequency is a useful sign check for a source approaching a stationary listener.",
+      "physics-doppler": "A source moving toward a listener travels closer between successive emissions, reducing the forward wavefront spacing."
+    },
+    "problem": "A 400 Hz sound source moves directly toward a stationary observer at 20 m/s. Sound travels at 340 m/s in still air. What frequency is heard?",
+    "solution": "Each period the source advances toward the observer, reducing the forward wavelength to (340 − 20)/400 = 0.80 m. The observed frequency is 340/0.80 = 425 Hz.",
+    "pitfall": "Using a plus sign in the source-speed denominator describes recession. Approaching wavefronts here are closer together.",
+    "check": {
+      "q": "A 600 Hz source moves directly away from a stationary listener at 34 m/s. Sound travels at 340 m/s in still air. What frequency does the listener hear, approximately?",
+      "options": [
+        "667 Hz",
+        "600 Hz",
+        "545 Hz"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Subtracting the source speed models an approaching source, which raises pitch.",
+        "The source still emits 600 cycles per second, but successive crests travel farther to reach the listener.",
+        "Recession increases wavefront spacing. The observed frequency is 600 × 340/(340 + 34) ≈ 545 Hz."
+      ],
+      "kind": "application",
+      "explanation": "Recession increases wavefront spacing. The observed frequency is 600 × 340/(340 + 34) ≈ 545 Hz."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ubFGdZM1ziM",
+      "title": "Resonance | AP Physics | Khan Academy",
+      "channel": "Khan Academy",
+      "why": "Compare a system’s natural frequency with the frequency of the external drive."
+    },
+    "connections": {
+      "physics-resonance": "A lightly damped system responds most strongly when the drive frequency is near its natural frequency."
+    },
+    "problem": "A lightly damped oscillator has a natural period of 0.50 s. Equal-amplitude periodic forces can drive it at 1, 2 or 5 Hz. Which should produce the largest steady displacement amplitude?",
+    "solution": "The natural frequency is 1/0.50 = 2 Hz. With light damping the response peaks close to that frequency, so 2 Hz is the best of these choices. Damping limits the amplitude.",
+    "pitfall": "A faster drive need not give a larger response. The timing of the drive relative to the oscillator matters.",
+    "check": {
+      "q": "An oscillator’s measured amplitude under the same periodic force is 2 mm at 3 Hz, 9 mm at 4 Hz, and 3 mm at 5 Hz. Which next test best locates its resonance peak?",
+      "options": [
+        "Sweep in smaller frequency steps around 4 Hz at the same force amplitude",
+        "Double the force only at 4 Hz and compare again",
+        "Declare the peak exactly 4 Hz without more measurements"
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The strongest sampled response is at 4 Hz. Finer spacing nearby helps locate the actual peak while controlling drive strength.",
+        "Changing force at just one frequency confounds the frequency response with drive strength.",
+        "The largest of three samples does not determine the precise location of a maximum between samples."
+      ],
+      "kind": "application",
+      "explanation": "The strongest sampled response is at 4 Hz. Finer spacing nearby helps locate the actual peak while controlling drive strength."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "2L8lguTskI0",
+      "title": "Superposition of Waves | Constructive and Destructive Interference | Physics | optics | Class 12",
+      "channel": "Gautam Varde",
+      "why": "Check whether the plotted quantity is a signed displacement or a wave intensity."
+    },
+    "connections": {
+      "physics-v06-wave-superposition": "Opposite signed displacements can partially cancel at a point even while both pulses continue traveling."
+    },
+    "problem": "Two pulses on an ideal linear string overlap at one point. One would displace the string +4 cm and the other −3 cm. What is the displacement there, and what happens after the pulses separate?",
+    "solution": "Add the signed displacements to obtain +1 cm at that instant. In the ideal linear model each pulse continues through the other and recovers its separate profile afterward.",
+    "pitfall": "Adding magnitudes gives 7 cm and loses destructive interference. Temporary cancellation also does not destroy the individual pulses.",
+    "check": {
+      "q": "Two pulses on a linear string give displacements +6 mm and −6 mm at one point. What follows about the string at that instant?",
+      "options": [
+        "Both pulses have permanently vanished",
+        "Its displacement there is zero, and the pulses can continue traveling",
+        "Its displacement there is 12 mm"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Cancellation at one location and instant does not erase the separate traveling solutions.",
+        "Signed displacements add to zero at the point. The linear waves can still carry energy and travel onward.",
+        "Adding absolute magnitudes loses the opposing signs that produce cancellation."
+      ],
+      "kind": "application",
+      "explanation": "Signed displacements add to zero at the point. The linear waves can still carry energy and travel onward."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "VQh6j0SfIU4",
+      "title": "Noisy Real Hardware - Noise in Quantum Computers - Part 1",
+      "channel": "Qiskit",
+      "why": "Compare a circuit’s ideal prediction with what the device actually measures."
+    },
+    "connections": {
+      "advanced-nisq": "On a noisy device, deeper implementations can accumulate more error even when they represent the same ideal operation."
+    },
+    "problem": "An ideal circuit always returns 0. A noisy processor returns 0 on 918 of 1,000 runs. What fraction of results disagree with the ideal prediction, and can you assign all of them to faulty gates?",
+    "solution": "The processor returned 1 on 1,000 − 918 = 82 runs, a disagreement rate of 8.2%. State preparation, gate operations and readout can all contribute. The final counts alone cannot separate their effects.",
+    "pitfall": "More runs can improve the precision of an estimate while leaving a systematic hardware error in place.",
+    "check": {
+      "q": "Two circuits have the same ideal output. A team suspects extra gate layers make one circuit less reliable. Which comparison best tests that idea?",
+      "options": [
+        "Run the deeper circuit only on an ideal simulator.",
+        "Compare gate counts without taking measurements.",
+        "Alternate runs on the same qubits and compare each circuit’s error rate."
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "An ideal simulator omits the device noise under investigation.",
+        "Gate counts describe the circuits but cannot establish how frequently either one fails.",
+        "Interleaving measurements on the same qubits reduces differences from device choice and drift. Comparing against the ideal output then tests the prediction."
+      ],
+      "kind": "application",
+      "explanation": "Interleaving measurements on the same qubits reduces differences from device choice and drift. Comparing against the ideal output then tests the prediction."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "_nZPhf9HNgg",
+      "title": "Parallel C++: OpenMP nowait Clause",
+      "channel": "Nick",
+      "why": "Identify the wait that disappears at the end of an OpenMP worksharing loop."
+    },
+    "connections": {
+      "advanced-v07-openmp-nowait-clause": "A nowait clause removes an implicit wait, so verify that the following work can proceed independently."
+    },
+    "problem": "In an OpenMP parallel region, two threads finish their shares of a loop at 4 ms and 9 ms. Each then spends 3 ms updating its own private counters. A final barrier remains. How does adding nowait to the loop change the earliest finish time, ignoring overhead?",
+    "solution": "With the loop barrier, both threads start their counter updates at 9 ms and finish at 12 ms. With nowait, the first finishes at 7 ms and the second at 12 ms. The final barrier still releases at 12 ms.",
+    "pitfall": "Eliminating a wait helps elapsed time only if the work that finishes last can complete sooner.",
+    "check": {
+      "q": "An OpenMP loop fills a shared array. Immediately afterward one thread must read the whole array. There is no other synchronization. What ensures that all entries are ready?",
+      "options": [
+        "Keep the implicit barrier at the end of the loop.",
+        "Add nowait and let the first thread start reading.",
+        "Use a static schedule and omit the loop barrier."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "The barrier makes every thread finish its share of the writes before any thread proceeds to the read.",
+        "A thread that finishes early could read entries that another thread has yet to fill.",
+        "Static scheduling fixes the assignment of iterations but leaves completion times free to vary."
+      ],
+      "kind": "application",
+      "explanation": "The barrier makes every thread finish its share of the writes before any thread proceeds to the read."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "ufp4tWvzpOk",
+      "title": "NIST Digital Identity Guidelines: Authentication and Lifecycle Management Explained | Uplatz",
+      "channel": "Uplatz",
+      "why": "Follow one authenticator from registration through replacement and retirement."
+    },
+    "connections": {
+      "cyber-v08-deep-dive-authenticator-lifecycle": "Replacing a lost authenticator requires retiring its old binding as well as registering a replacement.",
+      "cyber-v08-evidence-lab-authenticator-lifecycle": "A completed retirement record helps verify that a replaced authenticator no longer remains active."
+    },
+    "problem": "An employee reports a lost security key. Their account also has an approved backup key. What should support do about the missing key, and how can it verify the final account state after an approved replacement?",
+    "solution": "Promptly invalidate the lost key’s binding. After the employee passes the required identity checks, register the replacement and verify its use. Confirm the replacement and backup are active and the lost key is retired.",
+    "pitfall": "Registering a replacement can leave the original credential active unless its binding is explicitly retired.",
+    "check": {
+      "q": "A reviewer must confirm that a retired authenticator can no longer be used on a particular account. Which record is the strongest evidence?",
+      "options": [
+        "A shipment receipt for the new device",
+        "A successful sign-in using the new authenticator",
+        "An account record showing the old binding was revoked, with its identifier and time"
+      ],
+      "answer": 2,
+      "optionExplanations": [
+        "Delivery confirms that equipment changed hands but says nothing about account permissions.",
+        "Successful use confirms the new binding works. Several authenticators can be active at once.",
+        "The revocation record identifies the exact account binding that ceased to be valid and when the action occurred."
+      ],
+      "kind": "application",
+      "explanation": "The revocation record identifies the exact account binding that ceased to be valid and when the action occurred."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "xgt6ynwDkug",
+      "title": "Linux LVM Part 3 - Snapshots",
+      "channel": "John Hodson",
+      "why": "Trace which version of a data block the snapshot must keep after a write."
+    },
+    "connections": {
+      "cloud-v05-logical-volume-management-snapshots": "Snapshot space demand depends on how much original data is overwritten while the snapshot exists."
+    },
+    "problem": "A classic LVM snapshot uses 64 KiB chunks. After the snapshot is taken, a job overwrites 12 distinct chunks and then rewrites three of those same chunks. Ignoring metadata, how much space holds the preserved originals?",
+    "solution": "The first change to each distinct chunk preserves its original contents. Later changes to those same chunks need no further original copies. The snapshot stores 12 × 64 KiB = 768 KiB.",
+    "pitfall": "Counting all 15 writes would overstate space use because this snapshot preserves a single earlier state.",
+    "check": {
+      "q": "A classic LVM snapshot has 8 GiB of space left for original data. A job changes 2 GiB of previously untouched chunks per hour at a steady rate. Ignoring metadata, when will the remaining space run out?",
+      "options": [
+        "After 2 hours",
+        "After 4 hours",
+        "After 8 hours"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "Two hours consume 4 GiB, leaving half of the available space.",
+        "At 2 GiB per hour, 8 GiB lasts 8 ÷ 2 = 4 hours. Plan to intervene earlier.",
+        "Eight hours would require 16 GiB of space for preserved chunks."
+      ],
+      "kind": "application",
+      "explanation": "At 2 GiB per hour, 8 GiB lasts 8 ÷ 2 = 4 hours. Plan to intervene earlier."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "QIijsmNbfRk",
+      "title": "ITS 122 - 8.7 - OWASP and Input Validation",
+      "channel": "John Johnson",
+      "why": "Separate the rules for an input’s format from the rules for its allowed values."
+    },
+    "connections": {
+      "cyber-input-validation": "Validate a file reference against its intended format before asking the provider to locate the file."
+    },
+    "problem": "A file service accepts references consisting of two uppercase English letters, a hyphen and a three-digit number from 001 through 250. Which of AB-018, ab-018 and AB-251 passes validation?",
+    "solution": "AB-018 matches the pattern and 18 is in range. The lowercase letters in ab-018 fail the format rule. AB-251 has the right shape, but its number exceeds 250.",
+    "pitfall": "A pattern that checks only the number of digits will accept values outside the service’s permitted range.",
+    "check": {
+      "q": "A booking service requires valid calendar dates in YYYY-MM-DD format and an end date after the start. Both dates pass the format and calendar checks. Which additional check enforces the remaining rule?",
+      "options": [
+        "Compare the parsed end date with the parsed start date.",
+        "Confirm each date contains ten characters.",
+        "Allow only digits and hyphens in both fields."
+      ],
+      "answer": 0,
+      "optionExplanations": [
+        "Requiring the end date to be later checks the relationship between two individually valid inputs.",
+        "The length can be correct even if the booking ends before it starts.",
+        "Allowed characters establish part of the format but leave the dates’ order unchecked."
+      ],
+      "kind": "application",
+      "explanation": "Requiring the end date to be later checks the relationship between two individually valid inputs."
+    }
+  },
+  {
+    "video": {
+      "youtubeId": "zRGDdHqduaQ",
+      "title": "[POPL'22] Extending Intel-x86 Consistency and Persistency: Formalising the Semantics of In",
+      "channel": "ACM SIGPLAN",
+      "why": "Listen for how the memory type changes when stores can reach memory. Apply that distinction to a buffer that merges adjacent writes."
+    },
+    "connections": {
+      "advanced-v05-write-combining": "Combining adjacent stores can reduce transactions when the memory type and hardware support write combining."
+    },
+    "problem": "A device accepts writes to aligned 64-byte blocks. In a simplified write-combining model, four consecutive 16-byte stores fill one aligned block before the buffer drains. How many transfers reach the device compared with sending each store separately?",
+    "solution": "The stores cover 4 × 16 = 64 bytes in the same block, so this buffer can send one full transfer. Sending each store separately takes four transfers. Both carry 64 bytes of payload.",
+    "pitfall": "Adjacent addresses alone do not guarantee one transfer. An alignment boundary or an early buffer drain can split the writes.",
+    "check": {
+      "q": "A buffer can merge writes only within one aligned 64-byte block. Four consecutive 16-byte stores begin at byte offsets 32, 48, 64 and 80. What is the minimum number of transfers if each touched block can be sent once?",
+      "options": [
+        "One transfer",
+        "Two transfers",
+        "Four transfers"
+      ],
+      "answer": 1,
+      "optionExplanations": [
+        "The 64 bytes of data straddle a block boundary, so they cannot share a single transfer.",
+        "The first two stores fill bytes 32–63 and the next two fill bytes 64–95. Each block needs one transfer.",
+        "Sending the stores separately is possible, but each pair lies in one block and can be combined."
+      ],
+      "kind": "application",
+      "explanation": "The first two stores fill bytes 32–63 and the next two fill bytes 64–95. Each block needs one transfer."
+    }
+  }
+];

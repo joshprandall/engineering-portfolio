@@ -189,7 +189,15 @@
     return norm(q).split(/\s+/).filter(Boolean).map(token=>[token,...(SEARCH_ALIASES[token]||[]).map(norm)]);
   }
   const searchCache=new Map();
-  function searchText(l){if(!searchCache.has(l.id))searchCache.set(l.id,norm([l.title,l.summary,l.explanation,l.why,l.example,l.takeaway,l.category,l.kind,l.difficulty,domainMap.get(l.domain)?.name,...l.tags].join(' ')));return searchCache.get(l.id)}
+  function searchText(l){
+    if(!searchCache.has(l.id)){
+      const v=window.LearnPractice?.topicVideo(l);
+      searchCache.set(l.id,norm([l.title,l.summary,l.explanation,l.why,l.example,l.takeaway,
+        l.category,l.kind,l.difficulty,domainMap.get(l.domain)?.name,...l.tags,
+        v?.title,v?.channel,window.LearnPractice?.application(l)?.focus].join(' ')));
+    }
+    return searchCache.get(l.id);
+  }
   function textMatchesQuery(text,q){
     const hay=norm(text), groups=queryGroups(q);
     return !groups.length || groups.every(group=>group.some(term=>hay.includes(term)));
@@ -216,14 +224,26 @@
       if (lens==='source') return !l.verification?.parentLessonId;
       if (lens==='labs') return window.LearnPractice?.hasLab(l);
       if (lens==='models') return !l.verification?.parentLessonId && window.LearnPractice?.model(l);
-      if (lens==='cases') return window.LearnPractice?.caseRecord(l)===l;
+      if (lens==='cases') return window.LearnPractice?.caseRecord(l)===l ||
+        (!l.verification?.parentLessonId && window.LearnPractice?.application(l));
       if (lens==='due') return Boolean(reviewPlan[l.id]?.date && reviewPlan[l.id].date<=today);
       if (lens==='activity') return !!l.verification?.parentLessonId;
       if (lens==='guided') return window.LearnPractice?.guided(l);
       if (lens==='video') return window.LearnPractice?.focused(l);
       return true;
     };
-    return D.lessons.filter(include).map(l=>({l,score:lessonScore(l,q)})).filter(x => x.score>0 && (dom==='all'||x.l.domain===dom) && (lvl==='all'||x.l.difficulty===lvl) && (typ==='all'||x.l.kind===typ) && (!onlySaved||saved.has(x.l.id))).sort((a,b)=>q?b.score-a.score:0).map(x=>x.l);
+    const matches=D.lessons.filter(include).map(l=>({l,score:lessonScore(l,q)})).filter(x => x.score>0 && (dom==='all'||x.l.domain===dom) && (lvl==='all'||x.l.difficulty===lvl) && (typ==='all'||x.l.kind===typ) && (!onlySaved||saved.has(x.l.id))).sort((a,b)=>b.score-a.score);
+    if (lens!=='video') return matches.map(x=>x.l);
+    // Filter first so saved activities and subject-specific matches stay visible.
+    const distinct=new Map();
+    for (const {l,score} of matches) {
+      const id=window.LearnPractice.topicVideo(l).youtubeId;
+      const prev=distinct.get(id);
+      if (!prev || (score===prev.score && prev.l.verification?.parentLessonId && !l.verification?.parentLessonId)) {
+        distinct.set(id,{l,score});
+      }
+    }
+    return Array.from(distinct.values(),x=>x.l);
   }
   function standaloneExperienceURL(l,view='lab'){
     const u=new URL('lesson.html',location.href);
@@ -234,8 +254,14 @@
   function lessonCard(l){
     const d=domainMap.get(l.domain), isSaved=saved.has(l.id), isDone=completed.has(l.id), lens=$('#record-filter')?.value;
     const practice=lens==='cases'||lens==='due';
+    const video=lens==='video' && window.LearnPractice?.topicVideo(l);
     const pop=isInteractiveExperience(l) && !practice && !['guided','source','video','labs','models'].includes(lens);
     const entry=practice?'practice':lens==='video'?'video':['labs','models'].includes(lens)?'lab':'overview';
+    if (video) return `<article class="lesson-card topic-card" tabindex="0" role="link" data-lesson="${esc(l.id)}" data-entry="video" data-popout="0" aria-label="Watch ${esc(video.title)} in ${esc(l.title)}">
+      <div class="topline"><span class="kind">▶ Video</span><span>${esc(d.name)}</span></div>
+      <h3>${esc(video.title)}</h3><p>${esc(video.channel)}</p>
+      <div class="bottomline"><span>Watch in ${esc(l.title)} →</span><button class="save-mini${isSaved?' saved':''}" type="button" data-save="${esc(l.id)}" aria-label="${isSaved?'Remove from saved':'Save lesson'}">${isSaved?'♥':'♡'}</button></div>
+    </article>`;
     return `<article class="lesson-card${isDone?' completed':''}${pop?' standalone-tile':''}" tabindex="0" role="link" data-lesson="${esc(l.id)}" data-entry="${entry}" data-popout="${pop?'1':'0'}" aria-label="${pop?'Open interactive experience in a new tab: ':'Open '}${esc(l.title)}">
       <div class="topline"><span class="kind">${esc(l.kind)}</span><span>·</span><span>${esc(d.name)}</span><span class="verified-mini" title="Evidence links are available inside this lesson">${l.editorialReview?.status==='reviewed'?'Reviewed lesson':window.LearnPractice?.study(l)?'Worked lesson':l.verification?.parentLessonId?'Derived practice':'Sources listed'}</span></div>
       <h3>${esc(l.title)}</h3><p>${esc(l.summary)}</p>
@@ -244,12 +270,15 @@
   }
   function renderLessons(){
     if(!['browse'].includes(libraryPage))return;
+    const videoMode=$('#record-filter')?.value==='video', search=$('#knowledge-search');
+    search.dataset.defaultPlaceholder ??= search.placeholder;
+    search.placeholder=videoMode?'Search a topic, video title or channel…':search.dataset.defaultPlaceholder;
     const all=getFiltered(); const visible=all.slice(0,displayLimit);
     const empty=$('#record-filter')?.value==='due'
       ? '<h3>No reviews due for these filters</h3><p>Choose a review date in Practice or answer a quiz to start scheduling reviews on this device.</p>'
       : '<h3>No published lesson matches yet.</h3><p>Try a broader search or reset the filters.</p>';
     $('#lesson-grid').innerHTML=visible.map(lessonCard).join('') || '<div class="lesson-card">'+empty+'</div>';
-    $('#result-count').textContent=`${all.length} learning object${all.length===1?'':'s'}`;
+    $('#result-count').textContent=`${all.length} ${videoMode?'video':'learning object'}${all.length===1?'':'s'}`;
     const dom=$('#domain-filter').value;
     $('#active-context').textContent=dom==='all'?'All knowledge':domainMap.get(dom).name;
     $('#load-more').hidden=displayLimit>=all.length;
@@ -257,7 +286,7 @@
   }
   function renderSearchExtras(){
     const q=$('#knowledge-search').value.trim(), box=$('#search-extras');
-    if(!box||!q){if(box)box.hidden=true;return}
+    if(!box||!q||$('#record-filter')?.value==='video'){if(box)box.hidden=true;return}
     const glossary=(D.glossary||[]).filter(g=>textMatchesQuery(`${g.term} ${g.definition}`,q)).slice(0,5);
     const roadmap=[]; D.domains.forEach(d=>(D.atlas[d.id]||[]).forEach(topic=>{if(textMatchesQuery(`${topic} ${d.name}`,q))roadmap.push({topic,domain:d.id})}));
     const atlasMatches=roadmap.slice(0,5);
@@ -451,12 +480,23 @@
     const prereq=(l.prereq||[]).map(id=>lessonMap.get(id)).filter(Boolean);
     return `<div class="research-bridge"><div class="research-bridge-head"><p class="eyebrow">RESEARCH BRIDGE / EVIDENCE-FIRST STUDY</p><h3>Move from knowing the claim to interrogating it.</h3><p>This mode uses the lesson as a launch point for graduate-style reading habits. It does not label the lesson itself as graduate or doctoral-level unless that depth has been explicitly authored and reviewed.</p></div><div class="research-grid"><article><span>01</span><strong>Assumptions</strong><p>List the assumptions that must hold for the verified claim to remain true. Separate model assumptions from empirical observations.</p></article><article><span>02</span><strong>Primary evidence</strong><p>${refs.length?`Inspect ${refs.length} cited source${refs.length===1?'':'s'} and identify which one most directly supports the claim.`:'Use the Evidence view to identify an authoritative source before extending the claim.'}</p></article><article><span>03</span><strong>Boundary / falsification</strong><p>Describe a condition, counterexample, measurement, or version change that would limit the claim or require a narrower statement.</p></article><article><span>04</span><strong>Reproduce</strong><p>Recreate the worked example, calculation, configuration, or experiment independently. Record inputs, assumptions, and expected output before checking the answer.</p></article><article><span>05</span><strong>Prerequisites</strong><p>${prereq.length?`Required bridge concepts: ${prereq.slice(0,4).map(x=>esc(x.title)).join(' · ')}.`:'No formal prerequisite is encoded; identify any mathematics, systems, or domain knowledge you still need.'}</p></article><article><span>06</span><strong>Research question</strong><p>Write one extension worth investigating: a different scale, environment, assumption, dataset, architecture, error model, or competing explanation.</p></article></div><div class="research-actions"><button class="button primary" type="button" data-jump-view="evidence">Open primary evidence →</button><button class="button" type="button" data-jump-view="lab">Reproduce / test →</button></div></div>`;
   }
+  function applicationExampleHTML(app){
+    return `<div class="application-example">
+      <strong>Problem</strong>${paras(app.problem)}
+      <strong>Solution</strong>${paras(app.solution)}
+      ${app.alternate?`<details class="lp-key"><summary>Another example</summary>${paras(app.alternate)}</details>`:''}
+    </div>`;
+  }
   function explainHTML(l,g){
+    const app=!l.verification?.parentLessonId && window.LearnPractice?.application(l);
+    const sample=app && applicationExampleHTML(app);
+    const focus=app ? section('why','What to notice',paras(app.focus)+(app.context?paras(app.context):'')) : '';
+    const reasoning=app && !window.LearnPractice.hasLab(l) ? '' : reasoningHTML(g);
     const misconception=l.misconception?`<div class="misconception"><p>${esc(l.misconception)}</p></div>`:`<div class="misconception"><p>Ask what the verified claim does <em>not</em> establish. Avoid turning an example or analogy into a universal rule.</p></div>`;
-    if(learnerMode==='starter')return `${section('big-idea','Start with the big idea',`<div class="starter-card"><p>${esc(g.starter?.plainStart||l.takeaway)}</p></div>`)}${section('analogy','Build a mental picture',`<div class="analogy-card"><strong>Analogy — not literal</strong><p>${esc(g.analogy)}</p></div>`)}${section('concept','Now learn the real concept',paras(l.explanation))}${section('words','Words to know',vocabularyHTML(g))}${section('example','Try the example',`<div class="callout"><strong>Practice situation</strong><p>${esc(l.example)}</p><p class="muted">${esc(g.starter?.tryThis||'Predict first, then compare.')}</p></div>`)}${section('misconception','What can fool you',misconception)}${section('teach-simple','Say it back',`<div class="teach-prompt"><p>Explain this to someone younger than you without losing the verified idea:</p><strong>${esc(g.verifiedBoundary)}</strong></div>`)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="visual">See the Visual →</button></div>`;
-    if(learnerMode==='technical')return `${section('claim','Claim and evidence boundary',`<div class="claim-focus"><span>✓</span><p>${esc(g.verifiedBoundary)}</p></div>`)}${section('concept','Mechanism / reasoning',paras(l.explanation))}${section('reasoning','Reason through it',reasoningHTML(g))}${section('scope','Technical scope & cautions',`<div class="technical-scope"><p><strong>Evidence boundary.</strong> ${esc(g.technical?.scope)}</p><p><strong>Version check.</strong> ${esc(g.technical?.versionCaution)}</p></div>`)}${section('connections','Prerequisites & connections',connectionsHTML(l,g))}${section('example','Worked application',`<p>${esc(l.example)}</p>`)}${section('misconception','Failure mode in reasoning',misconception)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="visual">Inspect the Visual →</button></div>`;
-    if(learnerMode==='research')return `${section('claim','Claim and evidence boundary',`<div class="claim-focus"><span>✓</span><p>${esc(g.verifiedBoundary)}</p></div>`)}${section('research-bridge','Research bridge',researchBridgeHTML(l,g))}${section('concept','Mechanism / reasoning',paras(l.explanation))}${section('scope','Scope, assumptions & cautions',`<div class="technical-scope"><p><strong>Evidence boundary.</strong> ${esc(g.technical?.scope)}</p><p><strong>Version check.</strong> ${esc(g.technical?.versionCaution)}</p></div>`)}${section('connections','Prerequisite graph',connectionsHTML(l,g))}${section('reasoning','Reason through it',reasoningHTML(g))}<div class="overview-next"><button class="button primary" type="button" data-jump-view="evidence">Read the Evidence →</button></div>`;
-    return `${section('concept','The concept',paras(l.explanation))}${section('why','Why it matters',`<div class="callout"><strong>Why this matters</strong><p>${esc(l.why)}</p></div>`)}${section('reasoning','Work through the reasoning',reasoningHTML(g))}${section('words','Vocabulary',vocabularyHTML(g))}${section('example','Worked example',`<p>${esc(l.example)}</p>`)}${section('misconception','Common misconception / evidence boundary',misconception)}${section('connections','Build connections',connectionsHTML(l,g))}<div class="overview-next"><button class="button primary" type="button" data-jump-view="visual">Continue to Visual →</button></div>`;
+    if(learnerMode==='starter')return `${section('big-idea','Start with the big idea',`<div class="starter-card"><p>${esc(g.starter?.plainStart||l.takeaway)}</p></div>`)}${section('analogy','Build a mental picture',`<div class="analogy-card"><strong>Analogy — not literal</strong><p>${esc(g.analogy)}</p></div>`)}${section('concept','Now learn the real concept',paras(l.explanation))}${section('words','Words to know',vocabularyHTML(g))}${focus}${section('example','Try the example',sample || `<div class="callout"><strong>Practice situation</strong><p>${esc(l.example)}</p><p class="muted">${esc(g.starter?.tryThis||'Predict first, then compare.')}</p></div>`)}${section('misconception','What can fool you',misconception)}${section('teach-simple','Say it back',`<div class="teach-prompt"><p>Explain this to someone younger than you without losing the verified idea:</p><strong>${esc(g.verifiedBoundary)}</strong></div>`)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="visual">See the Visual →</button></div>`;
+    if(learnerMode==='technical')return `${section('claim','Claim and evidence boundary',`<div class="claim-focus"><span>✓</span><p>${esc(g.verifiedBoundary)}</p></div>`)}${section('concept','Mechanism / reasoning',paras(l.explanation))}${focus}${reasoning?section('reasoning','Reason through it',reasoning):''}${section('scope','Technical scope & cautions',`<div class="technical-scope"><p><strong>Evidence boundary.</strong> ${esc(g.technical?.scope)}</p><p><strong>Version check.</strong> ${esc(g.technical?.versionCaution)}</p></div>`)}${section('connections','Prerequisites & connections',connectionsHTML(l,g))}${section('example','Worked application',sample || paras(l.example))}${section('misconception','Failure mode in reasoning',misconception)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="visual">Inspect the Visual →</button></div>`;
+    if(learnerMode==='research')return `${section('claim','Claim and evidence boundary',`<div class="claim-focus"><span>✓</span><p>${esc(g.verifiedBoundary)}</p></div>`)}${section('research-bridge','Research bridge',researchBridgeHTML(l,g))}${section('concept','Mechanism / reasoning',paras(l.explanation))}${section('scope','Scope, assumptions & cautions',`<div class="technical-scope"><p><strong>Evidence boundary.</strong> ${esc(g.technical?.scope)}</p><p><strong>Version check.</strong> ${esc(g.technical?.versionCaution)}</p></div>`)}${section('connections','Prerequisite graph',connectionsHTML(l,g))}${focus}${reasoning?section('reasoning','Reason through it',reasoning):''}${sample?section('example','Worked application',sample):''}<div class="overview-next"><button class="button primary" type="button" data-jump-view="evidence">Read the Evidence →</button></div>`;
+    return `${section('concept','The concept',paras(l.explanation))}${focus || section('why','Why it matters',`<div class="callout"><strong>Why this matters</strong><p>${esc(l.why)}</p></div>`)}${reasoning?section('reasoning','Work through the reasoning',reasoning):''}${section('words','Vocabulary',vocabularyHTML(g))}${section('example','Worked example',sample || paras(l.example))}${section('misconception','Common misconception / evidence boundary',misconception)}${section('connections','Build connections',connectionsHTML(l,g))}<div class="overview-next"><button class="button primary" type="button" data-jump-view="visual">Continue to Visual →</button></div>`;
   }
   function conceptVisualHTML(l,g){
     const refs=(l.references||[]).map(r=>r[0]).slice(0,3).join(' · ')||'See the Evidence view';
@@ -473,6 +513,14 @@
     return section('reproduce','Reproduce and extend',`<div class="flagship-review"><p>Download the source, executable notebooks, small fixtures, expected results, and checks. Start with <strong>${esc(f.notebook)}</strong>. Follow the included README to run it locally.</p><div class="lesson-actions"><a class="button primary" href="${esc(f.download)}" download>Download runnable companion ZIP</a><a class="button" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Inspect companion source ↗</a></div><h3>Integration task</h3><p>${esc(f.integration)}</p><h3>Advanced extension</h3><p>${esc(f.advanced)}</p><h3>Troubleshooting</h3><p>${esc(f.troubleshooting)}</p><p>Review scope: ${esc(l.editorialReview?.scope||'See the Evidence view.')}</p></div>`);
   }
   function pinnedVideo(l,g){const p=videoPins[l.id];return p&&validVideoId(p.id)?{youtubeId:p.id,title:p.title||'Pinned lesson video',channel:p.channel||'YouTube',why:'Pinned locally for this lesson.'}:g.video}
+  function chapterStart(v){
+    return Number.isSafeInteger(v?.start) && v.start>0 ? v.start : 0;
+  }
+  function chapterTime(start){
+    const parts=[Math.floor(start/60)%60,start%60];
+    if (start>=3600) parts.unshift(Math.floor(start/3600));
+    return parts.map((part,i)=>String(part).padStart(i?2:1,'0')).join(':');
+  }
   function videoSourceHTML(l,g){
     const v=pinnedVideo(l,g)||{};
     const id=validVideoId(v.youtubeId) ? v.youtubeId : '';
@@ -481,16 +529,31 @@
       return '<p role="status">Finding the companion video…</p>';
     }
     const label=videoPins[l.id]?'Your selection':v.focused?'Topic video':'Background viewing';
+    const start=chapterStart(v);
     const media = id ? `<div data-video-slot class="lp-screen">
-      <button class="button primary" type="button" data-video-load="${esc(id)}">▶ Load video here</button>
+      <button class="button primary" type="button" data-video-load="${esc(id)}">▶ Load video${start?' at '+chapterTime(start):' here'}</button>
       <small>YouTube connects when you load the player. Press Play when ready.</small>
       </div><button class="text-button" type="button" data-video-stop hidden>Close player</button>
-      <a class="text-button" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Playback trouble? Open on YouTube ↗</a>
+      <a class="text-button" href="https://www.youtube.com/watch?v=${id}${start?'&amp;t='+start+'s':''}" target="_blank" rel="noopener noreferrer">Playback trouble? Open on YouTube ↗</a>
       ${link?`<a class="text-button" data-lecture href="${esc(link)}" target="_blank" rel="noopener noreferrer">Lecture and transcript ↗</a>`:''}`
       :link?`<a class="button" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open lecture and transcript ↗</a>`
       :'<p>No companion is available here. Continue with the written example or choose a video below.</p>';
     return `<div class="video-meta"><p class="eyebrow">${label}</p><h3>${esc(v.title||l.title)}</h3>
-      <p>${esc(v.channel||'')} ${esc(v.why||'')}</p></div>${media}`;
+      <p class="video-channel">${esc(v.channel||'')}</p>${v.why?paras(v.why):''}</div>${media}`;
+  }
+  function videoPromptsHTML(l) {
+    const practice=window.LearnPractice, parent=practice?.parent(l);
+    const app=practice?.application(l), study=parent && practice.study(parent);
+    const prompts=[
+      ['Before',app?.problem || study?.question || 'What do you expect to learn about '+l.title+'?'],
+      ['During',app?.focus || 'Pause when a new term appears. Compare it with the site glossary and lesson claim.'],
+      ['After',app?.pitfall || study?.memoryLadder[2] || 'Identify one claim to check against the sources in Evidence.']
+    ];
+    const related=app ? Object.keys(app.connections).filter(id=>id!==l.id && lessonMap.has(id)) : [];
+    const links=related.map(id=>`<li><a data-entry="video" data-open="${esc(id)}" href="lesson.html?lesson=${encodeURIComponent(id)}&amp;view=video">${esc(lessonMap.get(id).title)}</a>${paras(app.connections[id])}</li>`).join('');
+    return `<div class="watch-prompts video-prompts">${prompts.map(([label,text])=>`<article><strong>${label}</strong>${paras(text)}</article>`).join('')}</div>
+      ${links?`<details class="lp-key"><summary>Explore this topic in other lessons</summary><ul>${links}</ul></details>`:''}
+      <a class="text-button" href="learn-browse.html?show=video#discover">Browse all topic videos →</a>`;
   }
   function videoCompanionHTML(l,g) {
     const query=encodeURIComponent(g.video?.searchQuery || l.title+' tutorial');
@@ -511,11 +574,12 @@
       const id=load.dataset.videoLoad;
       if (!validVideoId(id)) return;
       const frame=document.createElement('iframe');
-      frame.title=pinnedVideo(l,deepGuide(l))?.title||'Lesson video';
+      const video=pinnedVideo(l,deepGuide(l)), start=chapterStart(video);
+      frame.title=video?.title||'Lesson video';
       frame.allow='encrypted-media; picture-in-picture; fullscreen';
       frame.referrerPolicy='strict-origin-when-cross-origin';
       frame.allowFullscreen=true;
-      frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1';
+      frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1'+(start?'&start='+start:'');
       slot.className='responsive-video';
       slot.replaceChildren(frame);
       close.hidden=false;
@@ -537,8 +601,8 @@
     }
     const {question,context,steps,origin,type}=data;
     const example=type==='reflection', same=origin.id===l.id;
-    const label=example?'Apply the concept':type==='lab'?'Guided investigation':'Worked case';
-    const action=example?'Compare with the explanation':'Reveal the first step';
+    const label=type==='application'?'Apply it':example?'Apply the concept':type==='lab'?'Guided investigation':'Worked case';
+    const action=type==='application'?'Show hint':example?'Compare with the explanation':'Reveal the first step';
     const ref=origin.id===l.id?'':`<a href="lesson.html?lesson=${encodeURIComponent(origin.id)}&amp;view=${type==='lab'?'lab':'explain'}">${esc(origin.title)} ↗</a>`;
     const due=reviewPlan[l.id]?.date;
     const response=preferences.getItem(responseKey(l)) || '';
@@ -555,7 +619,7 @@
       <button type="button" class="button" data-show-all>Show all steps</button>
       <span data-step-counter aria-live="polite">0 of ${steps.length} steps</span></div>
       <div id="lp-steps" hidden><ol>${steps.map((step,i)=>{
-        const tag=type==='worked'&&i===steps.length-1?'Common mistake':type==='worked'&&i===steps.length-2?'Worked example':'Step '+(i+1);
+        const tag=type==='application'?['Hint','Solution','Common mistake'][i]:type==='worked'&&i===steps.length-1?'Common mistake':type==='worked'&&i===steps.length-2?'Worked example':'Step '+(i+1);
         return `<li hidden><strong>${tag}</strong>${paras(step)}</li>`;
       }).join('')}</ol></div>
       <div class="lp-reschedule" data-schedule hidden>
@@ -747,14 +811,15 @@
     const activity=window.LearnPractice?.activity(l);
     if(!activity)return '';
     const {concept,format,prompt}=activity;
+    const app=window.LearnPractice.application(l);
     const href='lesson.html?lesson='+encodeURIComponent(concept.id)+'&amp;view=explain';
     return `<section class="lp-case" data-source-case="${esc(concept.id)}">
       <p class="eyebrow">${esc(format)}</p>
       <h2>${esc(concept.title)}</h2>
-      <div class="lp-example">${paras(concept.example)}</div>
+      <div class="lp-example">${paras(app?.problem || concept.example)}</div>
       <p class="lp-task">${esc(prompt || l.example)}</p>
       <details class="lp-key"><summary>Check your reasoning</summary>
-        ${paras(concept.explanation)}
+        ${app?paras(app.solution):''}${paras(concept.explanation)}
         <a href="${href}">Read the source lesson →</a>
       </details></section>`;
   }
@@ -773,7 +838,7 @@
     if(view==='overview')return `${status}${activityHTML(l)}${section('essential-question','Essential question',`<div class="essential-question"><span>?</span><p>${esc(g.essentialQuestion)}</p></div>`)}${study?section('prior-skills','Before you start',`<p>${esc(study.prerequisite)}</p>`):''}${obj}${siblingLab(l)}${section('takeaway','Big idea',`<div class="callout"><strong>Remember this</strong><p>${esc(l.takeaway)}</p></div>`)}${modeSwitcherHTML()}<div class="overview-next"><button class="button primary" type="button" data-jump-view="explain">Start the explanation →</button></div>`;
     if(view==='explain')return `${status}${modeSwitcherHTML()}${activityHTML(l)}${explainHTML(l,g)}${flagshipCompanion(l)}`;
     if(view==='visual')return `${status}${section('visual-map','Concept visual',flagshipModel(l)+(window.LearningVisuals?.render(l)||conceptVisualHTML(l,g)))}${l.interactive?section('visual-model','Change a parameter. Inspect the result.',interactiveShell(l.interactive,l)):section('visual-reasoning','Follow the reasoning path',reasoningHTML(g))}<div class="overview-next"><button class="button primary" type="button" data-jump-view="lab">Work the Lab →</button></div>`;
-    if(view==='video')return `${status}${section('video-companion','Watch in this lesson',videoCompanionHTML(l,g))}${section('video-prompts','Watch actively',`<div class="watch-prompts"><article><strong>Before</strong><p>${esc(window.LearnPractice?.study(window.LearnPractice.parent(l))?.question || l.title + ' • What do you expect to see?')}</p></article><article><strong>During</strong><p>Pause when a new term appears. Compare it with the site glossary and lesson claim.</p></article><article><strong>After</strong><p>${esc(window.LearnPractice?.study(window.LearnPractice.parent(l))?.memoryLadder[2] || 'Identify one claim to check against the sources in Evidence.')}</p></article></div>`)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="lab">Go to the Lab →</button></div>`;
+    if(view==='video')return `${status}${section('video-companion','Watch in this lesson',videoCompanionHTML(l,g))}${section('video-prompts','Watch actively',videoPromptsHTML(l))}<div class="overview-next"><button class="button primary" type="button" data-jump-view="lab">Go to the Lab →</button></div>`;
     if(view==='lab')return `${status}${experimentHTML(l)}${activityHTML(l)}${window.LearnPractice?.hasLab(l)?'':siblingLab(l)}${flagshipModel(l)+(window.LearningVisuals?.render(l)||'')}${l.flagship?section('authored-experiment','Run the authored experiment',window.LearningExperiments?.shell(l.flagship.experiment)||'<p>The experiment module could not load. Use the downloadable notebook below.</p>'):''}${section('lab-plan','Lab method',practicalLabHTML(l,g))}${section('example','Scenario / worked example',`<p>${esc(l.example)}</p>`)}${l.interactive?section('interactive','Interactive model',interactiveShell(l.interactive,l)):section('apply','Guided evidence activity',handsOnFallback(l))}${labWorkspace(l)}${flagshipCompanion(l)}<div class="overview-next"><button class="button primary" type="button" data-jump-view="practice">Practice from Memory →</button></div>`;
     if(view==='practice')return `${status}${investigationHTML(l)}${l.quiz ? section('check',l.quiz.kind==='source-match'?'Match the concept':'Check your understanding',renderQuiz(l)) : ''}${activityHTML(l)}${section('memory-preview','Try without notes',memoryLadderHTML(l,{memoryLadder:(g.memoryLadder||[]).slice(0,4)}))}<details class="lp-key"><summary>Compare with the worked example</summary>${paras(l.example)}</details><div class="practice-complete"><button class="button primary" type="button" data-jump-view="review">Review & Teach Back →</button><button class="button" type="button" data-jump-view="evidence">Inspect evidence →</button></div>`;
     if(view==='review')return status+reviewHTML(l,g);
@@ -946,7 +1011,7 @@
   function renderQuiz(l,index=0){
     const bank=quizQuestions(l),q=presentedQuestion(bank[index]||bank[0]);
     const concept=window.LearnPractice?.parent(l);
-    const fromSource=concept && concept!==l && window.LearnPractice.study(concept)?.checks.includes(bank[index]);
+    const fromSource=concept && concept!==l && (window.LearnPractice.study(concept)?.checks.includes(bank[index]) || window.LearnPractice.application(l)?.check===bank[index]);
     return `<div class="quiz" data-question-index="${index}">${bank.length>1?`<p>Question ${index+1} of ${bank.length}. These checks help you practice. Mark the lesson complete when you are ready.</p>`:''}${fromSource?`<p data-source-question>Applied question from <a href="lesson.html?lesson=${encodeURIComponent(concept.id)}&amp;view=explain">${esc(concept.title)}</a></p>`:''}<h3>${esc(q.q)}</h3><div class="quiz-options">${q.options.map((o,i)=>`<button type="button" data-option="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}</div><div class="quiz-feedback" id="quiz-feedback" role="status"></div><div class="quiz-option-explanations" data-option-explanations></div><button class="button quiz-retry" type="button" data-quiz-retry hidden>Try again from memory</button>${bank.length>1?`<div class="lesson-actions"><button class="button" type="button" data-quiz-go="${index-1}"${index===0?' disabled':''}>Previous question</button><button class="button" type="button" data-quiz-go="${index+1}"${index===bank.length-1?' disabled':''}>Next question</button></div>`:''}</div>`;
   }
   function answerQuiz(l,i){
