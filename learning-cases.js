@@ -13968,11 +13968,11 @@ window.LearnVideos = {
     "why": "Pause at a nested execution plan. Trace the rows from one scan to its parent and separate a planner estimate from a measured result."
   },
   "software-observability-code": {
-    "youtubeId": "jhS_VD247Qo",
-    "start": 4298,
-    "title": "Observability Full Course: Logs, Metrics & Traces",
-    "channel": "Boot dev",
-    "why": "When structured logging appears, choose one field for finding a single request and another for grouping thousands of requests. Explain why you would store them differently."
+    "youtubeId": "gVL-Ilbj168",
+    "chapter": 137,
+    "title": "Golang: Structured Logging using slog",
+    "channel": "Golang Express",
+    "why": "Look at the key-value pairs in a log entry. Which field would help trace a single request, and which would help group many requests?"
   },
   "software-message-queues": {
     "youtubeId": "oUJbuFMyBDk",
@@ -14824,11 +14824,11 @@ window.LearnApplications = [
   },
   {
     "video": {
-      "youtubeId": "gZYZogLegGA",
-      "start": 949,
-      "title": "EP-12: AWS IAM Tutorial for Beginners | Users, Roles & Policies Explained",
-      "channel": "Our Cloud School",
-      "why": "Identify the principal, action and resource in one permission decision."
+      "youtubeId": "-pLOCRke9Os",
+      "chapter": 25,
+      "title": "AWS IAM Policies and Permissions Explained",
+      "channel": "Super Data Science",
+      "why": "Follow the S3 read-only example. Which actions can the user perform, and how does limiting access to one bucket change the result?"
     },
     "connections": {
       "cloud-v05-aws-iam": "Check the operation and resource together when a role can browse an inventory but cannot read an item."
@@ -18021,11 +18021,11 @@ window.LearnApplications = [
   },
   {
     "video": {
-      "youtubeId": "EiBuTzXZ2KM",
-      "start": 504,
-      "title": "Computer Networking Crash Course for Beginners: Cables to Cloud",
-      "channel": "My CS",
-      "why": "Find the example network in the subnetting exercise. Which of the three IPv4 documentation blocks contains it? Explain why the author chose that range."
+      "youtubeId": "c1vm8CE6Ci8",
+      "chapter": 277,
+      "title": "What the Hell is an RFC? (And Why You Should Care)",
+      "channel": "MrFreakyclown",
+      "why": "Compare the private addresses in RFC 1918 with the documentation blocks in RFC 5737. At 5:27, choose a TEST-NET block for a public diagram."
     },
     "connections": {
       "cloud-v06-documentation-ipv4-networks": "Selecting distinct example prefixes makes a diagram’s routing boundaries explicit.",
@@ -23472,11 +23472,11 @@ window.LearnApplications = [
   },
   {
     "video": {
-      "youtubeId": "IJDJ0kBx2LM",
-      "start": 657,
-      "title": "Recursion in Programming - Full Course",
-      "channel": "freeCodeCamp.org",
-      "why": "Identify the stopping condition and how each call approaches it."
+      "youtubeId": "gI5116uX8ac",
+      "chapter": 74,
+      "title": "Recursion & the Call Stack Explained With Animations & C++ Code | Base Case, Stack Frames, Fibonacci",
+      "channel": "Tech For Geeks",
+      "why": "Trace the stack for factorial(4). Which call stops the recursion, and what does each waiting call do with its result?"
     },
     "connections": {
       "software-recursion": "Tracing the call down to zero shows exactly where recursion stops and results begin returning."

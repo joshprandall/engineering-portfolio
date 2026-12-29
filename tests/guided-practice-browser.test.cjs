@@ -325,12 +325,14 @@ async function checkViewport(browser,base,mobile) {
       options.map(s=>app.check.optionExplanations[app.check.options.indexOf(s)]));
     await fit('applied check');
     await go('lesson.html?lesson=cloud-v05-documentation-only-ipv4-ranges&view=video');
-    assert.match(await el('[data-video-load]').textContent(),/8:24/);
+    assert.match(await el('[data-video-chapter]').textContent(),/4:37/);
+    const fallback=new URL(await el('[data-companion-source] a[href^="https://www.youtube.com/watch"]').getAttribute('href'));
+    assert.equal(fallback.searchParams.get('t'),'277s');
     assert.equal(await el('[data-video-slot] iframe').count(),0);
     await el('[data-video-load]').click();
     const chapter=new URL(await el('[data-video-slot] iframe').getAttribute('src'));
-    assert.equal(chapter.pathname,'/embed/EiBuTzXZ2KM');
-    assert.equal(chapter.searchParams.get('start'),'504');
+    assert.equal(chapter.pathname,'/embed/c1vm8CE6Ci8');
+    assert.equal(chapter.searchParams.has('start'),false);
     await el('[data-video-stop]').click();
     await el('.video-curator summary').click();
     await el('[data-video-url]').fill('https://youtu.be/lP7xoqkqDZQ');
@@ -339,6 +341,7 @@ async function checkViewport(browser,base,mobile) {
     const pinned=new URL(await el('[data-video-slot] iframe').getAttribute('src'));
     assert.equal(pinned.pathname,'/embed/lP7xoqkqDZQ');
     assert.equal(pinned.searchParams.has('start'),false);
+    assert.equal(await el('[data-video-chapter]').count(),0);
     await el('[data-video-stop]').click();
     assert.deepEqual(errors,[]);
     console.log('PASS',engine,name,'filters, checks, video choice, lab notes, legacy routes');

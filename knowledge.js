@@ -514,7 +514,7 @@
   }
   function pinnedVideo(l,g){const p=videoPins[l.id];return p&&validVideoId(p.id)?{youtubeId:p.id,title:p.title||'Pinned lesson video',channel:p.channel||'YouTube',why:'Pinned locally for this lesson.'}:g.video}
   function chapterStart(v){
-    return Number.isSafeInteger(v?.start) && v.start>0 ? v.start : 0;
+    return Number.isSafeInteger(v?.chapter) && v.chapter>0 ? v.chapter : 0;
   }
   function chapterTime(start){
     const parts=[Math.floor(start/60)%60,start%60];
@@ -531,7 +531,7 @@
     const label=videoPins[l.id]?'Your selection':v.focused?'Topic video':'Background viewing';
     const start=chapterStart(v);
     const media = id ? `<div data-video-slot class="lp-screen">
-      <button class="button primary" type="button" data-video-load="${esc(id)}">▶ Load video${start?' at '+chapterTime(start):' here'}</button>
+      <button class="button primary" type="button" data-video-load="${esc(id)}">▶ Load video here</button>
       <small>YouTube connects when you load the player. Press Play when ready.</small>
       </div><button class="text-button" type="button" data-video-stop hidden>Close player</button>
       <a class="text-button" href="https://www.youtube.com/watch?v=${id}${start?'&amp;t='+start+'s':''}" target="_blank" rel="noopener noreferrer">Playback trouble? Open on YouTube ↗</a>
@@ -539,7 +539,9 @@
       :link?`<a class="button" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open lecture and transcript ↗</a>`
       :'<p>No companion is available here. Continue with the written example or choose a video below.</p>';
     return `<div class="video-meta"><p class="eyebrow">${label}</p><h3>${esc(v.title||l.title)}</h3>
-      <p class="video-channel">${esc(v.channel||'')}</p>${v.why?paras(v.why):''}</div>${media}`;
+      <p class="video-channel">${esc(v.channel||'')}</p>
+      ${start?`<p data-video-chapter><strong>Key example at ${chapterTime(start)}</strong></p>`:''}
+      ${v.why?paras(v.why):''}</div>${media}`;
   }
   function videoPromptsHTML(l) {
     const practice=window.LearnPractice, parent=practice?.parent(l);
@@ -574,12 +576,14 @@
       const id=load.dataset.videoLoad;
       if (!validVideoId(id)) return;
       const frame=document.createElement('iframe');
-      const video=pinnedVideo(l,deepGuide(l)), start=chapterStart(video);
+      const video=pinnedVideo(l,deepGuide(l));
       frame.title=video?.title||'Lesson video';
       frame.allow='encrypted-media; picture-in-picture; fullscreen';
       frame.referrerPolicy='strict-origin-when-cross-origin';
       frame.allowFullscreen=true;
-      frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1'+(start?'&start='+start:'');
+      // Some embeds stall before their first frame when asked to seek on load.
+      // Keep chapter cues in the reader and on the external fallback link.
+      frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1';
       slot.className='responsive-video';
       slot.replaceChildren(frame);
       close.hidden=false;

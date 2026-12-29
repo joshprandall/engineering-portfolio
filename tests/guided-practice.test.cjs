@@ -158,6 +158,11 @@ test('all 8,000 records use their source video and preserve the earlier question
     assert.ok(P.focused(l) && g.video.focused,l.id);
     assert.match(expected.youtubeId,/^[\w-]{11}$/,l.id);
     assert.ok(!backgroundVideos.has(expected.youtubeId),l.id);
+    assert.ok(!Object.hasOwn(expected,'start'),l.id);
+    if (expected.chapter) {
+      assert.ok(Number.isSafeInteger(expected.chapter) && expected.chapter>0,l.id);
+      assert.equal(g.video.chapter,expected.chapter,l.id);
+    }
     const topic=P.topicVideo(l);
     for(const field of ['youtubeId','title','channel','why']){
       assert.ok(expected[field].trim(),l.id);

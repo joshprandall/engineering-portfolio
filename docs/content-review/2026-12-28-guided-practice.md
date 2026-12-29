@@ -1,6 +1,6 @@
 # Learn preview, December 28, 2026
 
-The starting point is curriculum integration commit `02a46ef`. This preview keeps the seven original subjects and all 8,000 catalog IDs. It preserves the study history keys, the seven special teaching guides in the OSU reader and the published answer shuffling. Deployment is a separate step.
+The starting point is curriculum integration commit `02a46ef`. This preview keeps the seven original subjects and all 8,000 catalog IDs. It preserves the study history keys, the seven special teaching guides in the OSU reader and the published answer shuffling. The live installation uses a scoped, backed-up overlay.
 
 ## Coverage
 
@@ -47,7 +47,7 @@ The remaining 1,200 source lessons and 5,228 related activities now have topic v
 | Mathematics | 89 | 46 |
 | Total | 1,200 | 419 |
 
-Each of the 419 groups pairs a video with a problem, solution, common error and a separate multiple-choice question. One video on NIST cybersecurity profiles also appears in the earlier set of 200. The resulting 618 videos can be found by topic, title or channel. The IPv4 documentation, observability, IAM and recursion lessons open at a relevant chapter. A personal replacement starts independently of the assigned chapter.
+Each of the 419 groups pairs a video with a problem, solution, common error and a separate multiple-choice question. One video on NIST cybersecurity profiles also appears in the earlier set of 200. The resulting 618 videos can be found by topic, title or channel. The IPv4 documentation, structured logging, IAM and recursion videos show a chapter cue alongside the player. The embedded videos begin at zero because forced timestamp starts stalled during public playback tests. These four shorter videos run between three and eight minutes. A learner who chooses a personal replacement will no longer see the original chapter cue.
 
 Each source lesson has a distinct focus sentence. For example, a lesson about collecting process information asks what to do when an entry disappears. A related lesson asks why two reads might disagree. The site retains 233 earlier examples for comparison. The 6,428 updated records lead with the new applied question. They keep all 6,283 source matches and 145 other existing primary questions as further practice. Activities still offer their own labs when available. The case filter now opens 2,292 records, including specialized labs and the additional source problems.
 
@@ -64,7 +64,7 @@ For the first 62 lessons, the HTTP check reached 64 of 65 distinct references. A
 ## Explore in a local preview
 
 - [Search topic videos](../../learn-browse.html?show=video#discover)
-- [IPv4 documentation example at 8:24](../../lesson.html?lesson=cloud-v05-documentation-only-ipv4-ranges&view=video)
+- [IPv4 documentation example at 4:37](../../lesson.html?lesson=cloud-v05-documentation-only-ipv4-ranges&view=video)
 - [Practice the OpenMP nowait clause](../../lesson.html?lesson=advanced-v07-openmp-nowait-clause&view=practice)
 - [Worked lessons](../../learn-browse.html?show=guided#discover)
 - [Interactive examples](../../learn-browse.html?show=models#discover)
