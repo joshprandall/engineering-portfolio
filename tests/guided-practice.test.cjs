@@ -103,3 +103,143 @@ test('guided labs stay in the same concept family and the index is current',()=>
     assert.ok(P.hasLab(linked));
   }
 });
+
+test('each practice view has a matching prompt and a complete explanation in its own subject pack',()=>{
+  const forms=new Set(),built=new Set();
+  for(const l of lessons){
+    const record=P.caseRecord(l), item=P.investigation(l,guide);
+    assert.ok(item.question && item.steps.length>=2 && item.steps.every(step=>step.trim()),l.id);
+    assert.equal(P.parent(l).id,P.parent(item.origin).id,l.id);
+    assert.equal(item.origin.domain,l.domain,l.id);
+    assert.equal(item.origin.category,l.category,l.id);
+    forms.add(item.type);
+    if(record) {
+      built.add(record.id);
+      assert.ok(P.hasLab(record));
+      if(P.hasLab(l))assert.equal(record.id,l.id);
+      if(!P.study(record)) {
+        assert.equal(P.investigation(l,()=>undefined),null);
+        assert.doesNotMatch(item.steps[0],/^State the question in your own words/);
+      }
+    }else{
+      assert.equal(item.type,'reflection');
+      assert.equal(item.context,P.parent(l).example);
+    }
+  }
+  assert.equal(built.size,sandbox.window.LearnLabIds.length);
+  assert.deepEqual([...forms].sort(),['lab','reflection','worked']);
+});
+
+test('each video has a distinct identity and each check explains every option',()=>{
+  const ids=Object.values(videos).map(v=>v.youtubeId);
+  assert.equal(new Set(ids).size,ids.length);
+  for(const [id,study] of Object.entries(cases)){
+    assert.equal(new Set(study.checks.map(q=>q.q)).size,2,id);
+    for(const q of study.checks){
+      assert.equal(new Set(q.optionExplanations).size,q.options.length,id);
+      assert.equal(new Set(q.options).size,q.options.length,id);
+      assert.ok(q.optionExplanations.every(e=>e.trim()),id);
+    }
+  }
+});
+
+test('interactive examples reproduce the lesson and handle their input boundaries',()=>{
+  const expected={
+    'leadership-v06-queue-growth-under-overload':[140,100,80],
+    'leadership-v08-deep-dive-load-shedding':[100,70,30],
+    'cyber-v06-cybersecurity-asset-inventory':[100,102,106],
+    'cyber-v08-deep-dive-cybersecurity-risk-communication':[80,30,50],
+    'cyber-ransomware-recovery':[35,45,20,15],
+    'physics-power':[98,140,42],
+    'math-v06-vector-addition':[11,5],
+    'math-dot-product':[5,3,4],
+    'software-idempotency':[3,4,5],
+    'software-caching':[2,5,7],
+    'software-feature-flags':[3,1,1.1],
+    'cloud-v06-lab-kubernetes-resource-scheduling':[200/3,200,200,400/7],
+    'advanced-amdahl':[100,82,70],
+    'advanced-cache-latency':[2,4,6],
+    'advanced-memory-bandwidth':[80,84,82],
+    'advanced-roofline':[800,200,200]
+  };
+  const models=new Map();
+  for(const l of lessons){
+    const p=P.parent(l),spec=P.model(l);
+    assert.equal(spec,P.model(p),l.id);
+    if(!spec || l!==p)continue;
+    assert.ok(P.study(l)&&expected[l.id],l.id);
+    models.set(l.id,spec);
+    const result=spec.calculate(...spec.inputs.map(row=>row[1]));
+    assert.equal(result.bars.length,expected[l.id].length);
+    result.bars.forEach(([,n],i)=>assert.ok(Math.abs(n-expected[l.id][i])<1e-7,l.id));
+    function checkAll(args){
+      if(args.length===spec.inputs.length){
+        const {bars,text}=spec.calculate(...args);
+        assert.ok(bars.every(([label,v])=>label&&Number.isFinite(v)&&v>=0),l.id);
+        assert.doesNotMatch(text,/Infinity|NaN|undefined/,l.id);
+        return;
+      }
+      const [,value,min,max,step=1]=spec.inputs[args.length];
+      for(const n of new Set([min,value,max,min+step,max-step,0])){
+        if(n>=min&&n<=max)checkAll([...args,n]);
+      }
+    }
+    checkAll([]);
+  }
+  assert.equal(models.size,Object.keys(expected).length);
+  const queue=models.get('leadership-v06-queue-growth-under-overload');
+  assert.match(queue.calculate(140,30,100,80).text,/1200 .*60 s/);
+  assert.match(queue.calculate(140,30,100,100).text,/stays at this size/);
+  assert.match(queue.calculate(140,30,100,110).text,/grows by 10/);
+  const cache=models.get('advanced-cache-latency');
+  assert.equal(cache.calculate(2,2.5,80).bars[1][1],2);
+  assert.match(cache.calculate(2,5,0).text,/below lookup/);
+});
+
+test('linked activities preserve the original question and include source applications once',()=>{
+  let extended=0;
+  for(const l of lessons) {
+    const a=P.activity(l),study=a && P.study(a.concept);
+    if(!study)continue;
+    extended++;
+    const bank=[l.quiz,...l.assessment];
+    for(const q of study.checks)assert.equal(bank.filter(x=>x.q===q.q).length,1,l.id);
+    assert.ok(!study.checks.includes(l.quiz),l.id);
+  }
+  assert.ok(extended>1000);
+});
+
+test('calculation keys agree with the live plots, including zero and signed answers',()=>{
+  let count=0;
+  for(const l of lessons.filter(l=>P.parent(l)===l && P.model(l))){
+    const spec=P.model(l);
+    const results=new Set();
+    for(let i=0;i<3;i++){
+      const {values,answer,question,unit,why}=P.challenge(l,i);
+      assert.ok(question && unit && why);
+      assert.equal(values.length,spec.inputs.length,l.id);
+      results.add(values.join(','));
+      for(const [j,n] of values.entries()){
+        const [,,min,max,step=1]=spec.inputs[j];
+        assert.ok(n>=min && n<=max && Math.abs((n-min)/step-Math.round((n-min)/step))<1e-8,l.id);
+      }
+      const {bars,text}=spec.calculate(...values);
+      const [a,b,c,d]=values, last=bars.at(-1)[1];
+      let result=last;
+      switch(l.id) {
+        case 'leadership-v06-queue-growth-under-overload':
+          result=Number(text.match(/≈ ([0-9.]+) s/)[1]);break;
+        case 'cyber-ransomware-recovery': result=Math.max(0,c-d);break;
+        case 'physics-power':case 'advanced-memory-bandwidth': result=bars[1][1];break;
+        case 'math-dot-product':result=Math.sign(6*a+8*b)*bars[1][1];break;
+        case 'cloud-v06-lab-kubernetes-resource-scheduling':
+          result=Number(bars[0][1]<=100 && bars[1][1]<=100)+Number(bars[2][1]<=100 && bars[3][1]<=100);break;
+      }
+      assert.ok(Math.abs(answer-result)<1e-7,l.id+' variant '+i);
+      count++;
+    }
+    assert.equal(results.size,3,l.id);
+    assert.deepEqual(P.challenge(l,3),P.challenge(l,0));
+  }
+  assert.equal(count,48);
+});

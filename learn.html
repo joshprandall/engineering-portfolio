@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="site-scenes.css?v=20260929-ambience-phone-v2"/>
 
 
-<script defer src="site-navigation.js"></script><link rel="stylesheet" href="site-sections.css"><link rel="stylesheet" href="site-responsive.css?v=20260929-glass-controls"><script defer src="solar-navigation.js"></script><link rel="stylesheet" href="learning-visuals.css?v=20260928-refinement"><script defer src="site-scenes.js?v=20260929-ambience-phone-v2"></script><script defer src="site-audio.js?v=20260929-ambience-phone-v2"></script><script defer src="site-sound-control.js?v=20260929-ambience-phone-v2"></script><link rel="stylesheet" href="learning-practice.css?v=20261228">
+<script defer src="site-navigation.js"></script><link rel="stylesheet" href="site-sections.css"><link rel="stylesheet" href="site-responsive.css?v=20260929-glass-controls"><script defer src="solar-navigation.js"></script><link rel="stylesheet" href="learning-visuals.css?v=20260928-refinement"><script defer src="site-scenes.js?v=20260929-ambience-phone-v2"></script><script defer src="site-audio.js?v=20260929-ambience-phone-v2"></script><script defer src="site-sound-control.js?v=20260929-ambience-phone-v2"></script><link rel="stylesheet" href="learning-practice.css?v=20261228b">
 </head>
 <body data-library-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,17 +26,43 @@
   <div id="library-view">
     <section class="hero shell">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="signal"></span> KNOWLEDGE SYSTEM / SOURCE-LINKED LEARNING + PRACTICE</p>
-        <h1>Learn the system.<br><em>Not just the syntax.</em></h1>
-        <p class="hero-lead">A source-linked technical library built to help curious people move from first principles to practical engineering—through explanations, evidence, diagrams, interactive models, guided paths, labs, active recall, quizzes, animation, and optional audio.</p>
+        <p class="eyebrow"><span class="signal"></span> ENGINEERING / SELF-PACED</p>
+        <h1>Learn how<br><em>systems work.</em></h1>
+        <p class="hero-lead">Work through an engineering problem, change one assumption and test your answer. Watch a video here or try a lab with instant feedback.</p>
         <div class="hero-actions">
-          <a class="button primary" href="learn-browse.html">Browse all <span>↗︎</span></a>
-          <a class="button" href="learn-browse.html?show=guided#discover">Worked lessons</a>
+          <a class="button primary" href="learn-browse.html?show=guided#discover">Worked lessons</a>
           <a class="button" href="learn-workshop.html">Robotics &amp; AI workshop</a>
+          <a class="button" href="learn-browse.html">Browse all <span>↗︎</span></a>
           <button class="button" id="surprise-me">Surprise me <span>↗︎</span></button>
         </div>
-        <p class="philosophy">Read it. See it. Hear it. Prove it. Practice it. Build it. Break it. Fix it. <strong>Understand it.</strong></p>
+        <p class="philosophy"><a href="learn-browse.html?show=due#discover">Review what’s due</a> · <a href="learn-browse.html?show=models#discover">All interactive examples</a></p>
       </div>
+      <aside class="lp-demo" aria-labelledby="lp-demo-title">
+        <p class="eyebrow">TRY IT / SERVICE CAPACITY</p>
+        <h2 id="lp-demo-title">Can the queue catch up?</h2>
+        <p>A service handles 100 jobs per second. For 30 seconds, 140 arrive each second. That leaves 1,200 jobs waiting. What happens next?</p>
+        <svg viewBox="0 0 340 183" role="img" aria-labelledby="lp-chart-title lp-chart-desc">
+          <title id="lp-chart-title">Jobs waiting over the first two minutes</title>
+          <desc id="lp-chart-desc">The queue grows to 1,200 jobs at 30 seconds and empties at 90 seconds.</desc>
+          <g fill="none" stroke="currentColor" stroke-opacity=".23">
+            <path d="M48 20H324 M48 84H324 M48 148H324 M48 20V148 M324 20V148"/>
+            <path stroke-dasharray="4 4" d="M117 20V148"/>
+          </g>
+          <g fill="currentColor" font-size="12">
+            <text x="1" y="24">2,400</text><text x="1" y="88">1,200</text><text x="28" y="152">0</text>
+            <text x="48" y="170" text-anchor="middle">0 s</text>
+            <text x="117" y="170" text-anchor="middle">30 s</text>
+            <text x="324" y="170" text-anchor="end">120 s</text>
+          </g>
+          <path data-queue-area d="M48 148L117 84L255 148H324Z" fill="currentColor" fill-opacity=".15"/>
+          <path data-queue-line d="M48 148L117 84L255 148H324" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" fill="none"/>
+          <circle cx="117" cy="84" r="4.7" fill="currentColor"/>
+        </svg>
+        <label for="lp-arrivals">Arrivals after 30 seconds <strong data-arrivals>80 jobs/s</strong></label>
+        <input id="lp-arrivals" type="range" min="60" max="110" value="80" step="5" aria-describedby="lp-forecast">
+        <p id="lp-forecast" role="status">With 20 jobs/s to spare, the queue clears in another 60 seconds.</p>
+        <a class="button" href="lesson.html?lesson=leadership-v06-queue-growth-under-overload&amp;view=lab">Try the full lab →</a>
+      </aside>
       </section>
 
     <section class="stat-band" aria-label="Library statistics">
@@ -292,9 +318,9 @@
 <script defer src="knowledge-upgrades.js?v=20261002-content"></script>
 <script src="portfolio-next.js?v=20260924-solar-v12solar-v11solar-v10solar-v4" defer></script>
 <script defer src="learning-progress.js?v=20260928-refinement"></script>
-<script defer src="learning-cases.js?v=20261228"></script>
-<script defer src="learning-lab-index.js?v=20261228"></script>
-<script defer src="learning-practice.js?v=20261228"></script>
-<script src="knowledge.js?v=20261228" defer></script>
+<script defer src="learning-cases.js?v=20261228b"></script>
+<script defer src="learning-lab-index.js?v=20261228b"></script>
+<script defer src="learning-practice.js?v=20261228b"></script>
+<script src="knowledge.js?v=20261228b" defer></script>
 <script defer src="learning-depth.js?v=20260924-release"></script></body>
 </html>

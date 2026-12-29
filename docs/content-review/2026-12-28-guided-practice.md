@@ -8,21 +8,45 @@ The starting point is curriculum integration commit `02a46ef`. This preview keep
 | --- | ---: | --- |
 | Source lessons | 1,400 | The concepts from which the practice activities draw their examples |
 | Practice activities | 6,600 | An inherited example, a task chosen from 44 formats and an expandable explanation with a return link to the source |
-| Worked lessons | 70 | Eight existing flagship lessons and 62 new lessons across all seven subjects |
-| New authored checks | 124 | Two per new lesson, with feedback for each of the 372 answer choices |
-| Source matching | 7,775 | An automatically assembled recall question using claims from the catalog |
-| Guided labs | 1,543 | A specialized lab sequence, identified by excluding the common template and including the authored guides |
-| Related lab links | 4,982 | A link to a different activity from the same source family |
-| Focused video coverage | 408 | 62 distinct topic videos, shared with 346 linked activities |
+| Worked lessons | 200 | Eight existing flagship lessons and 192 source lessons with new material |
+| Authored checks | 384 | Two per new lesson, with individual feedback for all 1,152 options |
+| Source matching | 7,655 | A recall question assembled from claims in the catalog |
+| Guided labs | 1,673 | A specialized lab sequence, excluding the shared template |
+| Related lab links | 5,785 | A link to a different activity from the same source family |
+| Topic videos | 1,479 records | 192 distinct video companions and 1,287 related activities |
+| Interactive examples | 16 | Adjustable models on 142 records, with 48 ungraded calculation problems |
 | Workshop | 48 | 36 robotics and 12 AI evaluation cases, separate from the 8,000 records |
 
-Rows overlap. The worked lessons add prerequisites, explanations, worked calculations or decisions, misconceptions, practice and source links. Thirty-one include a second investigation from an earlier guide. The integration branch already contained substantial additional work, including source corrections for 453 Leadership records. Comparing the original subject packs to the captured OSU files shows 1,503 changed teaching sequences and seven further vocabulary updates.
+These counts overlap. The second pass added 130 of the 192 source lessons, with 260 checks and 780 answer explanations. Across the 200 worked lessons, there are 30 cloud, 34 advanced computing, 30 software, 17 cybersecurity, 27 leadership, 48 math and 14 physics lessons. The 1,287 linked activities use the two applied questions from their source after their own questions. Reusing a question does not increase the authored count.
 
-The matching questions check recall of source statements. They do not measure independent mastery. The lab count describes structure. It does not certify the factual quality of every activity. The remaining source lessons still need individual content work. An HTTP check reached 64 of 65 distinct new reference URLs. A Cisco reference returned 403 to the automated check. The VLAN lesson also links to an accessible Juniper reference. A valid video ID or loaded player cannot guarantee streaming in every region or browser.
+## What changes for the learner
+
+The Learn introduction lets students change the arrival rate of a queue. The demonstration links to a lab that also varies burst length and processing capacity. The full set of 16 models compares quantities in a shared unit. Each has three calculation problems with new values, a hint after an incorrect answer and an option to plot the solution. Their answer keys are tested against the model, including negative, zero and decimal results.
+
+Practice accepts a written response on all 8,000 records. A student can reveal the reasoning one step at a time and choose a review date one, three or seven days later. Written answers and the calculation exercises do not change quiz scores. Responses are stored per activity in this browser. If persistent storage fails, the reader reports the more limited storage available. There is no account sync.
+
+| Practice format | Records | Origin |
+| --- | ---: | --- |
+| Worked example | 1,432 | A case with an explanation, an example and a common mistake |
+| Guided investigation | 4,881 | A lab in the same topic family with a structured reasoning sequence |
+| Reflection | 1,687 | An open prompt, the concept example and a comparison with the source explanation |
+
+## Scope and evidence
+
+The worked lessons include objectives, prerequisites, examples, misconceptions, practice and references. Thirty-one include a second investigation from an earlier guide. The integration branch already contained corrections to 453 leadership records. Comparing its original subject packs to the captured OSU files shows 1,503 changed teaching sequences and seven further vocabulary updates.
+
+Source matching checks recall. The presence of a lab describes its structure. Neither establishes mastery. The remaining 1,200 source lessons still need individual work to reach the same standard.
+
+For the first 62 lessons, the HTTP check reached 64 of 65 distinct references. A Cisco URL returned 403 and the VLAN lesson includes a Juniper reference. For the next 130 lessons, 142 of 145 distinct URLs returned HTTP 200. A CISA PDF and two RabbitMQ documentation pages returned 403 to automated requests. Those lessons also include a reachable NIST guide or RabbitMQ tutorial. Every lesson in this batch has at least one reachable reference. An HTTP response does not establish factual accuracy.
 
 ## Explore in a local preview
 
 - [Worked lessons](../../learn-browse.html?show=guided#discover)
+- [Interactive examples](../../learn-browse.html?show=models#discover)
+- [Solve a case](../../learn-browse.html?show=cases#discover)
+- [Due for review](../../learn-browse.html?show=due#discover)
+- [Queue growth and recovery](../../lesson.html?lesson=leadership-v06-queue-growth-under-overload&view=lab)
+- [Cache latency](../../lesson.html?lesson=advanced-cache-latency&view=lab)
 - [Guided labs](../../learn-browse.html?show=labs#discover)
 - [Linux processes and exit codes](../../lesson.html?lesson=cloud-linux-processes&view=explain)
 - [A shuttle that reverses direction](../../lesson.html?lesson=physics-kinematics&view=lab)
