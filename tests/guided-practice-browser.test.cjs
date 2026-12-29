@@ -188,6 +188,13 @@ async function checkViewport(browser,base,mobile) {
     }
     assert.match(page.url(),/lesson\.html\?lesson=cloud-subnetting&view=lab&standalone=1/);
     await fit('legacy lab');
+    await go('lesson.html?lesson=math-eigen&view=video');
+    assert.equal(await el('[data-video-load]').getAttribute('data-video-load'),'cdZnhQjJu4I');
+    assert.match(await el('[data-lecture]').getAttribute('href'),/^https:\/\/ocw\.mit\.edu\/.+eigenvalues-and-eigenvectors\/$/);
+    await el('[data-video-load]').click();
+    assert.match(await el('[data-video-slot] iframe').getAttribute('src'),/embed\/cdZnhQjJu4I/);
+    await el('[data-video-stop]').click();
+    await fit('MIT lecture');
     await go('lesson.html?lesson=math-derivatives&view=lab');
     await el('.lp-prior summary').click();
     assert.match(await el('.lp-prior h3').innerText(),/./);

@@ -47,7 +47,23 @@ try{
  await p.setViewportSize({width:390,height:844});await p.goto(base+'lesson.html?lesson=cloud-url-journey&view=lab');await p.locator('[data-lab-notes]').fill('Prediction: DNS succeeds while TCP 443 is blocked.');await p.reload();assert.equal(await p.locator('[data-lab-notes]').inputValue(),'Prediction: DNS succeeds while TCP 443 is blocked.');await p.locator('[data-controls] button').click();await p.locator('[data-lesson-view=practice]').click();await p.waitForTimeout(5200);assert.equal(await p.locator('[data-stage]').count(),0,'closed lab timer cannot recreate its stage');
  // Simulated visibility lifecycle: paused timers resume without stranding the run control.
  await p.locator('[data-lesson-view=lab]').click();await p.locator('[data-controls] button').click();await p.evaluate(()=>{window.__testHidden=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>window.__testHidden});document.dispatchEvent(new Event('visibilitychange'));});const pausedStage=await p.locator('[data-stage]').innerHTML();await p.waitForTimeout(500);assert.equal(await p.locator('[data-stage]').innerHTML(),pausedStage);await p.evaluate(()=>{window.__testHidden=false;document.dispatchEvent(new Event('visibilitychange'));});await p.waitForTimeout(5000);assert(await p.locator('[data-controls] button').isEnabled());await p.locator('[data-lesson-view=practice]').click();
- const l=D.lessons.find(l=>l.id==='cloud-url-journey');await p.locator(`[data-option="${l.quiz.answer}"]`).click();assert.match(await p.locator('#quiz-feedback').innerText(),/Correct/);await p.locator('[data-quiz-retry]').click();assert.equal(await p.locator('.quiz-options button:enabled').count(),l.quiz.options.length);await p.locator(`[data-option="${(l.quiz.answer+1)%l.quiz.options.length}"]`).click();assert.match(await p.locator('#quiz-feedback').innerText(),/Not quite/);
+ // The reader shuffles choices and may supply a more recent question.
+ // Check the visible answer content on both attempts, independent of order.
+ const choices=p.locator('.quiz-options button');
+ const quiz=await p.evaluate(()=>window.JR_KNOWLEDGE.lessons.find(l=>l.id==='cloud-url-journey').quiz);
+ async function choiceFor(text){
+   const labels=(await choices.allTextContents()).map(label=>label.replace(/^[A-Z]\. /,''));
+   assert.deepEqual([...labels].sort(),[...quiz.options].sort());
+   const index=labels.indexOf(text);
+   assert.notEqual(index,-1);
+   return choices.nth(index);
+ }
+ await (await choiceFor(quiz.options[quiz.answer])).click();
+ assert.match(await p.locator('#quiz-feedback').innerText(),/^Correct\./);
+ await p.locator('[data-quiz-retry]').click();
+ assert.equal(await p.locator('.quiz-options button:enabled').count(),quiz.options.length);
+ await (await choiceFor(quiz.options[(quiz.answer+1)%quiz.options.length])).click();
+ assert.match(await p.locator('#quiz-feedback').innerText(),/^Not quite\./);
  await p.goto(base+'learn-mastery.html');assert(await p.locator('[data-review-queue] a[href*="cloud-url-journey"]').isVisible(),'quiz schedules a visible review');
  await p.goto(base+'lesson.html?lesson=cloud-url-journey&view=review');await p.locator('[data-review-days="3"]').click();const plan=await p.evaluate(()=>JSON.parse(localStorage.getItem('jr-knowledge-review-plan-v1')));assert.equal(plan['cloud-url-journey'].source,'manual');
  // Scope narration to its lifetime and preserve mute after it releases ambience.

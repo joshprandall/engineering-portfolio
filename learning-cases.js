@@ -13370,312 +13370,374 @@ window.LearnVideos = {
   "cloud-linux-processes": {
     "youtubeId": "lP7xoqkqDZQ",
     "title": "Linux Sysadmin Basics -- 6.1 Process Signals",
-    "channel": "tutoriaLinux"
+    "channel": "tutoriaLinux",
+    "why": "What evidence beyond exit status 143 would tell you whether the export finished before the process stopped?"
   },
   "cloud-dns-resolution": {
     "youtubeId": "mpQZVYPuDGU",
     "title": "How a DNS Server (Domain Name System) works.",
-    "channel": "PowerCert Animated Videos"
+    "channel": "PowerCert Animated Videos",
+    "why": "Trace a lookup from each student and mark where a cached address could end the search early."
   },
   "math-derivatives": {
     "youtubeId": "9vKqVkMQHKk",
     "title": "The paradox of the derivative | Chapter 2, Essence of calculus",
-    "channel": "3Blue1Brown"
+    "channel": "3Blue1Brown",
+    "why": "Sketch the line through two position readings and predict how its slope changes as the second reading moves closer to the first."
   },
   "math-integral": {
     "youtubeId": "rfG8ce4nNh0",
     "title": "Integration and the fundamental theorem of calculus | Chapter 8, Essence of calculus",
-    "channel": "3Blue1Brown"
+    "channel": "3Blue1Brown",
+    "why": "Shade the two regions of the pump’s flow graph and label each with its signed contribution to the tank."
   },
   "math-matrices": {
     "youtubeId": "kYB8IZa5AuE",
     "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
-    "channel": "3Blue1Brown"
+    "channel": "3Blue1Brown",
+    "why": "Track the horizontal unit vector through a stretch and a quarter turn in both orders. Where does it land each time?"
   },
   "math-dot-product": {
     "youtubeId": "LyGKycYT2v0",
     "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
-    "channel": "3Blue1Brown"
+    "channel": "3Blue1Brown",
+    "why": "Why would doubling the lane direction vector change the dot product even though the robot traveled the same distance?"
   },
   "software-sql-joins": {
     "youtubeId": "2HVMiPPuPIM",
     "title": "SQL Joins Tutorial for Beginners - Inner Join, Left Join, Right Join, Full Outer Join",
-    "channel": "Joey Blue"
+    "channel": "Joey Blue",
+    "why": "Sketch Ada’s two matches and Cam’s missing match, then predict what happens to each when you switch from an inner join to a left join."
   },
   "physics-kirchhoff": {
     "youtubeId": "Bt6V7D5av9A",
     "title": "Kirchhoff's voltage law | Circuit analysis | Electrical engineering | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "Trace one loop through the shared resistor and the 3 Ω branch, marking each voltage rise and drop."
   },
   "cloud-k8s-deployments": {
     "youtubeId": "V0n-QEvqrdI",
     "title": "Kubernetes Tutorial For Beginners | What is a Kubernetes Deployment | Deployments vs ReplicaSets",
-    "channel": "DevOps Topics"
+    "channel": "DevOps Topics",
+    "why": "Draw the old and new ReplicaSets and circle the Pod whose readiness would let the rollout advance."
   },
   "physics-newton": {
     "youtubeId": "EwGGh1dC3kQ",
     "title": "Newton's second law | Physics | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "How would the cart’s acceleration change if you doubled its mass but kept both the push and resistance fixed?"
   },
   "physics-torque": {
     "youtubeId": "TQQXpFhACSU",
     "title": "Torque | Physics | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "Draw the shortest distance from the hinge to each force’s line of action and compare the two lever arms."
   },
   "software-idempotency": {
     "youtubeId": "6TkTtqTu1zw",
     "title": "Idempotency in API : The Key Concept for Backend Engineers | System Design",
-    "channel": "InvolveInInnovation"
+    "channel": "InvolveInInnovation",
+    "why": "If the server saves the first change but the reply gets lost, which quantity update could you safely repeat?"
   },
   "cloud-observability-signals": {
     "youtubeId": "hLvwoow3XTk",
     "channel": "IBM Technology",
-    "title": "OpenTelemetry: Simplifying Hybrid Cloud Monitoring"
+    "title": "OpenTelemetry: Simplifying Hybrid Cloud Monitoring",
+    "why": "Which telemetry signal would you use to find overlapping work inside one slow checkout?"
   },
   "software-queue": {
     "youtubeId": "ypJwoz_SXTo",
     "title": "WHAT IS QUEUE? | Queue Data Structures | DSA Course | GeeksforGeeks",
-    "channel": "GeeksforGeeks"
+    "channel": "GeeksforGeeks",
+    "why": "Write down the order in which the workers take jobs, then compare it with the order in which they finish."
   },
   "software-transactions": {
     "youtubeId": "AcqtAEzuoj0",
     "title": "Database Transactions (ACID)",
-    "channel": "Computer Science Lessons"
+    "channel": "Computer Science Lessons",
+    "why": "If the booking insert fails after the seat count drops, what should a customer see once the transaction rolls back?"
   },
   "leadership-incident-command": {
     "youtubeId": "Jma_olvayNY",
     "title": "Leading Cybersecurity Incidents as Incident Commander and Responding to a Cyber Crisis",
-    "channel": "Hacker Valley Media"
+    "channel": "Hacker Valley Media",
+    "why": "How would you assign the rollback, the recovery check and the next public update so each has a clear owner?"
   },
   "leadership-postmortem": {
     "youtubeId": "qgHWzQ2zcqQ",
     "title": "Postmortem Culture at Google | Ramon Medrano Llamas | Conf42 SRE 2022",
-    "channel": "Conf42"
+    "channel": "Conf42",
+    "why": "Turn the twelve-minute alert delay into one test the team could run during a rehearsal."
   },
   "leadership-error-budget": {
     "youtubeId": "zmhjJmHD8x4",
     "title": "SREcon15 - Error Budgets and Risks",
-    "channel": "USENIX"
+    "channel": "USENIX",
+    "why": "Would you release today if a quarter of the error budget remained and the service was spending it at four times the planned rate?"
   },
   "leadership-v06-queue-growth-under-overload": {
     "youtubeId": "9ZvGq8pdjMg",
     "title": "13 Queuing Theory Explained, arrival rate, service rate, operating xtics, extra employee or machine",
-    "channel": "Dr. KOA..."
+    "channel": "Dr. KOA...",
+    "why": "How much of the service’s capacity can go toward clearing the backlog while 80 new jobs arrive each second?"
   },
   "cyber-cia": {
     "youtubeId": "mrMnmxAE6HI",
     "title": "CIA Triad Explained: Confidentiality, Integrity, Availability with Real Examples",
-    "channel": "Joseph H.Schuessler"
+    "channel": "Joseph H.Schuessler",
+    "why": "Which part of the CIA triad is at risk when outsiders can read a roster that remains accurate and available?"
   },
   "cyber-authn-authz": {
     "youtubeId": "JvJyp68w1e4",
     "title": "Authentication vs Authorization: Logical Access Controls",
-    "channel": "Farhat Lectures | CPA, CMA, EA & Accounting"
+    "channel": "Farhat Lectures | CPA, CMA, EA & Accounting",
+    "why": "Why can Mira’s sign-in succeed even when her request to edit grades in course B is denied?"
   },
   "cyber-least-privilege": {
     "youtubeId": "BAcPSxoPZjs",
     "title": "What is The Principle of Least Privilege?",
-    "channel": "CBT Nuggets"
+    "channel": "CBT Nuggets",
+    "why": "What would you let a reviewer see to compare five days of shipping totals while keeping customer addresses private?"
   },
   "cyber-zero-trust": {
     "youtubeId": "rsp9sS9uOBo",
     "title": "Zero Trust Architecture Explained",
-    "channel": "Andrew Hoffman"
+    "channel": "Andrew Hoffman",
+    "why": "If Sam switches laptops halfway through a lab session, what evidence would you want before allowing access to the notes?"
   },
   "physics-kinematics": {
     "youtubeId": "GtoamALPOP0",
     "title": "Position vs. time graphs | One-dimensional motion | Physics | Khan Academy",
-    "channel": "Khan Academy Physics"
+    "channel": "Khan Academy Physics",
+    "why": "Sketch a position graph for a shuttle that turns back at 4 m and mark where its velocity changes sign."
   },
   "physics-power": {
     "youtubeId": "RpbxIG5HTf4",
     "title": "Power | Work and energy | Physics | Khan Academy",
-    "channel": "khanacademymedicine"
+    "channel": "khanacademymedicine",
+    "why": "How would you explain to a lift operator why the same 147 J of work can require twice the average power?"
   },
   "math-linear-systems": {
     "youtubeId": "uQhTuRlWMxw",
     "channel": "3Blue1Brown",
-    "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra"
+    "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra",
+    "why": "If both calibration measurements came from the same distance, how could two different gain and offset pairs give the same reading?"
   },
   "advanced-cache-latency": {
     "youtubeId": "SAk-6gVkio0",
     "title": "How CPU Memory & Caches Work - Computerphile",
-    "channel": "Computerphile"
+    "channel": "Computerphile",
+    "why": "How many 2 ns cache lookups could you fit into the extra 80 ns spent waiting on one miss?"
   },
   "advanced-pipeline": {
     "youtubeId": "xP0gdY5nP4I",
     "title": "CPU Pipelining: Processing Multiple Instructions at Once",
-    "channel": "Troonics"
+    "channel": "Troonics",
+    "why": "Draw a five-stage pipeline and mark where the second instruction is when the first one finishes, assuming no stalls."
   },
   "advanced-amdahl": {
     "youtubeId": "2DlRDwHS2oU",
     "title": "L3.21 | Amdahl's law | Overall speedup of system | Amdahl's law example",
-    "channel": "Success GATEway"
+    "channel": "Success GATEway",
+    "why": "If decoding took no time at all, how many seconds would filtering and exporting still take?"
   },
   "advanced-strong-weak-scaling": {
     "youtubeId": "hOK0IgNf2qI",
     "title": "Scalability of Parallel Systems",
-    "channel": "Computing For All"
+    "channel": "Computing For All",
+    "why": "When you go from one worker to four, how many total updates would keep the workload at one million per worker?"
   },
   "advanced-roofline": {
     "youtubeId": "lx1oEGtZNK8",
     "title": "Introduction to the Roofline Model",
-    "channel": "NERSC"
+    "channel": "NERSC",
+    "why": "On a roofline sketch, where would a kernel doing 2 FLOP per byte sit if the two limits meet at 8 FLOP per byte?"
   },
   "advanced-memory-hierarchy": {
     "youtubeId": "AXf_C5qOm8o",
     "title": "Lecture 17. Memory Hierarchy and Caches - Carnegie Mellon - Comp. Arch. 2015 - Onur Mutlu",
-    "channel": "Carnegie Mellon Computer Architecture"
+    "channel": "Carnegie Mellon Computer Architecture",
+    "why": "Starting at the first reading in a 64-byte cache line, how many of its 8-byte readings do you use if you read every eighth one?"
   },
   "advanced-simd": {
     "youtubeId": "u6LBmiKkAm8",
     "title": "Single Instruction Multiple Data (SIMD)",
-    "channel": "Paderborn Center for Parallel Computing"
+    "channel": "Paderborn Center for Parallel Computing",
+    "why": "Sketch three rows of eight lanes and shade the ones that actually process the 19 readings."
   },
   "advanced-write-back": {
     "youtubeId": "uM8K0Z5usu8",
     "title": "Writing to caches",
-    "channel": "CompArchIllinois"
+    "channel": "CompArchIllinois",
+    "why": "How could ten small writes to one counter send fewer bytes than a single write of the whole cache line?"
   },
   "advanced-memory-bandwidth": {
     "youtubeId": "bw7qqyYyIZg",
     "title": "CPU & GPU Memory Bandwidth explained",
-    "channel": "Christopher Dobey"
+    "channel": "Christopher Dobey",
+    "why": "How much time could you save on a 64-byte read even with unlimited bandwidth if startup still takes 80 ns and the read now takes 84 ns?"
   },
   "advanced-v05-cache-misses": {
     "youtubeId": "D2N-PLLYTBM",
     "title": "Cache Memory, Placement Policies, Misc cache topics, Computer Architecture Lec 6/16",
-    "channel": "Renzym Education"
+    "channel": "Renzym Education",
+    "why": "In a four-slot direct-mapped cache, which block could you use instead of block 4 to avoid competing with block 0?"
   },
   "advanced-v07-working-set": {
     "youtubeId": "vYieQy3Zyng",
     "title": "Understanding the Working Set Model in Operating Systems: Memory Management for Beginners",
-    "channel": "CodeLucky"
+    "channel": "CodeLucky",
+    "why": "Slide a four-reference window across A, B, A, C, C, D, D and mark the first window that contains only two distinct pages."
   },
   "math-v06-vector-addition": {
     "youtubeId": "fNk_zzaMoSs",
     "title": "Vectors | Chapter 1, Essence of linear algebra",
-    "channel": "3Blue1Brown"
+    "channel": "3Blue1Brown",
+    "why": "Draw the two route arrows head to tail, then swap their order and compare the endpoints."
   },
   "math-v06-implicit-differentiation": {
     "youtubeId": "mSVrqKZDRF4",
     "title": "Implicit differentiation | Advanced derivatives | AP Calculus AB | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "How does the fact that a radius meets its tangent at a right angle help you check the slope at (3, 4)?"
   },
   "math-v06-radians": {
     "youtubeId": "EnwWxMZVBeg",
     "title": "Introduction to radians | Unit circle definition of trig functions | Trigonometry | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "If a wheel turns through 120°, what fraction of its circumference should the arc length equal?"
   },
   "math-v06-unit-circle-coordinates": {
     "youtubeId": "1m9p9iubMLU",
     "title": "Introduction to the unit circle | Trigonometry | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "Reflect the point at 30° across the vertical axis and identify which coordinate changes sign."
   },
   "math-v06-exponential-functions": {
     "youtubeId": "6WMZ7J0wwMI",
     "title": "Exponential growth functions | Exponential and logarithmic functions | Algebra II | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "For a signal that loses 20% per stage, why does the second stage remove fewer units than the first?"
   },
   "math-complex": {
     "youtubeId": "fqwR6RNPJgc",
     "title": "Multiplying complex numbers graphically example: -3i | Precalculus | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "Sketch how multiplying 3 − 4i by −3i changes the point’s direction and distance from the origin."
   },
   "physics-v06-lab-explore-wave-interference": {
     "youtubeId": "blur0MemUQA",
     "title": "Wave interference | Mechanical waves and sound | Physics | Khan Academy",
-    "channel": "khanacademymedicine"
+    "channel": "khanacademymedicine",
+    "why": "What displacement would cancel a 3 mm crest at the detector?"
   },
   "physics-gravity": {
     "youtubeId": "PIpnGilqefE",
     "title": "Newton's law of gravitation | Physics | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "At one planet radius above the surface, what distance from the center goes into the gravity formula?"
   },
   "physics-angular-momentum": {
     "youtubeId": "-7trrETEE7k",
     "title": "Conservation of angular momentum | AP Physics | Khan Academy",
-    "channel": "Khan Academy"
+    "channel": "Khan Academy",
+    "why": "If the platform’s moment of inertia halves with no external torque, what happens to its spin rate?"
   },
   "cloud-nat": {
     "youtubeId": "FTUV0t6JaDA",
     "title": "NAT Explained - Network Address Translation",
-    "channel": "PowerCert Animated Videos"
+    "channel": "PowerCert Animated Videos",
+    "why": "Trace a reply to public port 40002 back to the right laptop using the two port mappings."
   },
   "cloud-dhcp-dora": {
     "youtubeId": "e6-TaH5bkjo",
     "title": "DHCP Explained - Dynamic Host Configuration Protocol",
-    "channel": "PowerCert Animated Videos"
+    "channel": "PowerCert Animated Videos",
+    "why": "Which detail in the laptop’s request tells both servers that it chose server B?"
   },
   "cloud-vlan": {
     "youtubeId": "jC6MJTh9fRE",
     "title": "VLAN Explained",
-    "channel": "PowerCert Animated Videos"
+    "channel": "PowerCert Animated Videos",
+    "why": "Mark the switch ports that can forward a broadcast from port 1 when the trunk carries both VLANs."
   },
   "cloud-default-gateway": {
     "youtubeId": "pCcJFdYNamc",
     "title": "Default Gateway Explained",
-    "channel": "PowerCert Animated Videos"
+    "channel": "PowerCert Animated Videos",
+    "why": "For a packet going to 198.51.100.7, which router’s Ethernet address should the host use on the first hop?"
   },
   "software-v08-deep-dive-python-dictionaries": {
     "youtubeId": "daefaLgNkw0",
     "title": "Python Tutorial for Beginners 5: Dictionaries - Working with Key-Value Pairs",
-    "channel": "Corey Schafer"
+    "channel": "Corey Schafer",
+    "why": "As you count A, B, A, C, A, which updates change the dictionary’s length?"
   },
   "software-v08-deep-dive-python-sets": {
     "youtubeId": "r3R3h5ly_8g",
     "title": "Python Tutorial: Sets - Set Methods and Operations to Solve Common Problems",
-    "channel": "Corey Schafer"
+    "channel": "Corey Schafer",
+    "why": "Which set should you subtract from the other to find registered guests who never checked in?"
   },
   "software-v08-deep-dive-python-finally-clause": {
     "youtubeId": "NIWwJbo-9_8",
     "title": "Python Tutorial: Using Try/Except Blocks for Error Handling",
-    "channel": "Corey Schafer"
+    "channel": "Corey Schafer",
+    "why": "Which cleanup message appears at the end of both the run with ‘8’ and the run with ‘x’?"
   },
   "software-v08-deep-dive-git-branch": {
     "youtubeId": "e2IbNHi4uCI",
     "channel": "freeCodeCamp.org",
-    "title": "Git Branches Tutorial"
+    "title": "Git Branches Tutorial",
+    "why": "Draw the two branch pointers after committing B on draft and C on main, both starting from A."
   },
   "leadership-v08-deep-dive-toil": {
     "youtubeId": "apDSHvff_W8",
     "title": "SRE: How Can You Reduce Toil? (Site Reliability Engineering)",
-    "channel": "GEL (by Omniplex Learning)"
+    "channel": "GEL (by Omniplex Learning)",
+    "why": "If the automated checks need 45 minutes of maintenance and review each week, how many minutes of work do they actually save?"
   },
   "leadership-v08-deep-dive-load-shedding": {
     "youtubeId": "mrICvj3eMsM",
     "title": "Ep. 28: Load Shedding Explained in About 22 Minutes",
-    "channel": "Systemic Stack English"
+    "channel": "Systemic Stack English",
+    "why": "How many of the 55 optional requests fit after you reserve capacity and admit all 70 essential requests?"
   },
   "leadership-v08-deep-dive-business-impact-analysis": {
     "youtubeId": "oOD1A9rHH28",
     "title": "Business Continuity Business Impact Analysis",
-    "channel": "Tom Olzak"
+    "channel": "Tom Olzak",
+    "why": "Work backward from the 4 p.m. dispatch deadline to find the latest time the team can start restoring identity services."
   },
   "leadership-v08-deep-dive-monitoring-symptoms": {
     "youtubeId": "OTqikK7bbik",
     "title": "Four Golden Signals for Monitoring Systems | Site Reliability Engineering (SRE)",
-    "channel": "Interview Kickstart US"
+    "channel": "Interview Kickstart US",
+    "why": "Which regional error rate would reveal the failed saves hidden by the overall rate of 0.5%?"
   },
   "cyber-v08-deep-dive-authentication-factor": {
     "youtubeId": "yCJyPPvM-xg",
     "title": "Multi-factor Authentication - SY0-601 CompTIA Security+ : 2.4",
-    "channel": "Professor Messer"
+    "channel": "Professor Messer",
+    "why": "Why do a password and a second memorized code still count as one kind of evidence?"
   },
   "cyber-v08-deep-dive-csf-govern-function": {
     "youtubeId": "pPPiaGU12Og",
     "title": "The NIST Cybersecurity Framework (CSF) 2.0",
-    "channel": "National Institute of Standards and Technology"
+    "channel": "National Institute of Standards and Technology",
+    "why": "What changed on day nine that calls for another review before the supplier’s approval expires?"
   },
   "cyber-v08-deep-dive-csf-identify-function": {
     "youtubeId": "ZkMfU3pJZKk",
     "title": "NIST CSF 2.0: The 6 Core Functions Explained",
-    "channel": "BeyondTrust"
+    "channel": "BeyondTrust",
+    "why": "Draw the dependency that could keep new users out of both the booking portal and the dispatch dashboard."
   },
   "cyber-v08-deep-dive-csf-protect-function": {
     "youtubeId": "eip5Ffun1Dg",
     "title": "Lecture-16 | NIST CSF 2.0 – Protect Function – 1st Category | Hemang Doshi | 2024",
-    "channel": "Hemang Doshi"
+    "channel": "Hemang Doshi",
+    "why": "After Dana transfers from course A to course B, which edit should be allowed and which should be denied?"
   },
   "cyber-v06-lab-make-an-authorization-decision": {
     "youtubeId": "eRpnHU_v76Y",
@@ -14456,5 +14518,54 @@ window.LearnVideos = {
     "title": "Stop Wasting Engineering Time: How to Identify & Reduce \"Toil\" in SRE - TaUB Solutions",
     "channel": "TaUB Solutions",
     "why": "Identify a task in the video that grows with service demand. Split the report example into repeatable steps and the judgment that remains after automation."
+  },
+  "cloud-subnetting": {
+    "youtubeId": "5-wlfAdcmFQ",
+    "title": "How to solve ANY Subnetting Problems in 60 seconds or less - Subnetting Mastery - Part 3 of 7",
+    "channel": "Practical Networking",
+    "why": "Pause at a subnet boundary. Find the block size yourself and use it to check the first and last addresses."
+  },
+  "cloud-recovery-rto-rpo": {
+    "youtubeId": "LEom2sr5Q44",
+    "title": "RPO & RTO - Recovery Point and Time Objective",
+    "channel": "3aayaam",
+    "why": "Mark the last usable copy, the interruption and the service return on one timeline. Identify the interval for each recovery goal."
+  },
+  "advanced-qubit-superposition": {
+    "youtubeId": "HSM1GfukQMI",
+    "title": "How Qubits Really Work.",
+    "channel": "Qiskit",
+    "why": "Choose a measurement basis. Sketch the predicted distribution of outcomes, then compare it with repeated measurements in the lab."
+  },
+  "software-testing-pyramid": {
+    "youtubeId": "2em_sPuH7kQ",
+    "title": "The Testing Pyramid - System Design",
+    "channel": "Greg Hogg",
+    "why": "Pick one failure in a checkout flow. Which layer could catch it first, and what would remain untested?"
+  },
+  "leadership-sli-slo-sla": {
+    "youtubeId": "E3ReKuJ8ewA",
+    "title": "The Art of SLOs (Service Level Objectives)",
+    "channel": "Google Cloud Tech",
+    "why": "Identify a user-visible event, the fraction of those events that succeed and a target over a time window. What else would a service agreement specify?"
+  },
+  "math-eigen": {
+    "youtubeId": "cdZnhQjJu4I",
+    "title": "21. Eigenvalues and Eigenvectors",
+    "channel": "MIT OpenCourseWare",
+    "why": "Pause before the matrix calculation. Predict which nonzero vectors will remain on their original line and whether they will reverse direction.",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/"
+  },
+  "math-bayes": {
+    "youtubeId": "HZGCoVF3YvM",
+    "title": "Bayes theorem, the geometry of changing beliefs",
+    "channel": "3Blue1Brown",
+    "why": "Label the regions representing all observations that match the evidence. Which fraction of that area also satisfies the hypothesis?"
+  },
+  "advanced-entanglement": {
+    "youtubeId": "pS69lqCMdy8",
+    "title": "Bell’s Inequality and the Power of Quantum Entanglement",
+    "channel": "Qiskit",
+    "why": "Distinguish the results for each qubit by itself from the pattern of paired results. Why is agreement in just one basis insufficient evidence?"
   }
 };

@@ -485,7 +485,8 @@
       <button class="button primary" type="button" data-video-load="${esc(id)}">▶ Load video here</button>
       <small>YouTube connects when you load the player. Press Play when ready.</small>
       </div><button class="text-button" type="button" data-video-stop hidden>Close player</button>
-      <a class="text-button" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Playback trouble? Open on YouTube ↗</a>`
+      <a class="text-button" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer">Playback trouble? Open on YouTube ↗</a>
+      ${link?`<a class="text-button" data-lecture href="${esc(link)}" target="_blank" rel="noopener noreferrer">Lecture and transcript ↗</a>`:''}`
       :link?`<a class="button" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open lecture and transcript ↗</a>`
       :'<p>No companion is available here. Continue with the written example or choose a video below.</p>';
     return `<div class="video-meta"><p class="eyebrow">${label}</p><h3>${esc(v.title||l.title)}</h3>

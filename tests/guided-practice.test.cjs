@@ -45,6 +45,8 @@ test('all lessons keep identity, reference lineage, flagship experiments and val
     }
     const g=guide(l);
     assert.ok(g.labPlan.length>=4 && g.memoryLadder.length>=4 && g.essentialQuestion,l.id);
+    assert.match(g.video?.youtubeId || '',/^[a-zA-Z0-9_-]{11}$/,l.id);
+    if(P.guided(l))assert.ok(P.focused(l) && g.video.title && g.video.channel && g.video.why,l.id);
     if(P.focused(l))assert.equal(g.video.youtubeId,videos[P.parent(l).id].youtubeId);
   }
   assert.equal(answers.size,4);
@@ -54,7 +56,7 @@ test('worked lessons have sources, teaching, lab variations, and two explained c
   let prior=0;
   assert.equal(matched.length,Object.keys(cases).length);
   assert.equal(new Set(matched.map(l=>l.domain)).size,7);
-  assert.equal(Object.keys(videos).length,matched.length);
+  assert.equal(Object.keys(videos).length,lessons.filter(l=>P.guided(l)).length);
   assert.equal(Object.keys(preserved).length,7);
   for(const l of matched){
     const c=P.study(l),g=guide(l);

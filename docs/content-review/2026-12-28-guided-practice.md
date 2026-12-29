@@ -13,11 +13,11 @@ The starting point is curriculum integration commit `02a46ef`. This preview keep
 | Source matching | 7,655 | A recall question assembled from claims in the catalog |
 | Guided labs | 1,673 | A specialized lab sequence, excluding the shared template |
 | Related lab links | 5,785 | A link to a different activity from the same source family |
-| Topic videos | 1,479 records | 192 distinct video companions and 1,287 related activities |
+| Topic videos | 1,572 records | 200 distinct topic videos with viewing prompts and 1,372 related activities |
 | Interactive examples | 16 | Adjustable models on 142 records, with 48 ungraded calculation problems |
 | Workshop | 48 | 36 robotics and 12 AI evaluation cases, separate from the 8,000 records |
 
-These counts overlap. The second pass added 130 of the 192 source lessons, with 260 checks and 780 answer explanations. Across the 200 worked lessons, there are 30 cloud, 34 advanced computing, 30 software, 17 cybersecurity, 27 leadership, 48 math and 14 physics lessons. The 1,287 linked activities use the two applied questions from their source after their own questions. Reusing a question does not increase the authored count.
+These counts overlap. The second pass added 130 of the 192 source lessons, with 260 checks and 780 answer explanations. Across the 200 worked lessons, there are 30 cloud, 34 advanced computing, 30 software, 17 cybersecurity, 27 leadership, 48 math and 14 physics lessons. The 1,287 activities linked to the 192 new lessons include two applied questions from their source after their own questions. Reusing a question does not increase the authored count.
 
 ## What changes for the learner
 
@@ -30,6 +30,12 @@ Practice accepts a written response on all 8,000 records. A student can reveal t
 | Worked example | 1,432 | A case with an explanation, an example and a common mistake |
 | Guided investigation | 4,881 | A lab in the same topic family with a structured reasoning sequence |
 | Reflection | 1,687 | An open prompt, the concept example and a comparison with the source explanation |
+
+## Video coverage
+
+Every worked lesson now pairs a different topic video with a viewing prompt. The eight flagship videos fill the last reader slots without an embedded video ID. The eigenvalues lesson still offers the MIT lecture and transcript. Across 8,000 records, 1,572 use these topic videos and 6,428 use broader introductions labeled “Background viewing.” Those background choices come from 11 videos. They are still candidates for more focused material.
+
+The browser creates a YouTube privacy-enhanced embed only after the learner asks to load it. The checks verify formatted IDs, video metadata and the embed flow. Restrictions by a provider, network or device may still prevent playback.
 
 ## Scope and evidence
 
@@ -46,6 +52,7 @@ For the first 62 lessons, the HTTP check reached 64 of 65 distinct references. A
 - [Solve a case](../../learn-browse.html?show=cases#discover)
 - [Due for review](../../learn-browse.html?show=due#discover)
 - [Queue growth and recovery](../../lesson.html?lesson=leadership-v06-queue-growth-under-overload&view=lab)
+- [Eigenvalues, video and transcript](../../lesson.html?lesson=math-eigen&view=video)
 - [Cache latency](../../lesson.html?lesson=advanced-cache-latency&view=lab)
 - [Guided labs](../../learn-browse.html?show=labs#discover)
 - [Linux processes and exit codes](../../lesson.html?lesson=cloud-linux-processes&view=explain)
@@ -67,6 +74,7 @@ python3 tools/build_runtime.py --commit HEAD
 PORTFOLIO_REQUIRE_MEDIA=1 node --test tests/ambience-contract.test.cjs
 PORTFOLIO_RUNTIME_ROOT=. npm run test:browser
 node tests/content-browser.test.cjs
+PORTFOLIO_RUNTIME_ROOT=. npm run test:refinement-browser
 node tests/platform-mastery-browser.test.cjs
 for engine in chromium webkit
 do
