@@ -99,7 +99,11 @@
   };
 
   const load = () => {
-    if (page === 'lesson.html' || page.startsWith('learn')) {
+    // The academy module mounts only on the overview, seven subject pages and
+    // the reader. In particular, a legacy lab link redirects to the reader,
+    // where loading the syllabus twice can cancel the first request in WebKit.
+    if (page === 'lesson.html' || page === 'learn.html' ||
+        /^learn-(cloud|advanced|software|cyber|leadership|math|physics)\.html$/.test(page)) {
       addScript('learning-academy.js?v=20261109-v1', 'learning-academy');
     }
 

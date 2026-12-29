@@ -16,6 +16,10 @@ ADDITIONS = ('learning-guides.js', 'learning-cases.js', 'learning-practice.js',
              'deep-learning/robotics/advanced-controls.json', 'deep-learning/robotics/field-estimation.json')
 # Combined SHA-256 over sorted relative names and raw file hashes, 2026-12-28.
 BASELINE = '29313fb7a51f316ce8ed0602264c5df50ec4677641160549559f9fe813cadaa0'
+LAYOUT = {
+    'site-navigation.js': '147a1c422a4ef4490cfc10e092f2eec6f2b303ff84ab02c631667b2721ee2349',
+    'quantum-cube.js': 'e841b335e77b7745d11cdf11963601681276aa750a8efc79da9ff3eefd776c16'
+}
 
 
 def snapshot_files():
@@ -41,12 +45,17 @@ def page(name, data):
     return text.encode()
 
 
-def stage(snapshot, output):
+def stage(snapshot, output, with_layout=False):
     if output.exists() or snapshot in output.resolve().parents:
         raise ValueError('Choose a new local directory outside the captured site.')
     if fingerprint(snapshot) != BASELINE:
         raise ValueError('Snapshot differs from the inspected Learn release. Compare the changes first.')
     files = {}
+    if with_layout:
+        for name, expected in LAYOUT.items():
+            if sha256((snapshot / name).read_bytes()).hexdigest() != expected:
+                raise ValueError('Shared script has changed since inspection: ' + name)
+            files[name] = (ROOT / name).read_bytes()
     for name in snapshot_files() + list(ADDITIONS):
         data = (ROOT / name).read_bytes()
         current = snapshot / name
@@ -68,5 +77,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot', type=Path, help='Local copy of the inspected OSU Learn files')
     parser.add_argument('output', type=Path, help='New local directory for changed files only')
+    parser.add_argument('--with-layout', action='store_true', help='Include both verified shared layout changes')
     args = parser.parse_args()
-    print('Staged', stage(args.snapshot.resolve(), args.output.resolve()), 'Learn files for local preview.')
+    print('Staged', stage(args.snapshot.resolve(), args.output.resolve(), args.with_layout), 'files for local preview.')

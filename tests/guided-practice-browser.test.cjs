@@ -29,7 +29,7 @@ async function checkViewport(browser,base,mobile) {
   const name = mobile?'phone':'desktop';
   const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},
     isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
-  const network=[],errors=[];
+  const network=[],errors=[],syllabus=[];
   await ctx.route('https://**/*',route=>{
     const url = route.request().url();
     if(url.includes('youtube-nocookie.com')) network.push(url);
@@ -37,6 +37,9 @@ async function checkViewport(browser,base,mobile) {
   });
   await ctx.route(/\.(mp4|mp3|ogg|wav)(\?.*)?$/,route=>route.abort());
   const page=await ctx.newPage();
+  page.on('request',r=>{
+    if(new URL(r.url()).pathname==='/assets/learning-academy.json')syllabus.push(r.frame().url());
+  });
   page.setDefaultTimeout(15000);
   page.setDefaultNavigationTimeout(45000);
   page.on('pageerror',e=>errors.push(e.message));
@@ -53,6 +56,11 @@ async function checkViewport(browser,base,mobile) {
   };
   const shot = n=>page.screenshot({path:path.join(output,name+'-'+n+'.png')});
   const fit = async step=>{
+    // Measure after the destination has loaded its fonts and laid out the header.
+    await page.evaluate(async()=>{
+      await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    });
     const gap=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.ok(gap<=1,name+' '+step+' overflow by '+gap+'px');
   };
@@ -136,8 +144,14 @@ async function checkViewport(browser,base,mobile) {
     assert.match(await el('#essential-question').innerText(),/hostname resolves/);
     if(mobile)await page.setViewportSize({width:320,height:720});
     await fit('legacy reader');
+    const priorLoads=syllabus.length;
     await go('learn-labs.html?lesson=cloud-subnetting&view=lab&standalone=1');
     await el('[data-flagship-experiment]').waitFor();
+    await el('.academy-lesson-contract[data-lesson="cloud-subnetting"]').waitFor({state:'attached'});
+    if(!process.env.PORTFOLIO_OSU_PREVIEW || process.env.PORTFOLIO_OSU_LAYOUT==='1'){
+      assert.equal(syllabus.length-priorLoads,1,'Only the destination lesson needs syllabus data');
+      assert.match(syllabus.at(-1),/lesson\.html\?lesson=cloud-subnetting/);
+    }
     assert.match(page.url(),/lesson\.html\?lesson=cloud-subnetting&view=lab&standalone=1/);
     await fit('legacy lab');
     await go('lesson.html?lesson=math-derivatives&view=lab');
