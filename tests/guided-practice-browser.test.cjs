@@ -42,7 +42,15 @@ async function checkViewport(browser,base,mobile) {
   page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400 && r.url().startsWith(base) && !r.url().endsWith('favicon.ico'))errors.push(r.url())});
   const el=s=>page.locator(s);
-  const go = async href=>{await page.goto(base+href,{waitUntil:'domcontentloaded'});};
+  const go = async href=>{
+    await page.goto(base+href,{waitUntil:'domcontentloaded'});
+    // The site adds its study plan after the core lesson mounts. Confirm the
+    // intended plan has loaded before navigating away from fast direct links.
+    if(new URL(page.url()).pathname.endsWith('/lesson.html')) {
+      const id=new URL(page.url()).searchParams.get('lesson');
+      await el('#study-plan .academy-lesson-contract[data-lesson="'+id+'"]').waitFor({state:'attached'});
+    }
+  };
   const shot = n=>page.screenshot({path:path.join(output,name+'-'+n+'.png')});
   const fit = async step=>{
     const gap=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -50,6 +58,7 @@ async function checkViewport(browser,base,mobile) {
   };
   try {
     await go('learn.html');
+    await el('.academy-overview').waitFor({state:'attached'});
     await el('a[href="learn-workshop.html"]').first().waitFor();
     if (process.env.PORTFOLIO_OSU_PREVIEW==='1') {
       await page.waitForFunction(()=>window.SolarNavigation?.revision===7);
@@ -144,6 +153,7 @@ async function checkViewport(browser,base,mobile) {
     await fit('derived case');
     await activity.locator('a').click();
     await el('#concept').waitFor();
+    await el('.academy-lesson-contract[data-lesson="cloud-terraform-state"]').waitFor({state:'attached'});
     await fit('source after activity');
     assert.deepEqual(errors,[]);
     console.log('PASS',engine,name,'filters, checks, video choice, lab notes, legacy routes');

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "cbe68543ddcb64f8e204e2b98a82f1131492b6c5",
+  "sourceCommit": "e491d1b8720f559e5bfb2c05baa069ce00454121",
   "bytePolicy": "Exact Git blobs; artifacts verified against committed SHA-256 and size.",
   "files": [
     {
@@ -971,6 +971,17 @@
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
+      "path": "deep-learning/ai/model-evaluation.json",
+      "size": 62618,
+      "sha256": "daeeabf0ffdb1b774a0b8fc002c172e17a1b49de010fcddb508d23b95296af20",
+      "source": {
+        "kind": "git-blob",
+        "blob": "94e0288698c6d2aef90424974057c848f82c4eb1"
+      },
+      "owningComponent": "deep-learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
       "path": "deep-learning/cloud/automation.json",
       "size": 448716,
       "sha256": "cc419e3b32f84260ce8b1dac1030b7e2fcd0f77bb75aad63b5e0b66cdf3c7bef",
@@ -1038,11 +1049,11 @@
     },
     {
       "path": "deep-learning/cloud/networking.json",
-      "size": 815651,
-      "sha256": "e63ec22913f7de85bc7888f1b68287c360b37ca856182173d9a3b0eea698bfd4",
+      "size": 816447,
+      "sha256": "a20b1e20244cea7c6f973408b6d4ac40a2af311e02b5dc6156b76cb8f7b9cc1d",
       "source": {
         "kind": "git-blob",
-        "blob": "4667bc2997362c39e1a687e24614ad27dcc94cbf"
+        "blob": "591040f9af088a77969dd53564510214eafd315a"
       },
       "owningComponent": "deep-learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -1192,11 +1203,11 @@
     },
     {
       "path": "deep-learning/cyber/risk.json",
-      "size": 486781,
-      "sha256": "1b09d6bf0bd203e3ef52d5aa095d34e0f4e4655248786b3792ec8c0b59ea737b",
+      "size": 487607,
+      "sha256": "90b6869866c371f0402cda824ff5e5f2fa58e3519b0f9b6fe1cfefb28ac21f23",
       "source": {
         "kind": "git-blob",
-        "blob": "d4e182e5a4dc7cede92adfdb127b753a04549b9e"
+        "blob": "c82c3347f660cc0a13845234791c101c4c7afde3"
       },
       "owningComponent": "deep-learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -1214,22 +1225,22 @@
     },
     {
       "path": "deep-learning/leadership/capacity.json",
-      "size": 320111,
-      "sha256": "d49065b319eaa4d734b90c13e7766c4f994d5ca59170a59dd5695b45fe48be05",
+      "size": 320926,
+      "sha256": "79ada28ebd484ae34020318bc6ab57968e1cd85add36662afca83bc31fb44d6b",
       "source": {
         "kind": "git-blob",
-        "blob": "5eb6fd30762f009ded6773ca896426dfafff12cd"
+        "blob": "6ad5e5f15c2173f1d0d9e2db1e8167c35b1e0520"
       },
       "owningComponent": "deep-learning",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
       "path": "deep-learning/leadership/finance.json",
-      "size": 319207,
-      "sha256": "97c4eeef58e362ed74083f6c214ffed154e82e2697a8d0626fd1abc7a5cd638c",
+      "size": 320017,
+      "sha256": "f1aa53a548a0ac2ea5e8a0a3467d48d921722fae7d2e34332227323744c5776e",
       "source": {
         "kind": "git-blob",
-        "blob": "97605309f6bdc0be77ea0a9c06b2cbe633444d85"
+        "blob": "59562166c7953199f32bcdd1f3aa669f366a2f6b"
       },
       "owningComponent": "deep-learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -1302,11 +1313,11 @@
     },
     {
       "path": "deep-learning/leadership/projects.json",
-      "size": 277291,
-      "sha256": "e28534a96df769799a61599ddaf058a58bbf92a847c14df7b26aef1299feecbc",
+      "size": 278213,
+      "sha256": "5e0de2132c1d390fcd5e3f793720a12f1d098e7ac65dd76429ed05a7f9e5aaae",
       "source": {
         "kind": "git-blob",
-        "blob": "ab183f4c54f55d4adf5d83aad9bf41c687b4aa8f"
+        "blob": "56fd72d71c8c294c51eb534e46ac65e4d7b50134"
       },
       "owningComponent": "deep-learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -1379,11 +1390,11 @@
     },
     {
       "path": "deep-learning/math/algebra.json",
-      "size": 465965,
-      "sha256": "852149e77db18c1d0008bf49400869fc94a36fa5d9a01c718e3448bae1fa4638",
+      "size": 466730,
+      "sha256": "72d0053b4a31b315add9172a31c3be7b49038704475cf2341dae63b8d67af780",
       "source": {
         "kind": "git-blob",
-        "blob": "1cb0d98edd68689252c925540d94160ba9061299"
+        "blob": "b2c079d0bb664bbe7f7f75659c55bcfab628dd02"
       },
       "owningComponent": "deep-learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -1609,6 +1620,39 @@
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
+      "path": "deep-learning/robotics/advanced-controls.json",
+      "size": 46187,
+      "sha256": "78a2327ee3ccae496f34038e74c68b9978362adbe3cb5ab666594c9c1003bf36",
+      "source": {
+        "kind": "git-blob",
+        "blob": "895634aa4317d72b6826eb690e0b8273b97d55f1"
+      },
+      "owningComponent": "deep-learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "deep-learning/robotics/controls.json",
+      "size": 44637,
+      "sha256": "6437354bc5f8c06fcf54422d47156e8995fdbc0f55843069e96bd76780b57804",
+      "source": {
+        "kind": "git-blob",
+        "blob": "dd16f579b39d9c3b8ac17b3cf118a56881265f45"
+      },
+      "owningComponent": "deep-learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "deep-learning/robotics/field-estimation.json",
+      "size": 38847,
+      "sha256": "618c0e070b859a0dbe9387175bb387ad528fd1b7f0190ed84520c8d1710ac2d3",
+      "source": {
+        "kind": "git-blob",
+        "blob": "b9540b92fdaaae3d5576db16810fb006baf8d828"
+      },
+      "owningComponent": "deep-learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
       "path": "deep-learning/software/algorithms.json",
       "size": 452424,
       "sha256": "283b74c10450b46ff775b3f0bca508702ac54f2dceee19976fbfd464bb9ccc65",
@@ -1654,11 +1698,11 @@
     },
     {
       "path": "deep-learning/software/databases.json",
-      "size": 659059,
-      "sha256": "95487db24cdd7911b16a12e9b0841df0e7df57619863e96ae017282a842f4c15",
+      "size": 659894,
+      "sha256": "5ce078ee81e5080acd22531d8e3b14c14a3b164a7fab62b93bb74b472059bba0",
       "source": {
         "kind": "git-blob",
-        "blob": "201d0002ce44ffb6535b774020eb4f8619e69703"
+        "blob": "27eaa6d6e4c7b25d0ee81efa675be0bc8ef1738b"
       },
       "owningComponent": "deep-learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2517,11 +2561,11 @@
     },
     {
       "path": "knowledge.js",
-      "size": 204392,
-      "sha256": "cb089b5c9ca5ef05e18ecdb60bdca9c6ebb3c22dae0b1e4b10f40055ae709cb6",
+      "size": 210359,
+      "sha256": "6caf622e78a62e0d780dd136043d5e5958cc31510141c3a830c50cde15b5e449",
       "source": {
         "kind": "git-blob",
-        "blob": "851fb52dfdd1b71b38c2d0fb64de9440c08f1787"
+        "blob": "fb887b0e4aadc038f71ab96fc439e6292d05c61d"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2572,11 +2616,11 @@
     },
     {
       "path": "learn-browse.html",
-      "size": 22224,
-      "sha256": "ee13782e314638865a1aca2fc2de7ded7923bfba16fae1d45410783588bf3e9b",
+      "size": 23053,
+      "sha256": "9ea56b03372550cff61876275bfacf4670ae960338d29b8a5bc44dba30f558b8",
       "source": {
         "kind": "git-blob",
-        "blob": "528b21834dd0c2d4cc031fddb6917d2470e443e1"
+        "blob": "4973cb78ec17536dc0463e7d67e7f78fed1762bf"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2616,22 +2660,22 @@
     },
     {
       "path": "learn-glossary.html",
-      "size": 22229,
-      "sha256": "07370b7be287357d0e8508b6172889948f1c2910ceef95a228cd4f5eaa45a4d5",
+      "size": 22466,
+      "sha256": "7c84e8487519b8f0ba25acf72c840081fc706c73db45a6f15f4f09afba34d9cb",
       "source": {
         "kind": "git-blob",
-        "blob": "3d7fcacccacb612d2b469036d06a53f501072860"
+        "blob": "b6b5958d7d3a314949ec8d751a72d1aee1fe7c18"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
       "path": "learn-labs.html",
-      "size": 22223,
-      "sha256": "ccea34601ff8026e5f50609d4efc7f907a5f45ccf5798c0a083fa85238135cf4",
+      "size": 22547,
+      "sha256": "dbfee1da51a6247dcebdb5e3a1128473bde2655fbe6783f3575938af030de214",
       "source": {
         "kind": "git-blob",
-        "blob": "6dfadb6b8f5f8950e0bfd818662abd99ddbf24d0"
+        "blob": "914572e35168a870860cbec085920ae359f8bd49"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2649,22 +2693,22 @@
     },
     {
       "path": "learn-map.html",
-      "size": 22219,
-      "sha256": "96488f23451b51fd6b8374835a4732757d2cfb70a74339619277372c84d1eceb",
+      "size": 22456,
+      "sha256": "39e1292841027fd3b5a07abb8ccd060b89a0fb56db699574cf1ecf4056cb5253",
       "source": {
         "kind": "git-blob",
-        "blob": "b2838ec07f678b7cbb03aaeddc0b515ff43a37d1"
+        "blob": "d874fc34eecf425b5c330722febd9642003bc44a"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
       "path": "learn-mastery.html",
-      "size": 22218,
-      "sha256": "13dce535406f65a6a5be95d025aeef2adc675cfedd7dd4be7c21450beab7634b",
+      "size": 22455,
+      "sha256": "94301afed423a632a29c72b085500e93f401d80a26962bd38c9f08b8241b4a40",
       "source": {
         "kind": "git-blob",
-        "blob": "fb75bbdb2abd60a661c7dd84b21527843715a59c"
+        "blob": "85f6d7574290efea96597588dc1703cd6c6e0fc3"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2682,11 +2726,11 @@
     },
     {
       "path": "learn-paths.html",
-      "size": 24653,
-      "sha256": "462c0a6d5d3c29916ca8772e14a74f29d700ab3401f757ba8b0f61e9df95363a",
+      "size": 24887,
+      "sha256": "d9c13eaea9e9c946070da22e36442903b1129c39d331e9b1803b9a4fbb3235d9",
       "source": {
         "kind": "git-blob",
-        "blob": "ac5e33d742353d95f3987b49c5771153b67c493f"
+        "blob": "a849498ca1c05e4b1d853bd875213bbe53e4b700"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2704,11 +2748,11 @@
     },
     {
       "path": "learn-practice.html",
-      "size": 22219,
-      "sha256": "91976f3dc9fce88aa2cd28d0032c596b0c9e431348e30acaa2aa99ad620e6edf",
+      "size": 22456,
+      "sha256": "873b650be0f8cfb2ad4ba22b4771d23f9602dbed273c09e3f4e0e44d5e2eb620",
       "source": {
         "kind": "git-blob",
-        "blob": "93eb910cdbc0eb2c3fd246a953dbcf90e265bab4"
+        "blob": "b7e5cd46ace07c3952a27b602669aa588d2c7bd4"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2726,22 +2770,33 @@
     },
     {
       "path": "learn-verify.html",
-      "size": 22221,
-      "sha256": "bf3aeddc21945fb3d30822579745ea549d353d957bae4537898744b26c74d79d",
+      "size": 22458,
+      "sha256": "4b0611d2bc995356dacd9607f30dee7b9deda7954682c53c2c8b890d47f6043a",
       "source": {
         "kind": "git-blob",
-        "blob": "8a36275926e4580a92e672f5a2101967f9429eb9"
+        "blob": "10ffef6be1a90497c3ed0fcc023d174ace9a6bfa"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learn-workshop.html",
+      "size": 8412,
+      "sha256": "e69e65b518065a62ca5eee4c3616589b6744eb4a59ba967f7e4dddb0bea6f408",
+      "source": {
+        "kind": "git-blob",
+        "blob": "6c6a6b3d5ecdd3e35f2f072a92d11c7051759329"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
       "path": "learn.html",
-      "size": 25723,
-      "sha256": "3ab7324213e5a7676775832e9d697ebc88d48f30eab805d6ab219304e06cc22e",
+      "size": 26135,
+      "sha256": "d6bca918009f4268779519b3f8126fe3f1f562077ad4198dc463c3930cd4a20a",
       "source": {
         "kind": "git-blob",
-        "blob": "192f317932f2350465a86961683e95dda22a98da"
+        "blob": "b72a379d592938cc92ae1073f1cacd15b733954f"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2802,6 +2857,17 @@
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
+      "path": "learning-cases.js",
+      "size": 266495,
+      "sha256": "3d2b73757682b6b2e7ea6036979a72aa250821ec8ad2faade5c515edbde79eb3",
+      "source": {
+        "kind": "git-blob",
+        "blob": "7053aa0535ee9becff5919c7a14f86acaf274853"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
       "path": "learning-depth.css",
       "size": 5942,
       "sha256": "d29ce133361c5624201fbf297e169274b8ca42ac04dbb5f2e1f0b28488b21a29",
@@ -2846,6 +2912,28 @@
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
+      "path": "learning-guides.js",
+      "size": 25278,
+      "sha256": "455caea75eb07de1a3348b86a4f5708853f87e994abd45d730bef7c97d5695dc",
+      "source": {
+        "kind": "git-blob",
+        "blob": "03a26ea8f04baf2a3556879dc2972243672a1ef6"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-lab-index.js",
+      "size": 76769,
+      "sha256": "21ae77bc53ced186c3e1c96a099e5a3ea64d11ce130ee60abcc18a756df3779d",
+      "source": {
+        "kind": "git-blob",
+        "blob": "a34594463c34c5d83f34ddb375c561a43aed43b5"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
       "path": "learning-next.css",
       "size": 2781,
       "sha256": "e05d670aa437afe2faf73a567a64a11d7bf3413efb56419e4bc61683cddd23a2",
@@ -2863,6 +2951,28 @@
       "source": {
         "kind": "git-blob",
         "blob": "6dd53a9cdd02e5aee9da0c83d7d30a0ef6234d71"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-practice.css",
+      "size": 4639,
+      "sha256": "7c61c763111fc3243b4591bdc833779e75114669e228d070cd412258097cfd03",
+      "source": {
+        "kind": "git-blob",
+        "blob": "4dcfb242c854c3b9433df2ffe0b9bfbefaaefc0b"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-practice.js",
+      "size": 10807,
+      "sha256": "fc588b5f4eff0bd99008fbd41ab803e94499b0b88e20b2666b7035b67e2b51bd",
+      "source": {
+        "kind": "git-blob",
+        "blob": "fa4dad263250354f88747c1b9c6ac0a3bd82e238"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2901,12 +3011,34 @@
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
-      "path": "lesson.html",
-      "size": 22545,
-      "sha256": "2cc51e8097f476567fb6301cbf1ab3ec517f612b2200b17e865b95a4ef68ca0a",
+      "path": "learning-workshop.css",
+      "size": 7340,
+      "sha256": "4400ad796c3d1ae956512faeec29ea5e9db1e7e60ea89f02e27930945439a96b",
       "source": {
         "kind": "git-blob",
-        "blob": "124c42240d6b80a5b84a7afe9a46d4113df64b27"
+        "blob": "d76ca0ae7a9583e987527a419ebc323627dce941"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "learning-workshop.js",
+      "size": 14581,
+      "sha256": "885d11075a193a8b2d9f54a14980ed0b4ea0e13a00ac8f06ec0b50e196d4e1c6",
+      "source": {
+        "kind": "git-blob",
+        "blob": "f29884b039eb863e70dbad11a9803ec7acf5e52e"
+      },
+      "owningComponent": "learning",
+      "deploymentClassification": "KEEP_PRODUCTION"
+    },
+    {
+      "path": "lesson.html",
+      "size": 22842,
+      "sha256": "bd99bb9051ed3cc454f44c3b0ce5e040a6cf5bc2e9d3ae31f9473bba2dfe8940",
+      "source": {
+        "kind": "git-blob",
+        "blob": "33de7ac068eda94340fd258f76ed64033c08096f"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3375,11 +3507,11 @@
     },
     {
       "path": "quantum-cube.js",
-      "size": 6470,
-      "sha256": "e841b335e77b7745d11cdf11963601681276aa750a8efc79da9ff3eefd776c16",
+      "size": 6900,
+      "sha256": "09ea6eced037755e0eaaad8f91df6eb684d7d011ec18c9229016279c59c61c00",
       "source": {
         "kind": "git-blob",
-        "blob": "efe98f84283fd94433378cc4ce2dead33f18d73e"
+        "blob": "c21215b032ddaa1f41e96d5f38919afdd1fd5995"
       },
       "owningComponent": "portfolio",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3551,11 +3683,11 @@
     },
     {
       "path": "site-navigation.js",
-      "size": 6374,
-      "sha256": "147a1c422a4ef4490cfc10e092f2eec6f2b303ff84ab02c631667b2721ee2349",
+      "size": 6831,
+      "sha256": "b78ddf082e909204cd11428440841bf1c6c0a164aa59f01d33aee36f6ee2ea7a",
       "source": {
         "kind": "git-blob",
-        "blob": "6ee59baae45fbd1c76484c03194712011c91d497"
+        "blob": "c750b5de95d0d962d6554dc42841cad69ffbc156"
       },
       "owningComponent": "site-navigation",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3713,128 +3845,8 @@
       },
       "owningComponent": "portfolio",
       "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "deep-learning/ai/model-evaluation.json",
-      "size": 62618,
-      "sha256": "daeeabf0ffdb1b774a0b8fc002c172e17a1b49de010fcddb508d23b95296af20",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "deep-learning/robotics/advanced-controls.json",
-      "size": 46187,
-      "sha256": "78a2327ee3ccae496f34038e74c68b9978362adbe3cb5ab666594c9c1003bf36",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "deep-learning/robotics/controls.json",
-      "size": 44637,
-      "sha256": "6437354bc5f8c06fcf54422d47156e8995fdbc0f55843069e96bd76780b57804",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "deep-learning/robotics/field-estimation.json",
-      "size": 38847,
-      "sha256": "618c0e070b859a0dbe9387175bb387ad528fd1b7f0190ed84520c8d1710ac2d3",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learn-workshop.html",
-      "size": 8412,
-      "sha256": "e69e65b518065a62ca5eee4c3616589b6744eb4a59ba967f7e4dddb0bea6f408",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learning-cases.js",
-      "size": 256339,
-      "sha256": "eb4bf006089847ba02451c09f16c9eceed9ee68e001af2ec62133101cd1c125d",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learning-guides.js",
-      "size": 25278,
-      "sha256": "455caea75eb07de1a3348b86a4f5708853f87e994abd45d730bef7c97d5695dc",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learning-lab-index.js",
-      "size": 76769,
-      "sha256": "21ae77bc53ced186c3e1c96a099e5a3ea64d11ce130ee60abcc18a756df3779d",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learning-practice.css",
-      "size": 3301,
-      "sha256": "b25b91050e7a480e03d196206437a21ab16814fc36326d81f19ba8c8205d1dd0",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learning-practice.js",
-      "size": 4364,
-      "sha256": "7c0c8dbe11f85d9925dd5e7a4d0bb061f844f401bee8eb59c87ac8e264989b54",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learning-workshop.css",
-      "size": 7340,
-      "sha256": "4400ad796c3d1ae956512faeec29ea5e9db1e7e60ea89f02e27930945439a96b",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
-    },
-    {
-      "path": "learning-workshop.js",
-      "size": 14581,
-      "sha256": "885d11075a193a8b2d9f54a14980ed0b4ea0e13a00ac8f06ec0b50e196d4e1c6",
-      "source": {
-        "kind": "candidate-worktree"
-      },
-      "owningComponent": "portfolio",
-      "deploymentClassification": "KEEP_PRODUCTION"
     }
   ],
-  "fileCount": 334,
-  "byteSize": 446326409
+  "fileCount": 346,
+  "byteSize": 446948923
 }
