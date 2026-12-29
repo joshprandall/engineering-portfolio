@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "c85e9b8bb54ab2aaf64b9d8f3b5952fd2f9264c0",
+  "sourceCommit": "5cf4bdeb4b0fb22193f79e25f23c46e75c1e50a4",
   "bytePolicy": "Exact Git blobs; artifacts verified against committed SHA-256 and size.",
   "files": [
     {
@@ -2561,11 +2561,11 @@
     },
     {
       "path": "knowledge.js",
-      "size": 210359,
-      "sha256": "6caf622e78a62e0d780dd136043d5e5958cc31510141c3a830c50cde15b5e449",
+      "size": 222972,
+      "sha256": "444b080311b83cde54b7809a8e0f11395af17c7826f9634dea09f8d8cabe6457",
       "source": {
         "kind": "git-blob",
-        "blob": "fb887b0e4aadc038f71ab96fc439e6292d05c61d"
+        "blob": "a9a6561867dd665522e7369135dda54dbac74df3"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2616,11 +2616,11 @@
     },
     {
       "path": "learn-browse.html",
-      "size": 23053,
-      "sha256": "9ea56b03372550cff61876275bfacf4670ae960338d29b8a5bc44dba30f558b8",
+      "size": 23465,
+      "sha256": "1b611450bc038b9f704a6ee3a73854be91315cb1d22bf7061c25ff396e7ccb8d",
       "source": {
         "kind": "git-blob",
-        "blob": "4973cb78ec17536dc0463e7d67e7f78fed1762bf"
+        "blob": "06511986ab3223ce197485e8947064dce5e9759f"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2660,22 +2660,22 @@
     },
     {
       "path": "learn-glossary.html",
-      "size": 22466,
-      "sha256": "7c84e8487519b8f0ba25acf72c840081fc706c73db45a6f15f4f09afba34d9cb",
+      "size": 22471,
+      "sha256": "98eab4562f36003e96cbac81c02807ab0b1e61d18f24c32fb2c9caa9c52d23cf",
       "source": {
         "kind": "git-blob",
-        "blob": "b6b5958d7d3a314949ec8d751a72d1aee1fe7c18"
+        "blob": "7e96b05d9e776c5ab8f48503f4719e1144d00484"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
       "path": "learn-labs.html",
-      "size": 22547,
-      "sha256": "dbfee1da51a6247dcebdb5e3a1128473bde2655fbe6783f3575938af030de214",
+      "size": 22552,
+      "sha256": "05855649d052c66f84623915dc6f8a023fb8d79b275abecccc8721e35c3548e2",
       "source": {
         "kind": "git-blob",
-        "blob": "914572e35168a870860cbec085920ae359f8bd49"
+        "blob": "c790848fbdee532d749b5fffbd5b9e01f7e65089"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2693,22 +2693,22 @@
     },
     {
       "path": "learn-map.html",
-      "size": 22456,
-      "sha256": "39e1292841027fd3b5a07abb8ccd060b89a0fb56db699574cf1ecf4056cb5253",
+      "size": 22461,
+      "sha256": "de3020f58265c7722e5eb60455c96661a23fb5e40dfeef9fa2bfbd253b5f9904",
       "source": {
         "kind": "git-blob",
-        "blob": "d874fc34eecf425b5c330722febd9642003bc44a"
+        "blob": "0aa301969eaf4ab2fdf8d273b22c419e6ef5dd71"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
       "path": "learn-mastery.html",
-      "size": 22455,
-      "sha256": "94301afed423a632a29c72b085500e93f401d80a26962bd38c9f08b8241b4a40",
+      "size": 22460,
+      "sha256": "a36dd1a14d8a4f7adcea99926fe8a217ac503dd5a8aa14d96133c5175a3c7d03",
       "source": {
         "kind": "git-blob",
-        "blob": "85f6d7574290efea96597588dc1703cd6c6e0fc3"
+        "blob": "fe27ea6464753b3634afd7a053c19698c131e19f"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2726,11 +2726,11 @@
     },
     {
       "path": "learn-paths.html",
-      "size": 24887,
-      "sha256": "d9c13eaea9e9c946070da22e36442903b1129c39d331e9b1803b9a4fbb3235d9",
+      "size": 24892,
+      "sha256": "58ed7e46acef33971aeb3680eb06cc7ef77b7f6c77040d1d2d4d432a5d538c75",
       "source": {
         "kind": "git-blob",
-        "blob": "a849498ca1c05e4b1d853bd875213bbe53e4b700"
+        "blob": "52a711354bd2be2ceb1c0c99b7d9b365fa44de84"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2748,11 +2748,11 @@
     },
     {
       "path": "learn-practice.html",
-      "size": 22456,
-      "sha256": "873b650be0f8cfb2ad4ba22b4771d23f9602dbed273c09e3f4e0e44d5e2eb620",
+      "size": 22461,
+      "sha256": "d721c2dd9b68919f32f412b55ea3e6bd025486f5f7255411352b304e37236327",
       "source": {
         "kind": "git-blob",
-        "blob": "b7e5cd46ace07c3952a27b602669aa588d2c7bd4"
+        "blob": "0bae61515dd4eb1275a9c73c3f279fa8019793b6"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2770,11 +2770,11 @@
     },
     {
       "path": "learn-verify.html",
-      "size": 22458,
-      "sha256": "4b0611d2bc995356dacd9607f30dee7b9deda7954682c53c2c8b890d47f6043a",
+      "size": 22463,
+      "sha256": "db229c0d2a0dc32956be5799f513018160bdc3ffaac95a60a209eed401c61109",
       "source": {
         "kind": "git-blob",
-        "blob": "10ffef6be1a90497c3ed0fcc023d174ace9a6bfa"
+        "blob": "9bc69357240cdc55245e532b2d7cfe0a78e1a706"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2792,11 +2792,11 @@
     },
     {
       "path": "learn.html",
-      "size": 26135,
-      "sha256": "d6bca918009f4268779519b3f8126fe3f1f562077ad4198dc463c3930cd4a20a",
+      "size": 28036,
+      "sha256": "d779fc1baecc8589c0418815868b3ae961dff202e793b8ad042d5ecafacff5c7",
       "source": {
         "kind": "git-blob",
-        "blob": "b72a379d592938cc92ae1073f1cacd15b733954f"
+        "blob": "81aa597b3f51daf48b8c07ca94cb3cd02449f687"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2858,11 +2858,11 @@
     },
     {
       "path": "learning-cases.js",
-      "size": 266495,
-      "sha256": "3d2b73757682b6b2e7ea6036979a72aa250821ec8ad2faade5c515edbde79eb3",
+      "size": 911456,
+      "sha256": "dbe408d9757747fd42c837b72bbaf8d309adcd4cd7804a9c9ad0dd14530570b2",
       "source": {
         "kind": "git-blob",
-        "blob": "7053aa0535ee9becff5919c7a14f86acaf274853"
+        "blob": "580e50749eb24444f990ad500c653d3de07f30df"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2924,11 +2924,11 @@
     },
     {
       "path": "learning-lab-index.js",
-      "size": 76769,
-      "sha256": "21ae77bc53ced186c3e1c96a099e5a3ea64d11ce130ee60abcc18a756df3779d",
+      "size": 82145,
+      "sha256": "e88e971bc448943927d38699d3673bc6f23afc42a819c1e7501445ffd7e9a0b6",
       "source": {
         "kind": "git-blob",
-        "blob": "a34594463c34c5d83f34ddb375c561a43aed43b5"
+        "blob": "3a1d08c25521b1a48ee9437fe2d860a79be63828"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -2957,22 +2957,22 @@
     },
     {
       "path": "learning-practice.css",
-      "size": 4639,
-      "sha256": "7c61c763111fc3243b4591bdc833779e75114669e228d070cd412258097cfd03",
+      "size": 10407,
+      "sha256": "bfc3dfb849dfffa8ec4a9ba1dafb225ea56ee88ad199921344450bea5d1e9c4f",
       "source": {
         "kind": "git-blob",
-        "blob": "4dcfb242c854c3b9433df2ffe0b9bfbefaaefc0b"
+        "blob": "b826a160a7cb25fc10194aa484005068b819f3e9"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
     },
     {
       "path": "learning-practice.js",
-      "size": 10807,
-      "sha256": "fc588b5f4eff0bd99008fbd41ab803e94499b0b88e20b2666b7035b67e2b51bd",
+      "size": 28366,
+      "sha256": "fe663d256589d5267b4a98a8b7cf38ce52f9255468fcc563fddeb3f0138f136a",
       "source": {
         "kind": "git-blob",
-        "blob": "fa4dad263250354f88747c1b9c6ac0a3bd82e238"
+        "blob": "643c0fd71def9ec004570da94ca8a026074e0bd8"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3034,11 +3034,11 @@
     },
     {
       "path": "lesson.html",
-      "size": 22842,
-      "sha256": "bd99bb9051ed3cc454f44c3b0ce5e040a6cf5bc2e9d3ae31f9473bba2dfe8940",
+      "size": 22847,
+      "sha256": "99c350d3fa6d0022b9c1a2601a4c6a7a92b0c01c0aad7f02a94bec2c5c499957",
       "source": {
         "kind": "git-blob",
-        "blob": "33de7ac068eda94340fd258f76ed64033c08096f"
+        "blob": "5770757a0cde0bbf4cd278d65bfec73fc7314d09"
       },
       "owningComponent": "learning",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3848,5 +3848,5 @@
     }
   ],
   "fileCount": 346,
-  "byteSize": 446949250
+  "byteSize": 447637880
 }
