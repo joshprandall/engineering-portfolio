@@ -35,6 +35,11 @@
     background:var(--control-paper)!important;
     color:var(--control-ink)!important;
   }
+  /* Keyboard navigation must reveal the skip target immediately, even during a theme change. */
+  .living-scenes .skip:focus { transition:none!important }
+  .living-scenes :is(.pioneer-logo-mark,.education-wordmark,.mit-wordmark) {
+    background:rgba(255,255,255,.9)!important;
+  }
   .living-scenes input[type=range]:not(#ambient-volume) { background:transparent!important }
   .living-scenes .workshop :is(.ws-experiment,button,select,.ws-links a) {
     background:color-mix(in srgb,var(--ws-deep) 88%,transparent)!important;

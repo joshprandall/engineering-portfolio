@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "06192b5677329e9b4ae8debf1b46d23e52c059e7",
+  "sourceCommit": "689fc30fdedc98ed1cade636404f595c8866da86",
   "bytePolicy": "Exact Git blobs; artifacts verified against committed SHA-256 and size.",
   "files": [
     {
@@ -3738,11 +3738,11 @@
     },
     {
       "path": "site-resilience.css",
-      "size": 6985,
-      "sha256": "a13990c6d41815d8e861fab1fefbe1ad3f98104fb09bdd4af03b60c8485dad39",
+      "size": 7027,
+      "sha256": "5cc597c0c15d19749c68e1acf960c2222dbb13a70153c26d3c16765b7b3b4302",
       "source": {
         "kind": "git-blob",
-        "blob": "eb19ec5796c8ca62fd375656b4b176386adaca89"
+        "blob": "4f8a4717aee40c1dea0e4e25ec6740288bff2334"
       },
       "owningComponent": "site-resilience",
       "deploymentClassification": "KEEP_PRODUCTION"
@@ -3870,11 +3870,11 @@
     },
     {
       "path": "styles.css",
-      "size": 19572,
-      "sha256": "3943a958414dfd726577a66d1e1832f56899014580ee368be1eaee8d87fac84d",
+      "size": 19530,
+      "sha256": "1302db176b50a2a48a0136a79fca499bfa6612c534d1eddeb84221cdc0f76100",
       "source": {
         "kind": "git-blob",
-        "blob": "728e330548f869062d27513f8ff2ee458e27e862"
+        "blob": "9ae861adae46c22260d30ecb0991af59605d6c2e"
       },
       "owningComponent": "portfolio",
       "deploymentClassification": "KEEP_PRODUCTION"
