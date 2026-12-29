@@ -1,0 +1,34 @@
+/* Nested Geometry and Qubit pages. Keep canvas and data marks at full opacity. */
+body.living-scenes {
+  --lab-glass:rgba(14, 23, 28, .78);
+  --lab-well:rgba(8, 16, 20, .64);
+  --lab-action:rgba(61, 75, 82, .75);
+  --lab-ink:#f2f3ee;
+}
+:root[data-theme="light"] body.living-scenes {
+  --lab-glass:rgba(246, 249, 244, .82);
+  --lab-well:rgba(238, 244, 239, .80);
+  --lab-action:rgba(210, 230, 223, .82);
+  --lab-ink:#152924;
+}
+body.living-scenes :is(.controls, .callout, .state-values > div, .stage, .state-visual, .experiment, .guide-card, .note-card, #save-dialog, [role="navigation"][aria-label="Portfolio navigation"]) {
+  background:var(--lab-glass)!important;
+}
+body.living-scenes :is(.track, select, textarea, input:not([type=range],[type=checkbox],[type=radio],[type=color])) {
+  background:var(--lab-well)!important;
+  color:var(--lab-ink)!important;
+}
+body.living-scenes :is(.appearance-toggle, #control-body button, .stage-bottom button,
+  #notebook-panel button, #learn-panel button, #save-dialog button, .experiment-controls button):not(.primary) {
+  background:var(--lab-action)!important;
+  color:var(--lab-ink)!important;
+}
+body.living-scenes :is(button.primary, .skip) {
+  background:color-mix(in srgb, var(--accent) 22%, var(--lab-glass))!important;
+  color:var(--lab-ink)!important;
+}
+body.living-scenes :is(#control-body button, .stage-bottom button, .experiment-controls button, #save-dialog button):is(:hover,:focus-visible) {
+  background:color-mix(in srgb, var(--accent) 34%, var(--lab-glass))!important;
+}
+body.living-scenes main input[type=range] {background:transparent!important}
+body.living-scenes [role="navigation"][aria-label="Portfolio navigation"] a {color:var(--lab-ink)!important}

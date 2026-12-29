@@ -1,0 +1,45 @@
+/* Keep labels solid. Only control fills blend into the existing page surfaces.
+   A named layer lets the same rule cover components with local !important fills. */
+@layer control-surfaces {
+  :root {
+    --control-paper:rgba(15,23,28,.91);
+    --control-ink:#f2f4f1;
+    --action-rgb:244,165,117;
+    --action-ink:#211609;
+  }
+  :root[data-theme="light"] {
+    --control-paper:rgba(247,250,246,.91);
+    --control-ink:#14252b;
+    --action-rgb:132,55,16;
+    --action-ink:white;
+  }
+  :root[data-theme="dark"] #lesson-page-content { --action-rgb:255,205,140 }
+  .quantum-stage {
+    --action-rgb:250,181,136;
+    --action-ink:#151b1e;
+    --control-paper:rgba(20,36,48,.9);
+    --control-ink:#f8fdff;
+  }
+  :root[data-theme] .quantum-stage { background:rgba(8,19,28,.92)!important }
+  .living-scenes :is(.button.primary,button.primary,.cap-check button,.vnext-capstone-link,
+    .launch-button,.battle-launch-cta,.skip) {
+    background:rgba(var(--action-rgb),.92)!important;
+    color:var(--action-ink)!important;
+    &:hover { background:rgba(var(--action-rgb),.98)!important }
+    &:active { background:rgba(var(--action-rgb),.84)!important }
+    &:focus-visible { outline:3px solid var(--control-ink)!important; outline-offset:3px }
+    &:disabled { background:rgba(var(--action-rgb),.79)!important; cursor:not-allowed }
+  }
+  .living-scenes :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),
+    select,textarea,dialog,#toast,.ai-build-code > header) {
+    background:var(--control-paper)!important;
+    color:var(--control-ink)!important;
+  }
+  .living-scenes input[type=range]:not(#ambient-volume) { background:transparent!important }
+  .living-scenes .workshop :is(.ws-experiment,button,select,.ws-links a) {
+    background:color-mix(in srgb,var(--ws-deep) 88%,transparent)!important;
+  }
+  .living-scenes .workshop :is(.ws-links a[aria-current],#ws-next) {
+    background:color-mix(in srgb,var(--ws-teal) 94%,transparent)!important;
+  }
+}
