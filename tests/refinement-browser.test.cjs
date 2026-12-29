@@ -69,7 +69,26 @@ try{
  // Scope narration to its lifetime and preserve mute after it releases ambience.
  await p.evaluate(()=>{localStorage.setItem('jr-site-ambient-muted-v3','1');window.__utterances=[];speechSynthesis.speak=u=>window.__utterances.push(u);speechSynthesis.cancel=()=>{};});await p.locator('#listen-full').click();assert(await p.evaluate(()=>SiteAudio.suppressed));await p.locator('#stop-audio').click();assert.equal(await p.evaluate(()=>SiteAudio.suppressed),false);assert.equal(await p.locator('#stop-audio').isVisible(),false);
  // A failed teaching chunk can be retried without destroying local working notes.
- const retryContext=await browser.newContext();await retryContext.route('https://**/*',r=>r.abort());let fail=true;await retryContext.route('**/deep-learning/cloud/networking.json',r=>fail?r.abort():r.continue());const retry=await retryContext.newPage();retry.on('pageerror',e=>report.errors.push(e.message));await retry.goto(base+'lesson.html?lesson=cloud-url-journey&view=lab');await retry.locator('[data-retry-pack]').waitFor();await retry.locator('[data-lab-notes]').fill('Keep this prediction during recovery.');fail=false;await retry.locator('[data-retry-pack]').click();await retry.locator('[data-retry-pack]').waitFor({state:'detached'});assert.equal(await retry.locator('[data-lab-notes]').inputValue(),'Keep this prediction during recovery.');await retryContext.close();
+ const retryContext=await browser.newContext();
+ await retryContext.route('https://**/*',r=>r.abort());
+ let fail=true;
+ const packRequests=[];
+ // Match the pack independently of its release query string.
+ await retryContext.route(url=>url.pathname.endsWith('/deep-learning/cloud/networking.json'),r=>{
+   packRequests.push(fail?'interrupted':'retried');
+   return fail?r.abort():r.continue();
+ });
+ const retry=await retryContext.newPage();
+ retry.on('pageerror',e=>report.errors.push(e.message));
+ await retry.goto(base+'lesson.html?lesson=cloud-url-journey&view=lab');
+ await retry.locator('[data-retry-pack]').waitFor();
+ await retry.locator('[data-lab-notes]').fill('Keep this prediction during recovery.');
+ fail=false;
+ await retry.locator('[data-retry-pack]').click();
+ await retry.locator('[data-retry-pack]').waitFor({state:'detached'});
+ assert.deepEqual(packRequests,['interrupted','retried']);
+ assert.equal(await retry.locator('[data-lab-notes]').inputValue(),'Keep this prediction during recovery.');
+ await retryContext.close();
  for(const [name,url,selector] of [['teaching', 'lesson.html?lesson=cloud-url-journey&view=visual','#visual-map'],['ai-matrix','ai-computer-vision.html','#ai-lab-root'],['review','learn-mastery.html','[data-review-queue]']]){await p.goto(base+url);for(const width of [390,1440]){await p.setViewportSize({width,height:900});for(const theme of ['dark','light']){await p.evaluate(t=>PortfolioTheme.setTheme(t),theme);await p.locator(selector).evaluate(e=>scrollTo({top:e.getBoundingClientRect().top+scrollY-130,behavior:'instant'}));await p.waitForTimeout(150);await p.screenshot({path:path.join(output,`${name}-${width}-${theme}.png`),animations:'disabled'});}}}
  report.performance=[];for(const route of ['learn.html','lesson.html?lesson=cloud-url-journey&view=visual']){await p.goto(base+route);report.performance.push({route,...await p.evaluate(()=>({nodes:document.querySelectorAll('*').length,domContentLoaded:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd}))});}
  assert.deepEqual(report.errors,[]);assert.equal(report.ai.length,19);assert.equal(report.learning.length,66);report.passed=true;console.log('PASS refinement: 19 AI experiments, numerical/invalid-input cases, 66 visual/model pairs, local lab notes, timer cleanup, quiz retry, review queue, narration lifetime, teaching-pack retry and six responsive widths in both themes.');
